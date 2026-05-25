@@ -1,0 +1,1973 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Einführung in Python 3 und das Web-Framework Flask anhand von Beispielen">
+      
+      
+        <meta name="author" content="Serge Tahé">
+      
+      
+        <link rel="canonical" href="https://stahe.github.io/de-python-flask-sept-2020/einrichten-einer-entwicklungsumgebung.html">
+      
+      
+        <link rel="prev" href="vorwort.html">
+      
+      
+        <link rel="next" href="die-grundlagen-von-python.html">
+      
+      
+        
+      
+      
+      <link rel="icon" href="assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.0">
+    
+    
+      
+        <title>2. Einrichten einer Entwicklungsumgebung - Einführung in Python 3 und das Web-Framework Flask anhand von Beispielen</title>
+      
+    
+    
+      <link rel="stylesheet" href="assets/stylesheets/main.618322db.min.css">
+      
+        
+        <link rel="stylesheet" href="assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="stylesheets/focus.css">
+    
+      <link rel="stylesheet" href="stylesheets/bidi.css">
+    
+    <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-EBZC3JVJNR"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    var siteName = "Einführung in Python 3 und das Web-Framework Flask anhand von Beispielen";
+    gtag('config', 'G-EBZC3JVJNR', {
+        'page_title': siteName
+    });
+  </script>
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="blue" data-md-color-accent="purple">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#2-einrichten-einer-entwicklungsumgebung" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="index.html" title="Einführung in Python 3 und das Web-Framework Flask anhand von Beispielen" class="md-header__button md-logo" aria-label="Einführung in Python 3 und das Web-Framework Flask anhand von Beispielen" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Einführung in Python 3 und das Web-Framework Flask anhand von Beispielen
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              2. Einrichten einer Entwicklungsumgebung
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="blue" data-md-color-accent="purple"  aria-label="Zum Dunkelmodus wechseln"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Zum Dunkelmodus wechseln" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="blue" data-md-color-accent="purple"  aria-label="Zum Hellmodus wechseln"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Zum Hellmodus wechseln" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://stahe.github.io/de-python-flask-sept-2020" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--integrated" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="index.html" title="Einführung in Python 3 und das Web-Framework Flask anhand von Beispielen" class="md-nav__button md-logo" aria-label="Einführung in Python 3 und das Web-Framework Flask anhand von Beispielen" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Einführung in Python 3 und das Web-Framework Flask anhand von Beispielen
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://stahe.github.io/de-python-flask-sept-2020" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Willkommen
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="vorwort.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Vorwort
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Einrichten einer Entwicklungsumgebung
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="einrichten-einer-entwicklungsumgebung.html" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Einrichten einer Entwicklungsumgebung
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#21-python-381" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1. Python 3.8.1
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#22-die-pycharm-community-ide" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2. Die PyCharm Community IDE
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2.2. Die PyCharm Community IDE">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#221-einfuhrung" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2.1. Einführung
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#222-virtuelle-ausfuhrungsumgebung" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2.2. Virtuelle Ausführungsumgebung
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#223-git" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2.3. Git
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#23-python-codierungskonventionen" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.3. Python-Codierungskonventionen
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="die-grundlagen-von-python.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Die Grundlagen von Python
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="zeichenfolgen.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Zeichenfolgen
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="ausnahmen.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Ausnahmen
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="funktionen.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Funktionen
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="textdateien.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. Textdateien
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="anwendungsubung---version-1.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. Anwendungsübung – Version 1
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="importe.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    9. Importe
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="praxisubung-version-2.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10. Praxisübung: Version 2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="praktische-ubung-version-3.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    11. Praktische Übung: Version 3
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="klassen-und-objekte.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    12. Klassen und Objekte
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="die-generischen-klassen-baseentity-und-myexception.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    13. Die generischen Klassen [BaseEntity] und [MyException]
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="schichtarchitektur-und-schnittstellenbasierte-programmierung.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    14. Schichtarchitektur und schnittstellenbasierte Programmierung
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="anwendungsubung---version-4.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. Anwendungsübung – Version 4
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="verwendung-des-mysql-dbms.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    16. Verwendung des MySQL-DBMS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="verwendung-des-postgresql-dbms.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    17. Verwendung des PostgreSQL-DBMS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="schreiben-von-dbms-unabhangigem-code.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    18. Schreiben von DBMS-unabhängigem Code
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="verwendung-des-sqlalchemy-orm.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    19. Verwendung des SQLAlchemy-ORM
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="anwendungsubung-version-5.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    20. Anwendungsübung: Version 5
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="internetfunktionen.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    21. Internetfunktionen
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="webdienste-mit-dem-flask-framework.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    22. Webdienste mit dem Flask-Framework
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="ubungsaufgabe-version-6.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    23. Übungsaufgabe: Version 6
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="ubungsaufgabe-version-7.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    24. Übungsaufgabe: Version 7
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="-anwendungsubung-version-8.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    25.  Anwendungsübung: Version 8
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="vom-worterbuch-zu-xml-und-umgekehrt.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    26. Vom Wörterbuch zu XML und umgekehrt
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="anwendungsubung-version-9.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    27. Anwendungsübung: Version 9
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="anwendungsubung-version-10.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    28. Anwendungsübung: Version 10
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="anwendungsubung-version-11.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    29. Anwendungsübung: Version 11
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="praktische-ubung-version-12.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    30. Praktische Übung: Version 12
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="web-clients-fur-die-json--und-xml-dienste-der-version-12.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    31. Web-Clients für die JSON- und XML-Dienste der Version 12
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="html-modus-in-version-12.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    32. HTML-Modus in Version 12
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="anwendungsubung-version-13.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    33. Anwendungsübung: Version 13
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="praktische-ubung-version-14.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    34. Praktische Übung: Version 14
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="anwendungsubung-version-15.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    35. Anwendungsübung: Version 15
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="anwendungsubung-version-16.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    36. Anwendungsübung: Version 16
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="praxisubung-version-17.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    37. Praxisübung: Version 17
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="praktische-ubung-version-18-.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    38. Praktische Übung: Version 18 
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="fazit.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    39. Fazit
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<p><a id="toc48548915"></a>
+<a id="installationdunenvironnement"></a>
+<a id="refheading382362423505"></a></p>
+<h1 id="2-einrichten-einer-entwicklungsumgebung">2. <span style="color: #365f91">Einrichten einer Entwicklungsumgebung</span></h1>
+<p><a id="toc48548916"></a>
+<a id="python381"></a>
+<a id="refheading382382423505"></a></p>
+<h2 id="21-python-381">2.1. <span style="color: #4f81bd">Python 3.8.1</span></h2>
+<p>Die Beispiele in diesem Dokument wurden mit dem Python-Interpreter 3.8.1 getestet, der unter der URL |<a href="https://www.python.org/downloads/"><u><span style="color: #0563c1">https://www.python.org/downloads/</span></u></a>| (Februar 2020) auf einem Windows 10-Rechner verfügbar ist:</p>
+<p><img src="images/1000000100000299000001B3AECCB8A3.png" width="384" height="251" style="width:10.162cm;height:6.646cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/1000000100000299000001B3AECCB8A3.png" /></p>
+<p>Durch die Installation von Python werden das Verzeichnis <strong>[1]</strong> und der Menüeintrag <strong>[2]</strong> in der Programmliste erstellt:</p>
+<p><img src="images/1000000100000274000001F46906140F.png" width="403" height="320" style="width:10.65cm;height:8.479cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/1000000100000274000001F46906140F.png" /></p>
+<ul>
+  <li><b>[3-4]</b>: zwei interaktive Python-Interpreter;
+  </li>
+  <li><b>[5]</b>: Python-Dokumentation;
+  </li>
+  <li><b>[6]</b>: Python-Modul-Dokumentation;
+  </li>
+</ul>
+
+<p>Wir werden den interaktiven Python-Interpreter nicht verwenden. Es ist lediglich wichtig zu wissen, dass die Skripte in diesem Dokument mit diesem Interpreter ausgeführt werden könnten. Er ist zwar nützlich, um zu testen, wie eine Python-Funktion funktioniert, aber für Skripte, die wiederverwendet werden sollen, ist er nicht sehr praktisch. Hier ist ein Beispiel für die Verwendung der oben genannten Option <strong>[4]</strong>:</p>
+<p><img src="images/10000001000002EE000000A7D46FABF9.png" width="473" height="105" style="width:12.51cm;height:2.785cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000001000002EE000000A7D46FABF9.png" /></p>
+<p>An der Eingabeaufforderung &gt;&gt;&gt; können Sie eine Python-Anweisung eingeben, die sofort ausgeführt wird. Der oben eingegebene Code hat folgende Bedeutung:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-0-1">1</a></span>
+<span class="normal"><a href="#__codelineno-0-2">2</a></span>
+<span class="normal"><a href="#__codelineno-0-3">3</a></span>
+<span class="normal"><a href="#__codelineno-0-4">4</a></span>
+<span class="normal"><a href="#__codelineno-0-5">5</a></span>
+<span class="normal"><a href="#__codelineno-0-6">6</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1"></a><span class="o">&gt;&gt;&gt;</span> <span class="n">nom</span><span class="o">=</span><span class="s2">&quot;tintin&quot;</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2"></a><span class="o">&gt;&gt;&gt;</span> <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;nom=</span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="n">nom</span><span class="p">)</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3"></a><span class="n">nom</span><span class="o">=</span><span class="n">tintin</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4"></a><span class="o">&gt;&gt;&gt;</span> <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;type=</span><span class="si">%s</span><span class="s2">&quot;</span> <span class="o">%</span> <span class="nb">type</span><span class="p">(</span><span class="n">nom</span><span class="p">))</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5"></a><span class="nb">type</span><span class="o">=&lt;</span><span class="k">class</span><span class="w"> </span><span class="err">&#39;</span><span class="nc">str</span><span class="s1">&#39;&gt;</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6"></a><span class="o">&gt;&gt;&gt;</span>
+</code></pre></div></td></tr></table></div>
+<p><strong>Zeilen</strong>:</p>
+<ul>
+  <li>1: Initialisierung einer Variablen. In Python deklariert man den Typ von Variablen nicht. Sie nehmen automatisch den Typ des ihnen zugewiesenen Werts an. Dieser Typ kann sich im Laufe der Zeit ändern;
+  </li>
+  <li>2: Anzeige des Namens. „name=%s“ ist ein Anzeigeformat, wobei %s ein formaler Parameter ist, der eine Zeichenkette bezeichnet. <i>name </i>ist der tatsächliche Parameter, der anstelle von %s angezeigt wird;
+  </li>
+  <li>3: Das Ergebnis der Anzeige;
+  </li>
+  <li>4: Anzeige des Typs der Variablen <i>„name“;</i>
+  </li>
+  <li>5: Die Variable „name“ ist hier vom Typ <i>„class</i>“. In Python 2.7 hätte sie den Wert <i>&lt;type &#x27;str&#x27;&gt;</i>;
+  </li>
+</ul>
+
+<p>Öffnen wir nun eine Windows-Konsole:</p>
+<p><img src="images/10000001000002D7000000A7880C954D.png" width="472" height="109" style="width:12.501cm;height:2.872cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000001000002D7000000A7880C954D.png" /></p>
+<p>Die Tatsache, dass wir in <strong>[1] [python]</strong> eingeben konnten und dass die ausführbare <strong>Datei [python.exe]</strong> gefunden wurde, zeigt, dass sie sich im PATH des Windows-Rechners befindet. Dies ist wichtig, da es bedeutet, dass Python-Entwicklungstools den Python-Interpreter finden können. Wir können dies wie folgt überprüfen:</p>
+<p><img src="images/100000010000035C000001143AD8F4F2.png" width="551" height="177" style="width:14.589cm;height:4.681cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/100000010000035C000001143AD8F4F2.png" /></p>
+<ul>
+  <li>In <b>[2] </b>beenden wir den Python-Interpreter;
+  </li>
+  <li>in <b>[3] </b>den Befehl, der den PATH für ausführbare Dateien auf dem Windows-Rechner anzeigt;
+  </li>
+  <li>in <b>[4] </b>sehen wir, dass der Ordner des Python 3.8-Interpreters Teil des PATH ist;
+  </li>
+</ul>
+<p><a id="toc48548917"></a>
+<a id="lidepycharmcommunity"></a>
+<a id="refheadingtoc2520872924280206"></a></p>
+<h2 id="22-die-pycharm-community-ide">2.2. <span style="color: #4f81bd">Die PyCharm Community IDE</span></h2>
+<p><a id="toc48548918"></a></p>
+<h3 id="221-einfuhrung">2.2.1. <span style="color: #4f81bd">Einführung</span></h3>
+<p>Um die Skripte in diesem Dokument zu erstellen und auszuführen, haben wir den Editor der <strong>[PyCharm]</strong> Community Edition verwendet, der (Stand: Februar 2020) unter der URL |https://www.jetbrains.com/fr-fr/pycharm/download/#section=windows| verfügbar ist:</p>
+<p><img src="images/100000010000027A0000018C9A192739.png" width="447" height="279" style="width:11.83cm;height:7.389cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/100000010000027A0000018C9A192739.png" /></p>
+<p>Laden Sie die PyCharm Community IDE <strong>[1-3]</strong> herunter und installieren Sie sie.</p>
+<p>Starten Sie die PyCharm-IDE und erstellen Sie Ihr erstes Python-Projekt:</p>
+<p><img src="images/100000010000020F000001485D7AFCD6.png" width="403" height="251" style="width:10.659cm;height:6.634cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/100000010000020F000001485D7AFCD6.png" /></p>
+<p><img src="images/10000001000002DA000001C911AADD0A.png" width="567" height="355" style="width:15.011cm;height:9.396cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000001000002DA000001C911AADD0A.png" /></p>
+<ul>
+  <li>Erstellen Sie in <b>[2-4] </b>ein neues Projekt;
+  </li>
+</ul>
+
+<p>Die PyCharm-IDE zeigt das erstellte Projekt wie folgt an:</p>
+<p><img src="images/10000001000004270000010CBF0658ED.png" width="679" height="171" style="width:17.962cm;height:4.53cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000001000004270000010CBF0658ED.png" /></p>
+<ul>
+  <li>Sehen wir uns in <b>[2-3] </b>die Eigenschaften der IDE an;
+  </li>
+</ul>
+
+<p><img src="images/100000010000042700000100A569C355.png" width="662" height="159" style="width:17.521cm;height:4.219cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/100000010000042700000100A569C355.png" /></p>
+<ul>
+  <li>in <b>[4] </b>den Python-Interpreter, der für das Projekt verwendet wird;
+  </li>
+  <li>in <b>[5] </b>eine Dropdown-Liste der verfügbaren Interpreter;
+  </li>
+  <li>Wählen Sie in <b>[6] </b>den im Abschnitt <a href="#python381"><u><span style="color: #0563c1">|Python 3.8.</span></u></a>1| heruntergeladenen Interpreter aus;
+  </li>
+</ul>
+
+<p><img src="images/1000000100000395000002910038673B.png" width="584" height="419" style="width:15.46cm;height:11.077cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/1000000100000395000002910038673B.png" /></p>
+<ul>
+  <li>in <b>[7] </b>den ausgewählten Interpreter;
+  </li>
+  <li>in <b>[8] </b>die Liste der mit diesem Interpreter verfügbaren Pakete. Pakete enthalten Module, die Python-Skripte verwenden können. Es stehen Hunderte von Modulen zur Verfügung;
+  </li>
+</ul>
+
+<p>Beginnen wir damit, einen Ordner anzulegen, in dem wir unser erstes Python-Skript ablegen werden:</p>
+<p><img src="images/100000010000038D000000BC8604A6B5.png" width="585" height="121" style="width:15.482cm;height:3.201cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/100000010000038D000000BC8604A6B5.png" /></p>
+<ul>
+  <li>Klicken Sie mit der rechten Maustaste auf das Projekt und wählen Sie dann <b>[1-2]</b>,<b> </b>um einen Ordner zu erstellen;
+  </li>
+  <li>Geben Sie in <b>[3] </b>den Ordnernamen ein: Der Ordner wird im Projektordner erstellt;
+  </li>
+</ul>
+
+<p>Als Nächstes erstellen wir ein Python-Skript:</p>
+<p><img src="images/10000001000004270000011436FF10C9.png" width="663" height="172" style="width:17.53cm;height:4.553cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000001000004270000011436FF10C9.png" /></p>
+<ul>
+  <li>Klicken Sie mit der rechten Maustaste auf den Ordner<b> [bases] </b>und wählen Sie dann <b>[1-3]</b>;
+  </li>
+  <li>Geben Sie in <b>[4-5] </b>den Namen des Skripts ein;
+  </li>
+</ul>
+
+<p>Schreiben wir unser erstes Skript:</p>
+<p><img src="images/10000001000004270000014DD7E62FF3.png" width="662" height="207" style="width:17.521cm;height:5.489cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000001000004270000014DD7E62FF3.png" /></p>
+<ul>
+  <li>In <b>[3] </b>schreiben wir das folgende Skript:
+  </li>
+</ul>
+
+<ol>
+    <ul>
+      <li>Zeilen 1, 3: Kommentare beginnen mit dem Symbol #;
+      </li>
+      <li>Zeile 2: Initialisierung einer Variablen. Python deklariert den Typ seiner Variablen nicht;
+      </li>
+      <li>Zeile 4: Bildschirmausgabe. Die hier verwendete Syntax lautet <b>[Format % Daten] </b>mit:
+        <ul>
+          <li><b>format</b>: name=%s, wobei %s den Platzhalter für eine Zeichenkette bezeichnet. Diese Zeichenkette befindet sich im Teil<b> [data] </b>des Ausdrucks;
+          </li>
+          <li><b>data</b>: Der Wert der Variablen <b>[name] </b>ersetzt den Platzhalter %s in der Formatzeichenfolge;
+          </li>
+        </ul>
+      </li>
+    </ul>
+</ol>
+<ul>
+  <li>Mit <b>[4-5] </b>formatieren wir den Code gemäß den Empfehlungen der Python-Verwaltungsstelle neu;
+  </li>
+</ul>
+
+<p>Das Skript wird durch einen Rechtsklick auf den Code <strong>[6]</strong> ausgeführt:</p>
+<p><img src="images/1000000100000427000001BEEEEA8F56.png" width="662" height="278" style="width:17.521cm;height:7.35cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/1000000100000427000001BEEEEA8F56.png" /></p>
+<ul>
+  <li>in <b>[7] </b>der ausgeführte Befehl;
+  </li>
+  <li>in <b>[8] </b>das Ergebnis der Ausführung;
+  </li>
+</ul>
+
+<p>Um das Skript im Dokument auszuführen, laden Sie den Code von der URL |https://tahe.developpez.com/tutoriels-cours/python-flask-2020/documents/python-flask-2020.rar| herunter und gehen Sie dann in PyCharm wie folgt vor:</p>
+<p><img src="images/1000000100000427000002222EDEA730.png" width="663" height="340" style="width:17.53cm;height:9.005cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/1000000100000427000002222EDEA730.png" /></p>
+<ul>
+  <li>in <b>[1-2] </b>ein bestehendes Projekt öffnen: Wählen Sie den Ordner aus, der den heruntergeladenen Code enthält;
+  </li>
+  <li>in <b>[3] </b>ist das Projekt geöffnet;
+  </li>
+  <li>in <b>[4-5] </b>führen Sie eines der Skripte des Projekts aus;
+  </li>
+</ul>
+
+<p><img src="images/10000001000003240000010A33CB37BF.png" width="523" height="173" style="width:13.839cm;height:4.579cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000001000003240000010A33CB37BF.png" /></p>
+<ul>
+  <li>in <b>[7-8]</b>, die Ergebnisse der Ausführung;
+  </li>
+</ul>
+<p><a id="environnementvirtueldexecution"></a>
+<a id="toc48548919"></a></p>
+<h3 id="222-virtuelle-ausfuhrungsumgebung">2.2.2. <span style="color: #4f81bd">Virtuelle Ausführungsumgebung</span></h3>
+<p>Unsere Arbeitsumgebung ist nun einsatzbereit. Wir werden sie jedoch anpassen, um die Skripte für diesen Kurs zu schreiben. Zunächst ändern wir die PyCharm-Konfiguration:</p>
+<p><img src="images/1000000100000426000002452F6C4184.png" width="662" height="362" style="width:17.51cm;height:9.58cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/1000000100000426000002452F6C4184.png" /></p>
+<p>Im rechten Fenster:</p>
+<ul>
+  <li>Standardmäßig ist das Kästchen <b>[1] </b>angekreuzt. Deaktivieren Sie es, damit PyCharm nicht standardmäßig das letzte Projekt öffnet, sondern uns die Wahl lässt, welches wir öffnen möchten;
+  </li>
+  <li>Unter <b>[2] </b>bestätigen wir beim Schließen des Anwendungsfensters nicht, dass PyCharm beendet werden soll;
+  </li>
+  <li>Unter <b>[3] </b>werden neue Projekte in einem separaten Fenster geöffnet;
+  </li>
+  <li>Unter <b>[4] </b>wird ein laufendes Programm beendet, wenn Sie PyCharm schließen;
+  </li>
+</ul>
+
+<p>Schließen wir nun PyCharm und öffnen es anschließend wieder:</p>
+<p><img src="images/1000000100000427000001E44ED38623.png" width="662" height="302" style="width:17.521cm;height:7.978cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/1000000100000427000001E44ED38623.png" /></p>
+<ul>
+  <li>Erstellen Sie in <b>[1] </b>ein neues Projekt;
+  </li>
+  <li>Geben Sie in <b>[2] </b>den Projektordner an;
+  </li>
+  <li>Wählen Sie unter <b>[3] </b>eine virtuelle Umgebung aus. Eine virtuelle Umgebung ist spezifisch für das Projekt, das Sie erstellen. Sie vermischt sich nicht mit den virtuellen Umgebungen anderer Projekte. Ein Python/Flask-Projekt verwendet viele externe Bibliotheken, die installiert werden müssen. Projekt P1 verwendet möglicherweise Bibliothek B in Version v1, und Projekt P2 verwendet möglicherweise dieselbe Bibliothek B, jedoch in Version v2. Diese beiden Versionen sind möglicherweise mehr oder weniger kompatibel. Wenn Sie jedoch eine Bibliothek in Version v2 installieren und Version v1 bereits installiert ist, wird Version v1 durch Version v2 überschrieben. Dies kann für das Projekt, das Version v1 verwendet hat, problematisch sein, wenn die neue Version v2 nicht vollständig mit Version v1 kompatibel ist. Um diese Probleme zu vermeiden, wird jedes Projekt in einer virtuellen Umgebung isoliert;
+  </li>
+  <li>Geben Sie in <b>[4] </b>den Ordner an, in dem die während des Projekts heruntergeladenen Python-Bibliotheken gespeichert werden sollen. Hier haben wir einen <b>[venv]</b>-Ordner (virtuelle Umgebung) innerhalb des Projektordners gewählt. Dies ist nicht zwingend erforderlich;
+  </li>
+  <li>in <b>[5] </b>den Python-Interpreter des Projekts. Dies ist derjenige, den wir im vorherigen Schritt installiert haben;
+  </li>
+  <li>Erstellen Sie in <b>[6] </b>das Projekt;
+  </li>
+</ul>
+
+<p><img src="images/100000010000017C0000023AE122802B.png" width="290" height="436" style="width:7.682cm;height:11.523cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/100000010000017C0000023AE122802B.png" /></p>
+<ul>
+  <li>in <b>[7-8] </b>das erstellte Projekt;
+  </li>
+  <li>in <b>[9] </b>die Laufzeitumgebung des Projekts, die als virtuelle Umgebung bezeichnet wird;
+  </li>
+  <li>in <b>[10] </b>ist der Ordner<b> [site-packages]</b>, in dem später heruntergeladene Bibliotheken gespeichert werden;
+  </li>
+</ul>
+<p><a id="toc48548920"></a></p>
+<h3 id="223-git">2.2.3. <span style="color: #4f81bd">Git</span></h3>
+<p>Als Nächstes aktivieren wir ein Versionskontrollsystem. Hier verwenden wir Git <strong>[1-4]</strong>:</p>
+<p><img src="images/100000010000042800000143DEC3132E.png" width="679" height="206" style="width:17.962cm;height:5.452cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/100000010000042800000143DEC3132E.png" /></p>
+<p>Ein Versionskontrollsystem (VCS) ermöglicht es Ihnen, Änderungen an einem Projekt nachzuverfolgen. Sie können durch einen Vorgang namens <strong>„Commit</strong>“ Momentaufnahmen des Projekts zu verschiedenen Zeitpunkten seines Lebenszyklus erstellen. Wenn Sie zwei Commits zu den Zeitpunkten T und T+1 vornehmen, können Sie im VCS sehen, was sich zwischen den beiden festgeschriebenen Versionen geändert hat. Normalerweise wird das VCS von einem Entwicklerteam genutzt. Die Entwickler führen einen Commit durch, sobald ihr Code gründlich getestet wurde. Andere Entwickler können diesen validierten Code aus dem VCS abrufen und verwenden.</p>
+<p>Hier gibt es nur einen Entwickler. Die Erfahrung zeigt, dass eine Anwendung zum Zeitpunkt T vielleicht funktioniert, zum Zeitpunkt T+1 jedoch nicht mehr. In diesem Fall möchten wir zum Zeitpunkt T zurückkehren, um von vorne zu beginnen. Das VCS ermöglicht dies, und deshalb werden wir es hier verwenden.</p>
+<p>Wir zeigen Ihnen, wie das mit Git funktioniert.</p>
+<p><img src="images/1000000100000456000002148875885E.png" width="639" height="306" style="width:16.902cm;height:8.102cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/1000000100000456000002148875885E.png" /></p>
+<ul>
+  <li>Wählen Sie in <b>[1] </b>die Registerkarte<b> [Git] </b>(unten links);
+  </li>
+  <li>in <b>[2] </b>sehen Sie, dass es 495 Projektdateien gibt, die nicht von Git versioniert sind. Das bedeutet, dass sie bei Commits nicht in den Projekt-Snapshot aufgenommen werden;
+  </li>
+  <li>in <b>[3] </b>die Schaltfläche <b>[commit] </b>oder die Schaltfläche zur Projektvalidierung. Wie bereits erwähnt, erstellt Git dann einen Snapshot des Projekts und speichert ihn in einem <b>[.git]</b>-Ordner im Projektstammverzeichnis (wird von PyCharm nicht angezeigt, ist aber im Windows Explorer sichtbar);
+  </li>
+</ul>
+
+<p>Lassen Sie uns das Projekt in seinem aktuellen Zustand <strong>[3]</strong> committen.</p>
+<ul>
+  <li>In <b>[4] </b>die Liste der nicht versionierten Dateien;
+  </li>
+  <li>In <b>[5] </b>gehören alle diese nicht versionierten Dateien zur virtuellen Umgebung <b>[venv]</b>;
+  </li>
+  <li>In <b>[6] </b>muss jeder Commit mit einer Nachricht versehen sein. Hier beschreibt der Entwickler die Änderungen, die durch die zu committende Version im Vergleich zur zuletzt committeten Version eingeführt wurden;
+  </li>
+</ul>
+
+<p>Bestimmte Ordner oder Dateien können von Git ignoriert werden. Sie werden dann nie in den Snapshot aufgenommen. Klicken Sie oben in <strong>[5]</strong> mit der rechten Maustaste auf den Ordner <strong>[venv]</strong>.</p>
+<ul>
+  <li>In <b>[1-3] </b>legen wir fest, dass der Ordner<b> [venv] </b>nicht in die Git-Snapshots aufgenommen werden soll. Die Liste der von Git ignorierten Ordner und Dateien wird in einer Datei namens <b>[.gitignore] [4] </b>gespeichert;
+  </li>
+</ul>
+
+<p><img src="images/10000001000003E900000154A8B6254D.png" width="621" height="211" style="width:16.431cm;height:5.581cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000001000003E900000154A8B6254D.png" /></p>
+<p><img src="images/10000001000002FB000001A553182FB3.png" width="497" height="274" style="width:13.139cm;height:7.25cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000001000002FB000001A553182FB3.png" /></p>
+<ul>
+  <li>Nach dem vorherigen Schritt verschwinden alle Dateien im Ordner<b> [venv] </b>aus der Liste der nicht versionierten Dateien. Nur die soeben erstellte Datei<b> [.gitignore] </b>bleibt erhalten;
+  </li>
+  <li>In <b>[5] </b>wählen wir sie aus, damit sie gespeichert wird;
+  </li>
+  <li>In <b>[6] </b>erstellen wir eine Commit-Nachricht:
+  </li>
+  <li>In <b>[7] </b>bestätigen wir. Anschließend wird ein Snapshot des Projekts erstellt;
+  </li>
+</ul>
+
+<p><img src="images/10000001000001FE000000E30821F753.png" width="393" height="175" style="width:10.41cm;height:4.634cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000001000001FE000000E30821F753.png" /></p>
+<ul>
+  <li>in <b>[8-9] </b>der Inhalt der Datei<b> [.gitignore]</b>: eine einzige Zeile mit dem Namen des Ordners<b> [/venv]</b>, was angibt, dass dessen Inhalt in den Momentaufnahmen ignoriert werden soll;
+  </li>
+</ul>
+
+<p>Schauen wir uns nun an, wie Git nützlich sein kann. Zunächst erstellen wir einen Ordner <strong>[git]</strong> (Sie können einen beliebigen anderen Namen verwenden – er kann am Ende der Demonstration gelöscht werden):</p>
+<p><img src="images/10000001000003FC0000017BDA1981DD.png" width="662" height="246" style="width:17.51cm;height:6.505cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000001000003FC0000017BDA1981DD.png" /></p>
+<ul>
+  <li>in <b>[1-5] </b>erstellen wir einen Ordner<b> [git]</b>;
+
+<img src="images/100000010000034B0000011FE08509EA.png" width="596" height="203" style="width:15.76cm;height:5.366cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/100000010000034B0000011FE08509EA.png" />
+
+
+  </li>
+</ul>
+
+<ul>
+  <li>in <b>[6-10] </b>erstellen wir ein Python-Skript <b>[git_01]</b>;
+  </li>
+</ul>
+
+<p><img src="images/1000000100000219000000C45A0BDAD2.png" width="415" height="152" style="width:10.993cm;height:4.013cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/1000000100000219000000C45A0BDAD2.png" /></p>
+<ul>
+  <li>in <b>[11-12] </b>enthält das Skript nur einen Kommentar;
+  </li>
+  <li>Erstellen Sie in <b>[13-14] </b>eine Kopie von <b>[git_01]</b>. Wählen Sie dazu <b>[git_01] </b>aus, drücken Sie Strg-C (Kopieren), dann Strg-V (Einfügen) und geben Sie <b>[git_02] </b>als Dateinamen ein;
+  </li>
+</ul>
+
+<p><img src="images/10000001000002A70000013DE8FB7512.png" width="432" height="202" style="width:11.432cm;height:5.338cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000001000002A70000013DE8FB7512.png" /></p>
+<p>Nun wollen wir unser Projekt committen. Es wird ein Snapshot der beiden Dateien <strong>[git_01, git_02]</strong> erstellt;</p>
+<p><img src="images/10000001000003E9000001BCB5F0C707.png" width="662" height="294" style="width:17.521cm;height:7.772cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000001000003E9000001BCB5F0C707.png" /></p>
+<ul>
+  <li>Führen Sie in <b>[1-3] </b>das Commit des Projekts durch;
+  </li>
+  <li>Wählen Sie in <b>[4] </b>die nicht versionierten Dateien aus, die Sie committen möchten – in diesem Fall alle;
+  </li>
+  <li>Geben Sie in <b>[5] </b>die Commit-Nachricht ein;
+  </li>
+  <li>In <b>[6] </b>bestätigen wir;
+  </li>
+</ul>
+
+<p><img src="images/10000001000003E80000017A6827943E.png" width="621" height="235" style="width:16.439cm;height:6.214cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000001000003E80000017A6827943E.png" /></p>
+<ul>
+  <li>Bestätigen Sie in <b>[1-2] </b>den Commit;
+  </li>
+  <li>Wählen Sie in <b>[3] </b>die Registerkarte<b> [Log] </b>aus;
+  </li>
+  <li>In <b>[4] </b>sehen Sie eine Übersicht über die Projektzweige. Hier gibt es nur einen Zweig namens <b>[master]</b>;
+  </li>
+  <li>in <b>[5-6] </b>den soeben durchgeführten Commit;
+  </li>
+</ul>
+
+<p>Erstellen wir nun auf die gleiche Weise ein Skript <strong>[git_03]</strong>:</p>
+<p><img src="images/1000000100000263000000F075443EDD.png" width="398" height="156" style="width:10.522cm;height:4.133cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/1000000100000263000000F075443EDD.png" /></p>
+<p>Ändern Sie das Skript <strong>[git_02]</strong> und löschen Sie das Skript <strong>[git_01]</strong>:</p>
+<p><img src="images/10000001000001E9000000D84141DF23.png" width="377" height="166" style="width:9.97cm;height:4.404cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000001000001E9000000D84141DF23.png" /></p>
+<p>Führen Sie anschließend einen Commit für die neue Version durch:</p>
+<p><img src="images/10000001000002C6000001D5972841EE.png" width="452" height="298" style="width:11.95cm;height:7.893cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000001000002C6000001D5972841EE.png" /></p>
+<p>Jetzt haben wir zwei Commits in den Logs:</p>
+<p><img src="images/100000010000020B000001415F885B7C.png" width="401" height="246" style="width:10.612cm;height:6.512cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/100000010000020B000001415F885B7C.png" /></p>
+<p>Wenn Sie einen bestimmten Commit auswählen, wird rechts davon die Dateistruktur des Projekts angezeigt:</p>
+<p><img src="images/10000001000003E8000000B7E62C425B.png" width="663" height="121" style="width:17.53cm;height:3.209cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000001000003E8000000B7E62C425B.png" /></p>
+<p>Nehmen wir nun an, der letzte Commit hat uns in eine Sackgasse geführt und wir möchten zu einem Zustand zurückkehren, der einem der vorherigen Commits entspricht:</p>
+<p><img src="images/10000001000003940000011BCE7271AA.png" width="584" height="180" style="width:15.452cm;height:4.775cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000001000003940000011BCE7271AA.png" /></p>
+<ul>
+  <li>Wählen Sie in <b>[1-2] </b>den Commit aus, zu dem Sie zurückkehren möchten;
+  </li>
+  <li>in <b>[3-5] </b>stehen mehrere Reset-Modi zur Auswahl. Wir wählen den Modus<b> [hard]</b>, der zum ausgewählten Zustand zurückkehrt und dabei die seitdem vorgenommenen Änderungen verworfen werden;
+  </li>
+</ul>
+
+<p><img src="images/10000001000003C9000001119BD9102A.png" width="622" height="175" style="width:16.452cm;height:4.636cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000001000003C9000001119BD9102A.png" /></p>
+<ul>
+  <li>in <b>[6] </b>haben wir <b>[git_01] </b>wiederhergestellt<b>, </b>das gelöscht worden war;
+  </li>
+  <li>in <b>[7-8] </b>finden wir <b>[git_02] </b>in seinem ursprünglichen Zustand ohne die vorgenommenen Änderungen;
+  </li>
+</ul>
+
+<p>Nun ändern wir <strong>[git_02]</strong> und fügen <strong>[git_03] [1-4]</strong> hinzu:</p>
+<p><img src="images/10000000000006160000015FBBA841D4.png" width="679" height="153" style="width:17.962cm;height:4.046cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000006160000015FBBA841D4.png" /></p>
+<p>Wiederholen wir nun den Vorgang der Rückgängigmachung auf den ursprünglichen Commit:</p>
+<p><img src="images/10000000000005C50000024052E9D443.png" width="645" height="252" style="width:17.069cm;height:6.657cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000005C50000024052E9D443.png" /></p>
+<ul>
+  <li>In <b>[1-4] </b>kehren wir zum Snapshot von Commit Nr. 1 zurück;
+  </li>
+  <li>In <b>[5-6] </b>wählen wir die Option<b> [Keep] </b>anstelle von <b>[Hard]</b>. Diese Optionen sind nicht leicht zu verstehen. Deshalb müssen wir sie ausprobieren:
+  </li>
+</ul>
+
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000001910000017E89B0F891.png" width="175" height="167" style="display:inline-block; margin:4px;width:4.63cm;height:4.411cm;" class="odt-zoomable" data-zoom-src="images/10000000000001910000017E89B0F891.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000035600000170968442FB.png" width="373" height="161" style="display:inline-block; margin:4px;width:9.86cm;height:4.249cm;" class="odt-zoomable" data-zoom-src="images/100000000000035600000170968442FB.png" /></td></tr></table>
+
+<ul>
+  <li>In <b>[1] </b>ist die Datei <b>[git_03] </b>noch vorhanden;
+  </li>
+  <li>in <b>[2-3] </b>hat die Datei<b> [git_02] </b>ihre Änderungen beibehalten;
+  </li>
+</ul>
+
+<p>Es ist schwer zu sagen, was dieser <strong>[Revert Commit]</strong> bewirkt hat. Lassen Sie uns nun den aktuellen Stand festschreiben:</p>
+<p><img src="images/100000000000059C00000227B1896679.png" width="627" height="241" style="width:16.589cm;height:6.366cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/100000000000059C00000227B1896679.png" /></p>
+<ul>
+  <li>In <b>[1-6] </b>sehen wir den Commit;
+  </li>
+</ul>
+
+<p><img src="images/100000000000047400000277A180AD71.png" width="497" height="275" style="width:13.139cm;height:7.273cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/100000000000047400000277A180AD71.png" /></p>
+<ul>
+  <li>in <b>[9] </b>sehen wir den neuen Commit;
+  </li>
+</ul>
+
+<p>Versuchen wir nun, wie zuvor zu Commit 1 zurückzukehren:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/10000000000002AB000002172EBAEC02.png" width="298" height="233" style="display:inline-block; margin:4px;width:7.879cm;height:6.172cm;" class="odt-zoomable" data-zoom-src="images/10000000000002AB000002172EBAEC02.png" /></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><a id="hlk43380528"></a></div><img src="images/1000000000000239000001AD423E9C95.png" width="249" height="187" style="display:inline-block; margin:4px;width:6.579cm;height:4.96cm;" class="odt-zoomable" data-zoom-src="images/1000000000000239000001AD423E9C95.png" /></td></tr></table>
+
+<ul>
+  <li>In <b>[1-6] </b>kehren wir im <b>[Hard]</b>-Modus zu Commit #1 zurück;
+  </li>
+</ul>
+
+<p><img src="images/1000000000000356000001836041012A.png" width="373" height="169" style="width:9.871cm;height:4.473cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/1000000000000356000001836041012A.png" /></p>
+<ul>
+  <li>In <b>[7-8] </b>sind diesmal tatsächlich alle seit dem ersten Commit vorgenommenen Änderungen verloren gegangen;
+  </li>
+</ul>
+
+<p>Von hier an werden wir nicht mehr auf <strong>[Git]</strong> zurückkommen. Der Leser kann wie folgt fortfahren:</p>
+<ul>
+  <li>Er kann den bereitgestellten Beispielen folgen, indem er sie entweder selbst abtippt oder von der Kurswebsite herunterlädt;
+  </li>
+  <li>Wenn ein Beispiel funktioniert, kann er sein Projekt committen;
+  </li>
+  <li>wenn er beim Entwickeln seines eigenen Codes in eine Sackgasse gerät, weiß er, dass er durch das Zurücksetzen auf einen früheren Commit zu einem stabilen Zustand zurückkehren kann;
+  </li>
+</ul>
+<p><a id="toc48548921"></a></p>
+<h2 id="23-python-codierungskonventionen">2.3. <span style="color: #4f81bd">Python-Codierungskonventionen</span></h2>
+<p>Man kann Python-Code schreiben, ohne die Programmierkonventionen zu befolgen, und er wird trotzdem funktionieren. Aber er wird von der Python-Community, die diese Konventionen festgelegt hat, möglicherweise nicht geschätzt. Diese sind in einem Beitrag unter |https://stackoverflow.com/questions/159720/what-is-the-naming-convention-in-python-for-variable-and-function-names| zusammengefasst:</p>
+<p><img src="images/1000000000000515000001427A8507CD.png" width="568" height="141" style="width:15.041cm;height:3.724cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/1000000000000515000001427A8507CD.png" /></p>
+<ul>
+  <li>Der Name eines Moduls (module_name) folgt einer Konvention, die manchmal als <b>[snake_case] </b>bezeichnet wird: alles in Kleinbuchstaben, wobei Wörter bei Bedarf durch Unterstriche getrennt werden. Diese <b>[snake_case]</b>-Konvention gilt für die Namen von Methoden, Paketen, Variablen und Funktionen;
+  </li>
+  <li>Der Name einer Klasse (ClassName) folgt einer Konvention, die manchmal als <b>[PascalCase] </b>bezeichnet wird: eine Aneinanderreihung von Wörtern, wobei der erste Buchstabe jedes Wortes großgeschrieben wird;
+  </li>
+  <li>Konstantennamen folgen der <b>[SNAKE_CASE]</b>-Konvention: eine Folge von Wörtern mit Großbuchstaben, die durch Unterstriche getrennt sind;
+  </li>
+</ul>
+
+<p>Diese Konventionen wurden in diesem Dokument im Allgemeinen befolgt. Bei Modulen, die eine Klasse definieren, habe ich dem Modul jedoch denselben Namen wie der darin enthaltenen Klasse gegeben. Es folgt daher der <strong>[PascalCase]</strong>-Konvention anstelle von <strong>[snake_case]</strong>. Ich wollte Klassenmodule schnell identifizieren können.</p>
+
+
+
+
+
+
+
+
+
+  
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner">
+
+      <div>
+        <a href="https://stahe.github.io" target="_blank">
+          https://stahe.github.io
+        </a>
+        <br>
+        Dieses Tutorial, verfasst von <strong>Serge Tahé</strong>, wird der Öffentlichkeit unter den Bedingungen der
+<em>Creative Commons Namensnennung – Nicht kommerziell –
+Weitergabe unter gleichen Bedingungen 3.0 Unported</em>.
+      </div>
+
+    </div>
+  </div>
+
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": ".", "features": ["navigation.sections", "navigation.indexes", "navigation.expand", "toc.integrate", "navigation.top"], "search": "assets/javascripts/workers/search.7a47a382.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="assets/javascripts/bundle.e71a0d61.min.js"></script>
+      
+        <script src="javascripts/focus.js"></script>
+      
+    
+  </body>
+</html>
