@@ -1,0 +1,2373 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Einführung in Python 3 und das Web-Framework Flask anhand von Beispielen">
+      
+      
+        <meta name="author" content="Serge Tahé">
+      
+      
+        <link rel="canonical" href="https://stahe.github.io/de-python-flask-sept-2020/anwendungsaufgabe---version-1.html">
+      
+      
+        <link rel="prev" href="die-textdateien.html">
+      
+      
+        <link rel="next" href="die-importe.html">
+      
+      
+        
+      
+      
+      <link rel="icon" href="assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.0">
+    
+    
+      
+        <title>8. Anwendungsaufgabe – Version 1 - Einführung in Python 3 und das Web-Framework Flask anhand von Beispielen</title>
+      
+    
+    
+      <link rel="stylesheet" href="assets/stylesheets/main.618322db.min.css">
+      
+        
+        <link rel="stylesheet" href="assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="stylesheets/focus.css">
+    
+      <link rel="stylesheet" href="stylesheets/bidi.css">
+    
+    <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-EBZC3JVJNR"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    var siteName = "Einführung in Python 3 und das Web-Framework Flask anhand von Beispielen";
+    gtag('config', 'G-EBZC3JVJNR', {
+        'page_title': siteName
+    });
+  </script>
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="blue" data-md-color-accent="purple">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#8-anwendungsaufgabe-version-1" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="index.html" title="Einführung in Python 3 und das Web-Framework Flask anhand von Beispielen" class="md-header__button md-logo" aria-label="Einführung in Python 3 und das Web-Framework Flask anhand von Beispielen" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Einführung in Python 3 und das Web-Framework Flask anhand von Beispielen
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              8. Anwendungsaufgabe – Version 1
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="blue" data-md-color-accent="purple"  aria-label="Zum Dunkelmodus wechseln"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Zum Dunkelmodus wechseln" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="blue" data-md-color-accent="purple"  aria-label="Zum Hellmodus wechseln"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Zum Hellmodus wechseln" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://stahe.github.io/de-python-flask-sept-2020" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--integrated" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="index.html" title="Einführung in Python 3 und das Web-Framework Flask anhand von Beispielen" class="md-nav__button md-logo" aria-label="Einführung in Python 3 und das Web-Framework Flask anhand von Beispielen" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Einführung in Python 3 und das Web-Framework Flask anhand von Beispielen
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://stahe.github.io/de-python-flask-sept-2020" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Willkommen
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="vorwort.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Vorwort
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="einrichtung-einer-arbeitsumgebung.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Einrichtung einer Arbeitsumgebung
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="die-grundlagen-von-python.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Die Grundlagen von Python
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="die-zeichenfolgen.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Die Zeichenfolgen
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="die-ausnahmen.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Die Ausnahmen
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="die-funktionen.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Die Funktionen
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="die-textdateien.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. Die Textdateien
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. Anwendungsaufgabe – Version 1
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="anwendungsaufgabe---version-1.html" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. Anwendungsaufgabe – Version 1
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#81-das-problem" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.1. Das Problem
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8.1. Das Problem">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#811-berechnung-der-bruttosteuer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.1.1. Berechnung der Bruttosteuer
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#812-obergrenze-fur-den-familienquotienten" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.1.2. Obergrenze für den Familienquotienten
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#813-berechnung-des-steuerabschlags" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.1.3. Berechnung des Steuerabschlags
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#814-berechnung-der-steuerermaigung" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.1.4. Berechnung der Steuerermäßigung
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#815-berechnung-der-nettosteuer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.1.5. Berechnung der Nettosteuer
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#816-fallbeispiel-hohe-einkommen" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.1.6. Fallbeispiel: Hohe Einkommen
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8.1.6. Fallbeispiel: Hohe Einkommen">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#8161-obergrenze-fur-den-10-prozentigen-freibetrag-auf-das-jahreseinkommen" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.1.6.1. Obergrenze für den 10-prozentigen Freibetrag auf das Jahreseinkommen
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#8162-obergrenze-des-familienquotienten" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.1.6.2. Obergrenze des Familienquotienten
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#817-offizielle-zahlen" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.1.7. Offizielle Zahlen
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#82-version-1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.2. Version 1
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8.2. Version 1">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#821-das-hauptskript" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.2.1. Das Hauptskript
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#822-das-modul-impotsv01sharedimpots_module_01" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.2.2. Das Modul [impots.v01.shared.impôts_module_01]
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#823-die-funktion-get_taxpayers_data" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.2.3. Die Funktion [get_taxpayers_data]
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#824-die-funktion-calcul_impot" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.2.4. Die Funktion [calcul_impôt]
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#825-die-funktion-calcul_impot_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.2.5. Die Funktion [calcul_impôt_2]
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#826-die-funktion-get_decote" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.2.6. Die Funktion [get_décôte]
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#827-die-funktion-get_reduction" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.2.7. Die Funktion [get_réduction]
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#828-die-funktion-get_revenu_imposable" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.2.8. Die Funktion [get_revenu_imposable]
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#829-die-funktion-record_results" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.2.9. Die Funktion [record_results]
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#8210-die-ergebnisse" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.2.10. Die Ergebnisse
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="die-importe.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    9. Die Importe
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="anwendungsubung-version-2.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10. Anwendungsübung: Version 2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="anwendungsaufgabe-version-3.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    11. Anwendungsaufgabe: Version 3
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="klassen-und-objekte.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    12. Klassen und Objekte
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="die-generischen-klassen-baseentity-und-myexception.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    13. Die generischen Klassen [BaseEntity] und [MyException]
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="schichtenarchitektur-und-programmierung-uber-schnittstellen.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    14. Schichtenarchitektur und Programmierung über Schnittstellen
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="anwendungsaufgabe---version-4.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. Anwendungsaufgabe – Version 4
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="verwendung-von-sgbd-und-mysql.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    16. Verwendung von SGBD und MySQL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="verwendung-von-sgbd-und-postgresql.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    17. Verwendung von SGBD und PostgreSQL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="sgbd-unabhangigen-code-schreiben.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    18. SGBD-unabhängigen Code schreiben
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="verwendung-von-orm-und-sqlalchemy.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    19. Verwendung von ORM und SQLALCHEMY
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="anwendungsubung-version-5.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    20. Anwendungsübung: Version 5
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="internetfunktionen.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    21. Internetfunktionen
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="webdienste-mit-dem-flask-framework.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    22. Webdienste mit dem Flask-Framework
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="anwendungsubung-version-6.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    23. Anwendungsübung: Version 6
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="anwendungsubung-version-7.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    24. Anwendungsübung: Version 7
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="-anwendungsaufgabe-version-8.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    25.  Anwendungsaufgabe: Version 8
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="vom-worterbuch-zu-xml-und-umgekehrt.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    26. Vom Wörterbuch zu XML und umgekehrt
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="anwendungsubung-version-9.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    27. Anwendungsübung: Version 9
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="anwendungsubung-version-10.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    28. Anwendungsübung: Version 10
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="anwendungsaufgabe-version-11.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    29. Anwendungsaufgabe: Version 11
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="anwendungsubung-version-12.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    30. Anwendungsübung: Version 12
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="web-clients-fur-die-dienste-json-und-xml-der-version-12.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    31. Web-Clients für die Dienste jSON und XML der Version 12
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="der-modus-html-der-version-12.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    32. Der Modus HTML der Version 12
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="anwendungsubung-version-13.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    33. Anwendungsübung: Version 13
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="anwendungsaufgabe-version-14.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    34. Anwendungsaufgabe: Version 14
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="anwendungsubung-version-15.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    35. Anwendungsübung: Version 15
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="anwendungsubung-version-16.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    36. Anwendungsübung: Version 16
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="anwendungsubung-version-17.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    37. Anwendungsübung: Version 17
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="anwendungsaufgabe-version-18-.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    38. Anwendungsaufgabe: Version 18 
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="fazit.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    39. Fazit
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<p><span id="toc48548962" name="toc48548962" class="odt-bookmark-anchor"></span>
+<span id="exercicedapplication-" name="exercicedapplication-" class="odt-bookmark-anchor"></span>
+<span id="refheading382662423505" name="refheading382662423505" class="odt-bookmark-anchor"></span></p>
+<h1 id="8-anwendungsaufgabe-version-1">8. <span style="color: #365f91">Anwendungsaufgabe – Version 1</span></h1>
+<p><span id="toc48548963" name="toc48548963" class="odt-bookmark-anchor"></span>
+<span id="leprobleme" name="leprobleme" class="odt-bookmark-anchor"></span>
+<span id="refheadingtoc2333623032778139" name="refheadingtoc2333623032778139" class="odt-bookmark-anchor"></span></p>
+<h2 id="81-das-problem">8.1. <span style="color: #4f81bd">Das Problem</span></h2>
+<p><img src="images/100000010000031C0000030A7A66B712.png" width="497" height="486" style="width:13.152cm;height:12.853cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/100000010000031C0000030A7A66B712.png" /></p>
+<p>Anhand der obigen Tabelle lässt sich die Steuer im vereinfachten Fall eines Steuerpflichtigen berechnen, der lediglich sein Gehalt anzugeben hat. Wie in Anmerkung (1) angegeben, handelt es sich bei der so berechneten Steuer um die Steuer vor Berücksichtigung dreier Mechanismen:</p>
+<ul>
+<li>die Begrenzung des Familienquotienten, die bei hohen Einkommen zum Tragen kommt;</li>
+<li>dem Steuerabschlag und der Steuerermäßigung, die bei niedrigen Einkommen zum Tragen kommen;</li>
+</ul>
+<p>Die Berechnung der Steuer umfasst somit die folgenden Schritte <strong>[http://impotsurlerevenu.org/comprendre-le-calcul-de-l-impot/1217-calcul-de-l-impot-2019.php]</strong>:</p>
+<p><img src="images/10000001000003180000010D0C81DCD5.png" width="497" height="169" style="width:13.139cm;height:4.463cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000001000003180000010D0C81DCD5.png" /></p>
+<p>Wir wollen ein Programm schreiben, mit dem sich die Steuer eines Steuerpflichtigen im vereinfachten Fall berechnen lässt, in dem dieser lediglich sein Gehalt anzugeben hat:</p>
+<p><span id="toc48548964" name="toc48548964" class="odt-bookmark-anchor"></span>
+<span id="calculdelimpot" name="calculdelimpot" class="odt-bookmark-anchor"></span>
+<span id="refheadingtoc185625971629160" name="refheadingtoc185625971629160" class="odt-bookmark-anchor"></span></p>
+<h3 id="811-berechnung-der-bruttosteuer">8.1.1. <span style="color: #4f81bd">Berechnung der Bruttosteuer</span></h3>
+<p>Die Bruttosteuer lässt sich wie folgt berechnen:</p>
+<p>Zunächst wird die Anzahl der Anteile des Steuerpflichtigen berechnet:</p>
+<ul>
+<li>Jeder Elternteil bringt 1 Anteil mit;</li>
+<li>die ersten beiden Kinder bringen jeweils einen halben Anteil mit;</li>
+<li>die weiteren Kinder bringen jeweils einen Anteil mit:</li>
+</ul>
+<p>Die Anzahl der Anteile beträgt somit:</p>
+<ul>
+<li>nbParts = 1 + nbEnfants * 0,5 + (AnzahlKinder – 2) * 0,5, wenn der Arbeitnehmer unverheiratet ist;</li>
+<li>AnzahlAnteile = 2 + AnzahlKinder * 0,5 + (AnzahlKinder – 2) * 0,5, wenn er verheiratet ist;<ul>
+<li>wobei <em>nbEnfants</em> die Anzahl seiner Kinder ist;</li>
+</ul>
+</li>
+<li>das zu versteuernde Einkommen <strong>R</strong> wird berechnet <strong>als R = 0,9 * S,</strong> wobei <em>S</em> das Jahresgehalt ist;</li>
+<li>man berechnet den Familienquotienten <strong>QF = R / nbParts;</strong></li>
+<li>die Bruttosteuer <strong>I</strong> wird anhand der folgenden Daten (2019) berechnet:</li>
+</ul>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">9964</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">0</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">0</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">27519</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">0,14</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">1394,96</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">73779</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">0,3</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">5798</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">156.244</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">0,4</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">13.913,69</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">0</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">0,45</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">20163,45</div></td></tr></table>
+
+<p>Jede Zeile enthält drei Felder: <em>champ1</em>, <em>champ2</em>, <em>champ3</em>. Um die Steuer I zu berechnen, wird die erste Zeile gesucht, in der <em>QF &lt;= Feld 1</em> gilt, und man übernimmt die Werte dieser Zeile. Beispielsweise für einen verheirateten Arbeitnehmer mit zwei Kindern und einem Jahresgehalt S von <strong>50.000</strong> Euro:</p>
+<p>Steuerpflichtiges Einkommen: R = 0,9 * S = 45.000</p>
+<p>Anzahl der Anteile: nbParts = 2 + 2 * 0,5 = 3</p>
+<p>Familienquotient: QF = 45.000 / 3 = 15.000</p>
+<p>Die erste Zeile, in der QF &lt;= Feld1 gilt, lautet wie folgt:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>    27519    0.14    1394.96
+</code></pre></div>
+<p>Die Steuer <em>I</em> beträgt somit <strong>0,14*R – 1394,96*nbParts=[0,14*45000-1394,96*3]=2115</strong>. Die Steuer wird auf den nächsten ganzen Euro abgerundet.</p>
+<p>Gilt bereits in der ersten Zeile die Bedingung <em>QF &lt;= Feld1</em>, so beträgt die Steuer null.</p>
+<p>Wenn QF so ist, dass die Bedingung <em>QF &lt;= Feld1</em> niemals erfüllt ist, dann werden die Koeffizienten der letzten Zeile verwendet. Hier:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>    0    0.45    20163.45
+</code></pre></div>
+<p>was die Bruttosteuer <strong>I = 0,45 * R – 20163,45 * nbParts</strong> ergibt.</p>
+<p><span id="toc48548965" name="toc48548965" class="odt-bookmark-anchor"></span>
+<span id="plafonnementduquotient" name="plafonnementduquotient" class="odt-bookmark-anchor"></span>
+<span id="refheadingtoc1594583098701287" name="refheadingtoc1594583098701287" class="odt-bookmark-anchor"></span></p>
+<h3 id="812-obergrenze-fur-den-familienquotienten">8.1.2. <span style="color: #4f81bd">Obergrenze für den Familienquotienten</span></h3>
+<p><img src="images/100000010000032A0000015B9ADBFD17.png" width="523" height="224" style="width:13.839cm;height:5.928cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/100000010000032A0000015B9ADBFD17.png" /></p>
+<p>Um festzustellen, ob die Obergrenze für den Familienquotienten QF gilt, wird die Bruttosteuer erneut ohne die Kinder berechnet. Wiederum für den verheirateten Arbeitnehmer mit zwei Kindern und einem Jahresgehalt S von <strong>50.000</strong> Euro:</p>
+<p>Steuerpflichtiges Einkommen: R = 0,9 * S = 45.000</p>
+<p>Anzahl der Anteile: nbParts = 2 (die Kinder werden nicht mehr berücksichtigt)</p>
+<p>Familienquotient: QF = 45.000 / 2 = 22.500</p>
+<p>Die erste Zeile, in der QF &lt;= Feld1 gilt, lautet wie folgt:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>    27519    0.14    1394.96
+</code></pre></div>
+<p>Die Steuer <em>I</em> beträgt somit <strong>0,14*R – 1394,96*nbParts</strong> = [0,14*45000-1394,96*2] <strong>= 3510</strong>.</p>
+<p>Maximaler Kinderfreibetrag: 1551 * 2  = 3102 Euro</p>
+<p>Mindeststeuer: 3510 – 3102 = 408 Euro</p>
+<p>Die bereits berechnete Bruttosteuer mit 3 Anteilen in Höhe von 2115 Euro liegt über der Mindeststeuer von 408 Euro, daher findet die Familienobergrenze hier keine Anwendung.</p>
+<p>Im Allgemeinen gilt: Die Bruttosteuer ist <strong>größer als (Steuer1, Steuer2)</strong>, wobei:</p>
+<ul>
+<li><strong>[impôt1]</strong>: die mit den Kindern berechnete Bruttosteuer;</li>
+<li><strong>[impôt2]</strong>: ist die Bruttosteuer, die ohne Kinder berechnet und um den maximalen Kinderfreibetrag (hier 1551 Euro pro Halbanteil) verringert wurde;</li>
+</ul>
+<p><span id="toc48548966" name="toc48548966" class="odt-bookmark-anchor"></span>
+<span id="calculdela" name="calculdela" class="odt-bookmark-anchor"></span>
+<span id="refheadingtoc185627971629160" name="refheadingtoc185627971629160" class="odt-bookmark-anchor"></span></p>
+<h3 id="813-berechnung-des-steuerabschlags">8.1.3. <span style="color: #4f81bd">Berechnung des Steuerabschlags</span></h3>
+<p><img src="images/100000010000032A0000011298E98FA1.png" width="524" height="177" style="width:13.852cm;height:4.685cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/100000010000032A0000011298E98FA1.png" /></p>
+<p>Weiterhin für den verheirateten Arbeitnehmer mit zwei Kindern und einem Jahresgehalt S von <strong>50.000</strong> Euro:</p>
+<p>Die aus dem vorherigen Schritt resultierende Bruttosteuer (2115) liegt unter 2627 Euro für ein Ehepaar (1595 Euro für einen Alleinstehenden): Der Steuerfreibetrag kommt daher zur Anwendung. Er ergibt sich aus folgender Berechnung:</p>
+<p>Steuerermäßigung = Schwellenwert (Ehepaar = 1970 / Alleinstehender = 1196) – 0,75 * Bruttosteuer</p>
+<p>Abschlag = 1970 – 0,75 × 2115 = 383,75, gerundet auf <strong>384</strong> Euro.</p>
+<p><strong>Neue Bruttosteuer</strong> = 2115 – 384 = <strong>1731</strong> Euro</p>
+<p><span id="toc48548967" name="toc48548967" class="odt-bookmark-anchor"></span>
+<span id="calculdela1" name="calculdela1" class="odt-bookmark-anchor"></span>
+<span id="refheadingtoc185629971629160" name="refheadingtoc185629971629160" class="odt-bookmark-anchor"></span></p>
+<h3 id="814-berechnung-der-steuerermaigung">8.1.4. <span style="color: #4f81bd">Berechnung der Steuerermäßigung</span></h3>
+<p><img src="images/100000010000032A0000011677A64931.png" width="523" height="179" style="width:13.831cm;height:4.747cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/100000010000032A0000011677A64931.png" /></p>
+<p>Unterhalb einer bestimmten Schwelle wird eine Ermäßigung von 20 % auf die aus den vorangegangenen Berechnungen resultierende Bruttosteuer gewährt. Im Jahr 2019 gelten folgende Schwellenwerte:</p>
+<ul>
+<li>Alleinstehend: 21.037 Euro;</li>
+<li>Paar: 42.074 Euro; (die im obigen Beispiel verwendete Zahl 37.968 scheint falsch zu sein);</li>
+</ul>
+<p>Dieser Schwellenwert wird um den Wert 3.797 * (Anzahl der durch die Kinder mitgebrachten halben Steueranteile) erhöht.</p>
+<p>Beziehen wir uns weiterhin auf den verheirateten Arbeitnehmer mit zwei Kindern und einem Jahresgehalt S von <strong>50.000</strong> Euro:</p>
+<ul>
+<li>Sein zu versteuerndes Einkommen (45.000 Euro) liegt unter dem Schwellenwert (42.074 + 2 * 3.797) = 49.668 Euro;</li>
+<li>er hat daher Anspruch auf eine Ermäßigung seiner Steuer um 20 %: 1731 * 0,2 = 346,2 Euro, gerundet auf 347 Euro;</li>
+<li>die Bruttosteuer des Steuerpflichtigen beträgt somit: 1.731 – 347 = 1.<strong>384</strong> Euro;</li>
+</ul>
+<p><span id="toc48548968" name="toc48548968" class="odt-bookmark-anchor"></span>
+<span id="refheadingtoc185631971629160" name="refheadingtoc185631971629160" class="odt-bookmark-anchor"></span></p>
+<h3 id="815-berechnung-der-nettosteuer">8.1.5. <span style="color: #4f81bd">Berechnung der Nettosteuer</span></h3>
+<p>Unsere Berechnung endet hier: Die zu zahlende Nettosteuer beträgt <strong>1384</strong> Euro. In der Praxis kann der Steuerpflichtige weitere Ermäßigungen in Anspruch nehmen, insbesondere für Spenden an gemeinnützige oder öffentliche Einrichtungen.</p>
+<p><span id="toc48548969" name="toc48548969" class="odt-bookmark-anchor"></span>
+<span id="casdeshauts" name="casdeshauts" class="odt-bookmark-anchor"></span>
+<span id="refheadingtoc185633971629160" name="refheadingtoc185633971629160" class="odt-bookmark-anchor"></span></p>
+<h3 id="816-fallbeispiel-hohe-einkommen">8.1.6. <span style="color: #4f81bd">Fallbeispiel: Hohe Einkommen</span></h3>
+<p>Unser vorangegangenes Beispiel entspricht den meisten Fällen von Arbeitnehmern. Bei hohen Einkommen sieht die Steuerberechnung jedoch anders aus.</p>
+<p><span id="refheadingtoc185635971629160" name="refheadingtoc185635971629160" class="odt-bookmark-anchor"></span></p>
+<h4 id="8161-obergrenze-fur-den-10-prozentigen-freibetrag-auf-das-jahreseinkommen">8.1.6.1. <span style="color: #4f81bd">Obergrenze für den 10-prozentigen Freibetrag auf das Jahreseinkommen</span></h4>
+<p>In den meisten Fällen ergibt sich das zu versteuernde Einkommen aus der Formel: R = 0,9 * S, wobei S das Jahresgehalt ist. Dies wird als 10-Prozent-Ermäßigung bezeichnet. Diese Ermäßigung ist begrenzt. Im Jahr 2019:</p>
+<ul>
+<li>darf sie nicht höher als 12.502 Euro sein;</li>
+<li>sie darf nicht unter 437 Euro liegen;</li>
+</ul>
+<p>Nehmen wir den Fall eines unverheirateten Arbeitnehmers ohne Kinder mit einem Jahresgehalt von 200.000 Euro:</p>
+<ul>
+<li>Die 10-prozentige Kürzung beträgt 200.000 Euro &gt; 12.502 Euro. Sie wird daher auf 12.502 Euro herabgesetzt;</li>
+</ul>
+<p><span id="refheadingtoc185637971629160" name="refheadingtoc185637971629160" class="odt-bookmark-anchor"></span></p>
+<h4 id="8162-obergrenze-des-familienquotienten">8.1.6.2. <span style="color: #4f81bd">Obergrenze des Familienquotienten</span></h4>
+<p>Nehmen wir einen Fall, in dem die im Abschnitt <a href="#plafonnementduquotient"><u><span style="color: #0563c1">|Obergrenze des Familienquotienten</span></u></a>| dargestellte Obergrenze zum Tragen kommt. Nehmen wir den Fall eines Paares mit drei Kindern und einem Jahreseinkommen von 100.000 Euro. Gehen wir die Berechnungsschritte noch einmal durch:</p>
+<ul>
+<li>Der Freibetrag von 10 % beträgt 10.000 Euro &lt; 12.502 Euro. Das zu versteuernde Einkommen <strong>R</strong> beträgt somit 100.000 – 10.000 = 90.000 Euro;</li>
+<li>das Paar hat nbParts = 2 + 0,<strong>5 × 2 + 1 = 4</strong> Anteile;</li>
+<li>sein Familienquotient beträgt somit QF = R / <strong>nbParts</strong> = 90.000 / 4 = 22.<strong>500</strong> Euro;</li>
+<li>seine Bruttosteuer <strong>I1 mit</strong> Kindern beträgt I1 = 0,14 * 90.000 – 1.394,96 * 4 = 7.020 Euro;</li>
+<li>seine Bruttosteuer <strong>I2 ohne</strong> Kinder:</li>
+<li><strong>QF</strong> = 90.000 / 2 = 45.000 Euro;</li>
+<li>I2 = 0,3 * 90.000 – 5.798 * 2 = 15.404 Euro;</li>
+<li>Die Regel zur Begrenzung des Familienquotienten besagt, dass der durch die Kinder erzielte Gewinn (1551 × 4 halbe Anteile) = 6204 Euro nicht überschreiten darf. Hier beträgt er jedoch I2-I1 = 15404 – 7020 = 8384 Euro und liegt somit über 6204 Euro;</li>
+<li>die Bruttosteuer wird daher neu berechnet als <strong>I3</strong> = <strong>I2-6204</strong> = 15.404 – 6.204 = <strong>9.200</strong> Euro;</li>
+</ul>
+<p>Dieses Ehepaar erhält weder einen Steuerfreibetrag noch einen Steuerabzug, und seine endgültige Steuer beträgt <strong>9200</strong> Euro.</p>
+<p><span id="toc48548970" name="toc48548970" class="odt-bookmark-anchor"></span>
+<span id="chiffresofficiels" name="chiffresofficiels" class="odt-bookmark-anchor"></span>
+<span id="refheadingtoc185639971629160" name="refheadingtoc185639971629160" class="odt-bookmark-anchor"></span></p>
+<h3 id="817-offizielle-zahlen">8.1.7. <span style="color: #4f81bd">Offizielle Zahlen</span></h3>
+<p>Die Steuerberechnung ist komplex. Im gesamten Dokument werden die Berechnungen anhand der folgenden Beispiele durchgeführt. Die Ergebnisse stammen aus dem Simulator der Steuerbehörde |<a href="https://www3.impots.gouv.fr/simulateur/calcul_impot/2019/simplifie/index.htm"><u><span style="color: #0563c1">https://www3.impots.gouv.fr/simulateur/calcul_impot/2019/simplifie/index.htm</span></u></a>|:</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Steuerpflichtiger</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Offizielle Ergebnisse</b></div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Ergebnisse des Algorithmus aus dem Dokument</b></div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Paar mit 2 Kindern und einem Jahreseinkommen von 55.555 Euro</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Steuer</b> =<b> 2815 </b>Euro</div><div style="margin:0 0 0.5em 0">Steuersatz = 14 %</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Steuer = 2814 </b>Euro</div><div style="margin:0 0 0.5em 0">Steuersatz = 14 %</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Paar mit 2 Kindern und einem Jahreseinkommen von 50.000 Euro</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Steuer</b> = 1.<b>385 </b>Euro</div><div style="margin:0 0 0.5em 0">Steuerermäßigung = 720 Euro</div><div style="margin:0 0 0.5em 0">Ermäßigung = 0 Euro</div><div style="margin:0 0 0.5em 0">Steuersatz = 14 %</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Steuer</b> = 1.<b>384 </b>Euro</div><div style="margin:0 0 0.5em 0">Abzug = 384 Euro</div><div style="margin:0 0 0.5em 0">Ermäßigung = 347 Euro</div><div style="margin:0 0 0.5em 0">Steuersatz = 14 %</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Paar mit 3 Kindern und einem Jahreseinkommen von 50.000 Euro</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Steuer =<b> 0 </b>Euro</div><div style="margin:0 0 0.5em 0">Abzug = 384 Euro</div><div style="margin:0 0 0.5em 0">Steuerermäßigung = 346 Euro</div><div style="margin:0 0 0.5em 0">Steuersatz = 14 %</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Steuer =<b> 0 </b>Euro</div><div style="margin:0 0 0.5em 0">Abschlag = 720 Euro</div><div style="margin:0 0 0.5em 0">Abzug = 0 Euro</div><div style="margin:0 0 0.5em 0">Steuersatz = 14 %</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Alleinstehend mit 2 Kindern und einem Jahreseinkommen von 100.000 Euro</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Steuer</b> = 19.<b>884 </b>Euro</div><div style="margin:0 0 0.5em 0">Abzug = 0 Euro</div><div style="margin:0 0 0.5em 0">Steuerfreibetrag = 0 Euro</div><div style="margin:0 0 0.5em 0">Steuersatz = 41 %</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Steuer</b> = 19.<b>884 </b>Euro</div><div style="margin:0 0 0.5em 0">Zuschlag = 4.480 Euro</div><div style="margin:0 0 0.5em 0">Abschlag = 0 Euro</div><div style="margin:0 0 0.5em 0">Ermäßigung = 0 Euro</div><div style="margin:0 0 0.5em 0">Steuersatz = 41 %</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Alleinstehend mit 3 Kindern und einem Jahreseinkommen von 100.000 Euro</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Steuer</b> = 16.<b>782 </b>Euro</div><div style="margin:0 0 0.5em 0">Abzug = 0 Euro</div><div style="margin:0 0 0.5em 0">Steuerfreibetrag = 0 Euro</div><div style="margin:0 0 0.5em 0">Steuersatz = 41 %</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Steuer</b> = 16.<b>782 </b>Euro</div><div style="margin:0 0 0.5em 0">Zuschlag = 7.176 Euro</div><div style="margin:0 0 0.5em 0">Abschlag = 0 Euro</div><div style="margin:0 0 0.5em 0">Ermäßigung = 0 Euro</div><div style="margin:0 0 0.5em 0">Steuersatz = 41 %</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Ehepaar mit 3 Kindern und einem Jahreseinkommen von 100.000 Euro</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Steuer</b> = 9.<b>200 </b>Euro</div><div style="margin:0 0 0.5em 0">Abzug = 0 Euro</div><div style="margin:0 0 0.5em 0">Steuerermäßigung = 0 Euro</div><div style="margin:0 0 0.5em 0">Steuersatz = 30 %</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Steuer</b> = 9.<b>200 </b>Euro</div><div style="margin:0 0 0.5em 0">Zuschlag = 2.180 Euro</div><div style="margin:0 0 0.5em 0">Abschlag = 0 Euro</div><div style="margin:0 0 0.5em 0">Ermäßigung = 0 Euro</div><div style="margin:0 0 0.5em 0">Steuersatz = 30 %</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Paar mit 5 Kindern und einem Jahreseinkommen von 100.000 Euro</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Steuer</b> = 4.<b>230 </b>Euro</div><div style="margin:0 0 0.5em 0">Abzug = 0 Euro</div><div style="margin:0 0 0.5em 0">Steuerermäßigung = 0 Euro</div><div style="margin:0 0 0.5em 0">Steuersatz = 14 %</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Steuer</b> = 4.<b>230 </b>Euro</div><div style="margin:0 0 0.5em 0">Abschlag = 0 Euro</div><div style="margin:0 0 0.5em 0">Ermäßigung = 0 Euro</div><div style="margin:0 0 0.5em 0">Steuersatz = 14 %</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Alleinstehend, ohne Kinder und mit einem Jahreseinkommen von 100.000 Euro</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Steuer</b> = 22.<b>986 </b>Euro</div><div style="margin:0 0 0.5em 0">Abzug = 0 Euro</div><div style="margin:0 0 0.5em 0">Steuerfreibetrag = 0 Euro</div><div style="margin:0 0 0.5em 0">Steuersatz = 41 %</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Steuer = 22.<b>986 </b>Euro</div><div style="margin:0 0 0.5em 0">Zuschlag = 0 Euro</div><div style="margin:0 0 0.5em 0">Abschlag = 0 Euro</div><div style="margin:0 0 0.5em 0">Ermäßigung = 0 Euro</div><div style="margin:0 0 0.5em 0">Steuersatz = 41 %</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Paar mit 2 Kindern und einem Jahreseinkommen von 30.000 Euro</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Steuer =<b> 0 </b>Euro</div><div style="margin:0 0 0.5em 0">Abzug = 0 Euro</div><div style="margin:0 0 0.5em 0">Steuerermäßigung = 0 Euro</div><div style="margin:0 0 0.5em 0">Steuersatz = 0 %</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Steuer =<b> 0 </b>Euro</div><div style="margin:0 0 0.5em 0">Abschlag = 0 Euro</div><div style="margin:0 0 0.5em 0">Ermäßigung = 0 Euro</div><div style="margin:0 0 0.5em 0">Steuersatz = 0 %</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Alleinstehend, ohne Kinder und mit einem Jahreseinkommen von 200.000 Euro</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Steuer</b> = 64.<b>211 </b>Euro</div><div style="margin:0 0 0.5em 0">Abzug = 0 Euro</div><div style="margin:0 0 0.5em 0">Steuerermäßigung = 0 Euro</div><div style="margin:0 0 0.5em 0">Steuersatz = 45 %</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Steuer = 64.<b>210 </b>Euro</div><div style="margin:0 0 0.5em 0">Zuschlag = 7.498 Euro</div><div style="margin:0 0 0.5em 0">Abschlag = 0 Euro</div><div style="margin:0 0 0.5em 0">Ermäßigung = 0 Euro</div><div style="margin:0 0 0.5em 0">Steuersatz = 45 %</div></td></tr><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0">Ehepaar mit 3 Kindern und einem Jahreseinkommen von 200.000 Euro</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Steuer = 42.843 </b>Euro</div><div style="margin:0 0 0.5em 0">Abzug = 0 Euro</div><div style="margin:0 0 0.5em 0">Steuerermäßigung = 0 Euro</div><div style="margin:0 0 0.5em 0">Steuersatz = 41 %</div></td><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><div style="margin:0 0 0.5em 0"><b>Steuer = 42.842 </b>Euro</div><div style="margin:0 0 0.5em 0">Zuschlag = 17.283 Euro</div><div style="margin:0 0 0.5em 0">Abschlag = 0 Euro</div><div style="margin:0 0 0.5em 0">Ermäßigung = 0 Euro</div><div style="margin:0 0 0.5em 0">Steuersatz = 41 %</div></td></tr></table>
+
+<p>Oben wird als Zuschlag bezeichnet, was Personen mit hohem Einkommen aufgrund zweier Faktoren zusätzlich zahlen:</p>
+<ul>
+<li>die Begrenzung des Freibetrags von 10 % auf das Jahreseinkommen;</li>
+<li>die Begrenzung des Familienquotienten;</li>
+</ul>
+<p>Dieser Indikator konnte nicht überprüft werden, da er im Simulator der Steuerbehörde nicht angegeben ist.</p>
+<p>Es zeigt sich, dass der Algorithmus des Dokuments jedes Mal eine korrekte Steuer angibt, allerdings mit einer Fehlermarge von 1 Euro. Diese Fehlermarge resultiert aus Rundungen. Alle Geldbeträge werden mal auf den nächsten höheren Euro, mal auf den nächsten niedrigeren Euro gerundet. Da mir die offiziellen Regeln nicht bekannt waren, wurden die Geldbeträge im Algorithmus des Dokuments wie folgt gerundet:</p>
+<ul>
+<li>bei Preisnachlässen und Rabatten auf den nächsten höheren Euro;</li>
+<li>auf den nächsten Euro nach unten bei Aufschlägen und der endgültigen Steuer;</li>
+</ul>
+<p>Wir werden mehrere Versionen der Steuerberechnungs-App entwickeln.</p>
+<p><span id="toc48548971" name="toc48548971" class="odt-bookmark-anchor"></span>
+<span id="version1" name="version1" class="odt-bookmark-anchor"></span>
+<span id="refheading398861881943603" name="refheading398861881943603" class="odt-bookmark-anchor"></span></p>
+<h2 id="82-version-1">8.2. <span style="color: #4f81bd">Version 1</span></h2>
+<p><img src="images/10000001000001E80000014EC2F618ED.png" width="244" height="167" style="width:6.451cm;height:4.415cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000001000001E80000014EC2F618ED.png" /></p>
+<p><span id="toc48548972" name="toc48548972" class="odt-bookmark-anchor"></span>
+<span id="lescriptprincipal" name="lescriptprincipal" class="odt-bookmark-anchor"></span>
+<span id="refheadingtoc1882273931965946" name="refheadingtoc1882273931965946" class="odt-bookmark-anchor"></span></p>
+<h3 id="821-das-hauptskript">8.2.1. <span style="color: #4f81bd">Das Hauptskript</span></h3>
+<p>Wir stellen ein erstes Programm vor, bei dem:</p>
+<ul>
+<li>die für die Steuerberechnung erforderlichen Daten fest im Code in Form von Listen und Konstanten hinterlegt sind;</li>
+<li>die Daten der Steuerzahler (verheiratet, Kinder, Gehalt) in einer ersten Textdatei <strong>[taxpayersdata.txt]</strong> gespeichert sind;</li>
+<li>die Ergebnisse der Steuerberechnung (verheiratet, Kinder, Gehalt, Steuer) in einer zweiten Textdatei <strong>[résultats.txt]</strong> gespeichert sind;</li>
+</ul>
+<p>Das Skript <strong>[v-01/main.py]</strong> lautet wie folgt:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-python">
+<span class="odt-code-line"><span class="odt-code-line-content"># Module</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">import</span><span style="color:#000000"> </span><span style="color:#6f008a">sys</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">from</span><span style="color:#000000"> </span><span style="color:#6f008a">impots</span><span style="color:#000000">.</span><span style="color:#6f008a">v01</span><span style="color:#000000">.</span><span style="color:#6f008a">shared</span><span style="color:#000000">.</span><span style="color:#6f008a">impôts_module_01</span><span style="color:#000000"> </span><span style="color:#0000ff">import</span><span style="color:#000000"> *</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># main -----------------------</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># Konstanten</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># Steuerzahlerdatei</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">DATA = </span><span style="color:#a31515">&quot;./data/taxpayersdata.txt&quot;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># Ergebnisdatei</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">RESULTATS = </span><span style="color:#a31515">&quot;./data/résultats.txt&quot;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">try</span><span style="color:#000000">:</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000"># Einlesen der Steuerpflichtigen-Daten</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    tax_payers = get_taxpayers_data(DATA)</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000"># Ergebnisliste</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    results = </span><span style="font-weight:bold;color:#000000">[]</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000"># Berechnung der Steuer der Steuerzahler</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="color:#0000ff">for</span><span style="color:#000000"> tax_payer </span><span style="color:#0000ff">in</span><span style="color:#000000"> tax_payers:</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#000000"># Die Steuerberechnung gibt ein Schlüsselwörterbuch zurück</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#000000"># [&#x27;marié&#x27;, &#x27;enfants&#x27;, &#x27;salaire&#x27;, &#x27;impôt&#x27;, &#x27;surcôte&#x27;, &#x27;décôte&#x27;, &#x27;réduction&#x27;, &#x27;taux&#x27;]</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        result = calcul_impôt(tax_payer</span><span style="font-weight:bold;color:#000000">[</span><span style="font-weight:bold;color:#a31515">&#x27;marié&#x27;</span><span style="font-weight:bold;color:#000000">]</span><span style="color:#000000">, tax_payer</span><span style="font-weight:bold;color:#000000">[</span><span style="font-weight:bold;color:#a31515">&#x27;enfants&#x27;</span><span style="font-weight:bold;color:#000000">]</span><span style="color:#000000">, tax_payer</span><span style="font-weight:bold;color:#000000">[</span><span style="font-weight:bold;color:#a31515">&#x27;salaire&#x27;</span><span style="font-weight:bold;color:#000000">]</span><span style="color:#000000">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#000000"># Das Wörterbuch wird zur Ergebnisliste hinzugefügt</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        results.append(result)</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000"># Die Ergebnisse werden gespeichert</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    record_results(RESULTATS, results)</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">except</span><span style="color:#000000"> </span><span style="color:#2b91af">BaseException</span><span style="color:#000000"> </span><span style="color:#0000ff">as</span><span style="color:#000000"> erreur:</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000"># Es können verschiedene Fehler auftreten: fehlende Datei, falscher Dateiinhalt</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000"># Der Fehler wird angezeigt und die Anwendung wird beendet</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    print(</span><span style="color:#a31515">f&quot;l&#x27;erreur suivante s&#x27;est produite : {erreur}]\n&quot;</span><span style="color:#000000">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="color:#6f008a">sys</span><span style="color:#000000">.exit()</span></span></span>
+</code></pre></div>
+
+<p><strong>Hinweise</strong></p>
+<ul>
+<li>Zeile 4: Es wird das Modul <strong>[impots.v01.modules.impôts_module_01]</strong> verwendet<span style="color: #6f008a">. </span>Zur Erinnerung: Dieser Pfad wird vom Stammverzeichnis des Projekts PyCharm aus gemessen;</li>
+<li>Zeile 10: Die Datei <strong>[data/taxpayersdata.txt]</strong> lautet wie folgt:</li>
+</ul>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-3-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-3-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-3-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-3-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-3-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-3-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-3-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-3-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-3-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-3-10">10</a></span>
+<span class="normal"><a href="#__codelineno-3-11">11</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1"></a>oui,2,55555
+<a id="__codelineno-3-2" name="__codelineno-3-2"></a>oui,2,50000
+<a id="__codelineno-3-3" name="__codelineno-3-3"></a>oui,3,50000
+<a id="__codelineno-3-4" name="__codelineno-3-4"></a>non,2,100000
+<a id="__codelineno-3-5" name="__codelineno-3-5"></a>non,3,100000
+<a id="__codelineno-3-6" name="__codelineno-3-6"></a>oui,3,100000
+<a id="__codelineno-3-7" name="__codelineno-3-7"></a>oui,5,100000
+<a id="__codelineno-3-8" name="__codelineno-3-8"></a>non,0,100000
+<a id="__codelineno-3-9" name="__codelineno-3-9"></a>oui,2,30000
+<a id="__codelineno-3-10" name="__codelineno-3-10"></a>non,0,200000
+<a id="__codelineno-3-11" name="__codelineno-3-11"></a>oui,3,200000
+</code></pre></div></td></tr></table></div>
+<p>Jede Zeile stellt ein Tupel aus drei Elementen dar: <strong>[marié / pacsé ou pas, nombre d&#x27;enfants, salaire annuel en euros]</strong>.</p>
+<ul>
+<li>Zeile 12: Die Datei, in der die Ergebnisse der Steuerberechnung für jeden Steuerpflichtigen aus der Datei <strong>[taxpayersdata.txt]</strong> gespeichert werden. Sie hat folgenden Inhalt:</li>
+</ul>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-4-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-4-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-4-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-4-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-4-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-4-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-4-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-4-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-4-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-4-10">10</a></span>
+<span class="normal"><a href="#__codelineno-4-11">11</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1"></a>{&#39;marié&#39;: &#39;oui&#39;, &#39;enfants&#39;: 2, &#39;salaire&#39;: 55555, &#39;impôt&#39;: 2814, &#39;surcôte&#39;: 0, &#39;décôte&#39;: 0, &#39;réduction&#39;: 0, &#39;taux&#39;: 0.14}
+<a id="__codelineno-4-2" name="__codelineno-4-2"></a>{&#39;marié&#39;: &#39;oui&#39;, &#39;enfants&#39;: 2, &#39;salaire&#39;: 50000, &#39;impôt&#39;: 1384, &#39;surcôte&#39;: 0, &#39;décôte&#39;: 384, &#39;réduction&#39;: 347, &#39;taux&#39;: 0.14}
+<a id="__codelineno-4-3" name="__codelineno-4-3"></a>{&#39;marié&#39;: &#39;oui&#39;, &#39;enfants&#39;: 3, &#39;salaire&#39;: 50000, &#39;impôt&#39;: 0, &#39;surcôte&#39;: 0, &#39;décôte&#39;: 720, &#39;réduction&#39;: 0, &#39;taux&#39;: 0.14}
+<a id="__codelineno-4-4" name="__codelineno-4-4"></a>{&#39;marié&#39;: &#39;non&#39;, &#39;enfants&#39;: 2, &#39;salaire&#39;: 100000, &#39;impôt&#39;: 19884, &#39;surcôte&#39;: 4480, &#39;décôte&#39;: 0, &#39;réduction&#39;: 0, &#39;taux&#39;: 0.41}
+<a id="__codelineno-4-5" name="__codelineno-4-5"></a>{&#39;marié&#39;: &#39;non&#39;, &#39;enfants&#39;: 3, &#39;salaire&#39;: 100000, &#39;impôt&#39;: 16782, &#39;surcôte&#39;: 7176, &#39;décôte&#39;: 0, &#39;réduction&#39;: 0, &#39;taux&#39;: 0.41}
+<a id="__codelineno-4-6" name="__codelineno-4-6"></a>{&#39;marié&#39;: &#39;oui&#39;, &#39;enfants&#39;: 3, &#39;salaire&#39;: 100000, &#39;impôt&#39;: 9200, &#39;surcôte&#39;: 2180, &#39;décôte&#39;: 0, &#39;réduction&#39;: 0, &#39;taux&#39;: 0.3}
+<a id="__codelineno-4-7" name="__codelineno-4-7"></a>{&#39;marié&#39;: &#39;oui&#39;, &#39;enfants&#39;: 5, &#39;salaire&#39;: 100000, &#39;impôt&#39;: 4230, &#39;surcôte&#39;: 0, &#39;décôte&#39;: 0, &#39;réduction&#39;: 0, &#39;taux&#39;: 0.14}
+<a id="__codelineno-4-8" name="__codelineno-4-8"></a>{&#39;marié&#39;: &#39;non&#39;, &#39;enfants&#39;: 0, &#39;salaire&#39;: 100000, &#39;impôt&#39;: 22986, &#39;surcôte&#39;: 0, &#39;décôte&#39;: 0, &#39;réduction&#39;: 0, &#39;taux&#39;: 0.41}
+<a id="__codelineno-4-9" name="__codelineno-4-9"></a>{&#39;marié&#39;: &#39;oui&#39;, &#39;enfants&#39;: 2, &#39;salaire&#39;: 30000, &#39;impôt&#39;: 0, &#39;surcôte&#39;: 0, &#39;décôte&#39;: 0, &#39;réduction&#39;: 0, &#39;taux&#39;: 0}
+<a id="__codelineno-4-10" name="__codelineno-4-10"></a>{&#39;marié&#39;: &#39;non&#39;, &#39;enfants&#39;: 0, &#39;salaire&#39;: 200000, &#39;impôt&#39;: 64210, &#39;surcôte&#39;: 7498, &#39;décôte&#39;: 0, &#39;réduction&#39;: 0, &#39;taux&#39;: 0.45}
+<a id="__codelineno-4-11" name="__codelineno-4-11"></a>{&#39;marié&#39;: &#39;oui&#39;, &#39;enfants&#39;: 3, &#39;salaire&#39;: 200000, &#39;impôt&#39;: 42842, &#39;surcôte&#39;: 17283, &#39;décôte&#39;: 0, &#39;réduction&#39;: 0, &#39;taux&#39;: 0.41}
+</code></pre></div></td></tr></table></div>
+<ul>
+<li>Zeile 16: Die in der <strong>Datei [taxpayersdata.txt]</strong> enthaltenen Steuerpflichtigen-Daten werden abgerufen. Es wird eine Liste von Schlüssel-Wörterbüchern <strong>[marié, enfants, salaire]</strong> abgerufen, wobei jedes Wörterbuch einen Steuerpflichtigen darstellt;</li>
+<li>Zeilen 17–25: Die Steuer der Steuerzahler aus der Liste <strong>[taxPayers]</strong> wird berechnet. Es wird eine Liste <strong>[results]</strong> abgerufen, deren jedes Element wiederum ein Schlüsselwörterbuch <strong>[marié, enfants, salaire, impôt, surcôte, décôte, réduction, taux]</strong> ist;</li>
+<li>Zeile 27: Die Ergebnisliste <strong>[results]</strong> wird in der Datei <strong>[résultats.txt]</strong> in der oben gezeigten Form gespeichert;</li>
+<li>Zeilen 28–32: Alle Ausnahmen, die aus dem Modul <strong>[impots.v01.modules.impôts_module_01]</strong> auftreten können, werden abgefangen;</li>
+</ul>
+<p>Wir werden nun die drei Funktionen näher erläutern, die vom Skript <strong>[main]</strong> verwendet werden:</p>
+<ul>
+<li><strong>[get_taxpayers_data]</strong>: zum Einlesen der Steuerpflichtigen-Daten;</li>
+<li><strong>[calcul_impôt]</strong>: zur Berechnung der Steuer dieser Steuerzahler;</li>
+<li><strong>[record_results]</strong>: zum Speichern der Ergebnisse in einer Textdatei;</li>
+</ul>
+<p>Alle diese Funktionen befinden sich im Modul <strong>[impots.modules.impôts_module_01]</strong>.</p>
+<p><span id="toc48548973" name="toc48548973" class="odt-bookmark-anchor"></span>
+<span id="refheadingtoc2521312924280206" name="refheadingtoc2521312924280206" class="odt-bookmark-anchor"></span></p>
+<h3 id="822-das-modul-impotsv01sharedimpots_module_01">8.2.2. <span style="color: #4f81bd"><strong>Das Modul</strong> [impots.v01.shared.impôts_module_01]</span></h3>
+<p>Die für die Steuerberechnung erforderlichen Funktionen wurden im Modul <strong>[impots.v01.shared.impôts_module_01]</strong> zusammengefasst:</p>
+<p><img src="images/10000000000005A80000034C7B8390E7.png" width="633" height="369" style="width:16.739cm;height:9.758cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000005A80000034C7B8390E7.png" /></p>
+<ul>
+<li>in <strong>[1]</strong>: Definition der Konstanten für die Steuerberechnung;</li>
+<li>in <strong>[2]</strong>: die Liste der Funktionen des Moduls;</li>
+</ul>
+<p><span id="toc48548974" name="toc48548974" class="odt-bookmark-anchor"></span>
+<span id="refheadingtoc2521332924280206" name="refheadingtoc2521332924280206" class="odt-bookmark-anchor"></span></p>
+<h3 id="823-die-funktion-get_taxpayers_data">8.2.3. <span style="color: #4f81bd"><strong>Die Funktion</strong> [get_taxpayers_data]</span></h3>
+<p>Die Funktion <strong>[get_taxpayers_data]</strong> lautet wie folgt:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-python">
+<span class="odt-code-line"><span class="odt-code-line-content"># Importe</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">import<span style="color:#000000"> </span><span style="color:#6f008a">codecs</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">…</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># Lesen der Steuerpflichtigen-Daten</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># ----------------------------------------</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">def</span><span style="color:#000000"> get_taxpayers_data(</span><span style="color:#808080">taxpayers_filename</span><span style="color:#000000">: </span><span style="color:#2b91af">str</span><span style="color:#000000">) -&gt; </span><span style="color:#2b91af">list</span><span style="color:#000000">:</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000"># Auslesen der Steuerzahlerdaten</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    file = </span><span style="color:#0000ff">None</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="color:#0000ff">try</span><span style="color:#000000">:</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#000000"># Liste der Steuerzahler</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        taxpayers = </span><span style="font-weight:bold;color:#000000">[]</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#000000"># Öffnen der Datei</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        file = </span><span style="color:#6f008a">codecs</span><span style="color:#000000">.open(</span><span style="color:#808080">taxpayers_filename</span><span style="color:#000000">, </span><span style="color:#a31515">&quot;r&quot;</span><span style="color:#000000">, </span><span style="color:#a31515">&quot;utf8&quot;</span><span style="color:#000000">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#000000"># Die erste Zeile der Steuerzahlerdatei wird gelesen</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        ligne = file.readline().strip()</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#000000"># solange noch eine Zeile zu verarbeiten ist</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        </span><span style="color:#0000ff">while</span><span style="color:#000000"> ligne != </span><span style="color:#a31515">&#x27;&#x27;</span><span style="color:#000000">:</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            <span style="color:#000000"># werden die drei Felder „verheiratet“, „Kinder“ und „Gehalt“ abgerufen, aus denen die Zeile besteht</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">            (marié, enfants, salaire) = ligne.split(</span><span style="color:#a31515">&quot;,&quot;</span><span style="color:#000000">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            <span style="color:#000000"># sie werden zur Liste der Steuerzahler hinzugefügt</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">            taxpayers.append({</span><span style="color:#a31515">&#x27;marié&#x27;</span><span style="color:#000000">: marié.strip().lower(), </span><span style="color:#a31515">&#x27;enfants&#x27;</span><span style="color:#000000">: </span><span style="color:#2b91af">int</span><span style="color:#000000">(enfants), </span><span style="color:#a31515">&#x27;salaire&#x27;</span><span style="color:#000000">: </span><span style="color:#2b91af">int</span><span style="color:#000000">(salaire)})</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            <span style="color:#000000"># Es wird eine neue Zeile aus der Steuerzahlerdatei gelesen</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            ligne = file.readline().strip()</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#000000"># Das Ergebnis wird ausgegeben</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        </span><span style="color:#0000ff">return</span><span style="color:#000000"> taxpayers</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="color:#0000ff">finally</span><span style="color:#000000">:</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#000000"># Die Datei wird geschlossen, falls sie geöffnet war</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        </span><span style="color:#0000ff">if</span><span style="color:#000000"> file:</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            file.close()</span></span>
+</code></pre></div>
+
+<p><strong>Anmerkungen</strong></p>
+<ul>
+<li>Zeile 7: <strong>[taxpayers_filename]</strong> ist der Name der zu verarbeitenden Datei. Die Funktion gibt eine Liste zurück;</li>
+<li>Zeilen 18–24: Die Schleife zur Verarbeitung der Zeilen <strong>[marié, enfants, salaire]</strong> aus der Textdatei;</li>
+<li>Zeile 20: Die drei Elemente der Zeile werden abgerufen. Dabei wird davon ausgegangen, dass die Zeile syntaktisch korrekt ist, d. h., dass sie tatsächlich die drei erwarteten Elemente enthält;</li>
+<li>Zeile 22: Es wird ein Wörterbuch mit den Schlüsseln <strong>[marié, enfants, salaire]</strong> erstellt, und dieses Wörterbuch wird der Liste <strong>[taxPayers]</strong> hinzugefügt;</li>
+<li>Zeile 26: Sobald die Datei verarbeitet ist, wird die Liste <strong>„[taxPayers]“</strong> zurückgegeben;</li>
+<li>Zeilen 10–30: Es ist zu beachten, dass in Zeile 10 keine Klausel <strong>[catch]</strong> zu <strong>[try]</strong> hinzugefügt wurde. Die Klausel <strong>[catch]</strong> ist nicht zwingend erforderlich. In Zeile 27 wurde eine Klausel <strong>[finally]</strong> eingefügt, um die Textdatei in jedem Fall zu schließen, unabhängig davon, ob ein Fehler vorliegt oder nicht;</li>
+<li>diese try/finally-Struktur lässt eine mögliche Ausnahme durch (es gibt kein catch). Diese Ausnahme wird an das Hauptskript <strong>[main]</strong> weitergeleitet, das daraufhin beendet wird und die Ausnahme anzeigt (siehe Abschnitt |Das Hauptskript|). Dieser Mechanismus wurde für die meisten Funktionen des Moduls verwendet;</li>
+</ul>
+<p><span id="toc48548975" name="toc48548975" class="odt-bookmark-anchor"></span>
+<span id="refheadingtoc2521352924280206" name="refheadingtoc2521352924280206" class="odt-bookmark-anchor"></span></p>
+<h3 id="824-die-funktion-calcul_impot">8.2.4. <span style="color: #4f81bd"><strong>Die Funktion</strong> [calcul_impôt]</span></h3>
+<p>Die Funktion <strong>[calcul_impôt]</strong> lautet wie folgt:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-python">
+<span class="odt-code-line"><span class="odt-code-line-content"># Importe</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">import</span><span style="color:#000000"> </span><span style="color:#6f008a">codecs</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">import</span><span style="color:#000000"> </span><span style="color:#6f008a">math</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># Steuerklassen für das Jahr 2019</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">limites = </span><span style="font-weight:bold;color:#000000">[9964, 27519, 73779, 156244, 0]</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">coeffr = </span><span style="font-weight:bold;color:#000000">[0, 0.14, 0.3, 0.41, 0.45]</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">coeffn = </span><span style="font-weight:bold;color:#000000">[0, 1394.96, 5798, 13913.69, 20163.45]</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># Konstanten für die Steuerberechnung 2019</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">PLAFOND_QF_DEMI_PART = 1551</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">PLAFOND_REVENUS_CELIBATAIRE_POUR_REDUCTION = 21037</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">PLAFOND_REVENUS_COUPLE_POUR_REDUCTION = 42074</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">VALEUR_REDUC_DEMI_PART = 3797</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">PLAFOND_DECOTE_CELIBATAIRE = 1196</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">PLAFOND_DECOTE_COUPLE = 1970</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">PLAFOND_IMPOT_COUPLE_POUR_DECOTE = 2627</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">PLAFOND_IMPOT_CELIBATAIRE_POUR_DECOTE = 1595</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">ABATTEMENT_DIXPOURCENT_MAX = 12502</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">ABATTEMENT_DIXPOURCENT_MIN = 437</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">…</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># Steuerberechnung</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># ----------------------------------------</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">def</span><span style="color:#000000"> calcul_impôt(</span><span style="color:#808080">marié</span><span style="color:#000000">: </span><span style="color:#2b91af">str</span><span style="color:#000000">, </span><span style="color:#808080">enfants</span><span style="color:#000000">: </span><span style="color:#2b91af">int</span><span style="color:#000000">, </span><span style="color:#808080">salaire</span><span style="color:#000000">: </span><span style="color:#2b91af">int</span><span style="color:#000000">) -&gt; </span><span style="color:#2b91af">dict</span><span style="color:#000000">:</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000"># verheiratet: ja, nein</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000"># Kinder: Anzahl der Kinder</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000"># Gehalt: Jahresgehalt</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000"># Grenzwerte, Koeffizient a, Koeffizient b: Datentabellen zur Steuerberechnung</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000">#</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000"># Steuerberechnung mit Kindern</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    result1 = calcul_impôt_2(</span><span style="color:#808080">marié</span><span style="color:#000000">, </span><span style="color:#808080">enfants</span><span style="color:#000000">, </span><span style="color:#808080">salaire</span><span style="color:#000000">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    impot1 = result1</span><span style="font-weight:bold;color:#000000">[</span><span style="font-weight:bold;color:#a31515">&quot;impôt&quot;</span><span style="font-weight:bold;color:#000000">]</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000"># Steuerberechnung ohne Kinder</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="color:#0000ff">if</span><span style="color:#000000"> </span><span style="color:#808080">enfants</span><span style="color:#000000"> != 0:</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        result2 = calcul_impôt_2(</span><span style="color:#808080">marié</span><span style="color:#000000">, 0, </span><span style="color:#808080">salaire</span><span style="color:#000000">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        impot2 = result2</span><span style="font-weight:bold;color:#000000">[</span><span style="font-weight:bold;color:#a31515">&quot;impôt&quot;</span><span style="font-weight:bold;color:#000000">]</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#000000"># Anwendung der Obergrenze für den Familienquotienten</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        </span><span style="color:#0000ff">if</span><span style="color:#000000"> </span><span style="color:#808080">enfants</span><span style="color:#000000"> &lt; 3:</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            <span style="color:#000000"># PLAFOND_QF_DEMI_PART Euro für die ersten beiden Kinder</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">            impot2 = impot2 - </span><span style="color:#808080">enfants</span><span style="color:#000000"> * PLAFOND_QF_DEMI_PART</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        </span><span style="color:#0000ff">else</span><span style="color:#000000">:</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            <span style="color:#000000"># PLAFOND_QF_DEMI_PART Euro für die ersten beiden Kinder, das Doppelte für die folgenden</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">            impot2 = impot2 - 2 * PLAFOND_QF_DEMI_PART - (</span><span style="color:#808080">enfants</span><span style="color:#000000"> - 2) * 2 * PLAFOND_QF_DEMI_PART</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="color:#0000ff">else</span><span style="color:#000000">:</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        impot2 = impot1</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        result2 = result1</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000"># Es gilt der höchste Steuersatz mit dem dazugehörigen Steuersatz und dem entsprechenden Zuschlag</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="color:#0000ff">if</span><span style="color:#000000"> impot1 &gt; impot2:</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        impot = impot1</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        taux = result1</span><span style="font-weight:bold;color:#000000">[</span><span style="font-weight:bold;color:#a31515">&quot;taux&quot;</span><span style="font-weight:bold;color:#000000">]</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        surcôte = result1</span><span style="font-weight:bold;color:#000000">[</span><span style="font-weight:bold;color:#a31515">&quot;surcôte&quot;</span><span style="font-weight:bold;color:#000000">]</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="color:#0000ff">else</span><span style="color:#000000">:</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        surcôte = impot2 - impot1 + result2</span><span style="font-weight:bold;color:#000000">[</span><span style="font-weight:bold;color:#a31515">&quot;surcôte&quot;</span><span style="font-weight:bold;color:#000000">]</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        impot = impot2</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        taux = result2</span><span style="font-weight:bold;color:#000000">[</span><span style="font-weight:bold;color:#a31515">&quot;taux&quot;</span><span style="font-weight:bold;color:#000000">]</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000"># Berechnung eines eventuellen Steuerabzugs</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    décôte = get_décôte(</span><span style="color:#808080">marié</span><span style="color:#000000">, </span><span style="color:#808080">salaire</span><span style="color:#000000">, impot)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    impot -= décôte</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000"># Berechnung einer möglichen Steuerermäßigung</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    réduction = get_réduction(</span><span style="color:#808080">marié</span><span style="color:#000000">, </span><span style="color:#808080">salaire</span><span style="color:#000000">, </span><span style="color:#808080">enfants</span><span style="color:#000000">, impot)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    impot -= réduction</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000"># Ergebnis</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="color:#0000ff">return</span><span style="color:#000000"> {</span><span style="color:#a31515">&quot;marié&quot;</span><span style="color:#000000">: </span><span style="color:#808080">marié</span><span style="color:#000000">, </span><span style="color:#a31515">&quot;enfants&quot;</span><span style="color:#000000">: </span><span style="color:#808080">enfants</span><span style="color:#000000">, </span><span style="color:#a31515">&quot;salaire&quot;</span><span style="color:#000000">: </span><span style="color:#808080">salaire</span><span style="color:#000000">, </span><span style="color:#a31515">&quot;impôt&quot;</span><span style="color:#000000">: </span><span style="color:#6f008a">math</span><span style="color:#000000">.floor(impot), </span><span style="color:#a31515">&quot;surcôte&quot;</span><span style="color:#000000">: surcôte,</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">            </span><span style="color:#a31515">&quot;décôte&quot;</span><span style="color:#000000">: décôte, </span><span style="color:#a31515">&quot;réduction&quot;</span><span style="color:#000000">: réduction, </span><span style="color:#a31515">&quot;taux&quot;</span><span style="color:#000000">: taux}</span></span></span>
+</code></pre></div>
+
+<p><strong>Anmerkungen</strong></p>
+<ul>
+<li>Zeilen 6–8: die Steuerklassen (siehe Abschnitt |Berechnung der Bruttosteuer|);</li>
+<li>Zeilen 11–20: die Konstanten für die Steuerberechnung;</li>
+<li>Es ist zu beachten, dass die in den Zeilen 5–20 initialisierten Elemente für die Funktionen, die wir beschreiben werden, global sind. Sie sind daher bekannt, solange die Funktion, die sie verwendet, keine Variablen mit denselben Namen deklariert;</li>
+<li>Die Zahlen in den Zeilen 5–20 ändern sich jedes Jahr. Hier handelt es sich um die Zahlen für 2019;</li>
+<li>Zeile 25: Die Funktion <strong>[calcul_impôt]</strong> erhält drei Parameter:<ul>
+<li><strong>[marié]</strong>: ja/nein, gibt an, ob der Steuerpflichtige verheiratet ist oder in einer eingetragenen Lebenspartnerschaft lebt;</li>
+<li><strong>[enfants]</strong>: die Anzahl seiner Kinder;</li>
+<li><strong>[salaire]</strong>: sein Jahresgehalt in Euro;</li>
+</ul>
+</li>
+<li>Zeilen 31–33: Berechnung der Steuer unter Berücksichtigung der Kinder; </li>
+<li>Zeilen 34–47: Diese Zeilen dienen der Umsetzung der Obergrenze für den Familienquotienten (siehe Abschnitt |Obergrenze für den Familienquotienten|);</li>
+<li>Zeilen 49–57: Diese Zeilen berechnen den Steuersatz des Steuerpflichtigen sowie einen eventuellen Aufschlag (siehe Abschnitt |Fälle mit hohem Einkommen|);</li>
+<li>Zeilen 59–61: Berechnung eines eventuellen Steuerabzugs (siehe Abschnitt |Berechnung des Steuerabzugs|);</li>
+<li>Zeilen 62–64: Berechnung einer eventuellen Ermäßigung der zu zahlenden Steuer (siehe Abschnitt |Berechnung der Steuerermäßigung|);</li>
+</ul>
+<p>Der Algorithmus ist recht komplex, weshalb wir nicht über die in den Kommentaren enthaltenen Angaben hinausgehen werden. Der Algorithmus implementiert die im Abschnitt <a href="#leprobleme"><u><span style="color: #0563c1">|Das</span></u></a> Problem| beschriebene Methode zur Steuerberechnung.</p>
+<p><span id="toc48548976" name="toc48548976" class="odt-bookmark-anchor"></span>
+<span id="refheadingtoc2521372924280206" name="refheadingtoc2521372924280206" class="odt-bookmark-anchor"></span></p>
+<h3 id="825-die-funktion-calcul_impot_2">8.2.5. <span style="color: #4f81bd"><strong>Die Funktion</strong> [calcul_impôt_2]</span></h3>
+<p>Die Funktion <strong>[calcul_impôt]</strong> ruft die folgende Funktion <strong>[calcul_impôt_2]</strong> auf:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-python">
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">def</span> calcul_impôt_2(<span style="color:#808080">marié</span>: <span style="color:#2b91af">str</span>, <span style="color:#808080">enfants</span>: <span style="color:#2b91af">int</span>, <span style="color:#808080">salaire</span>: <span style="color:#2b91af">int</span>) -&gt; <span style="color:#2b91af">list</span>:</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    # verheiratet: ja, nein</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    # Kinder: Anzahl der Kinder</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    # Gehalt: Jahresgehalt</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    # Grenzen, Koeffizient, Koeffizient: die Datentabellen zur Berechnung der Steuer</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#008000">#</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    # Anzahl der Anteile</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#808080">marié</span> = <span style="color:#808080">marié</span>.strip().lower()</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">if</span> <span style="color:#808080">marié</span> == <span style="color:#a31515">&quot;oui&quot;</span>:</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        nb_parts = <span style="color:#808080">enfants</span> / 2 + 2</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">else</span>:</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        nb_parts = <span style="color:#808080">enfants</span> / 2 + 1</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    # 1 Anteil pro Kind ab dem dritten</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">if</span> <span style="color:#808080">enfants</span> &gt;= 3:</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        # ein halber Anteil zusätzlich für jedes Kind ab dem dritten</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        nb_parts += 0.5 * (<span style="color:#808080">enfants</span> - 2)</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    # steuerpflichtiges Einkommen</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    revenu_imposable = get_revenu_imposable(<span style="color:#808080">salaire</span>)</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    # Zuschlag</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    surcôte = <span style="color:#6f008a">math</span>.floor(revenu_imposable - 0.9 * <span style="color:#808080">salaire</span>)</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    # für Rundungsprobleme</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">if</span> surcôte &lt; 0:</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        surcôte = 0</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    # Familienquotient</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    quotient = revenu_imposable / nb_parts</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    # wird am Ende der Grenzwertetabelle eingefügt, um die nachfolgende Schleife zu beenden</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    limites<span style="font-weight:bold">[len(limites) - 1]</span> = quotient</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    # Steuerberechnung</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    i = 0</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">while</span> quotient &gt; limites<span style="font-weight:bold">[i]</span>:</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        i += 1</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        # Da der Familienquotient am Ende des Grenzwert-Arrays platziert wurde, wird die vorherige Schleife</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    # kann nicht über die Grenzen des Grenzwert-Arrays hinausgehen</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    # Nun kann die Steuer berechnet werden</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    impôt = <span style="color:#6f008a">math</span>.floor(revenu_imposable * coeffr<span style="font-weight:bold">[i]</span> - nb_parts * coeffn<span style="font-weight:bold">[i]</span>)</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    # Ergebnis</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">return</span> {<span style="color:#a31515">&quot;impôt&quot;</span>: impôt, <span style="color:#a31515">&quot;surcôte&quot;</span>: surcôte, <span style="color:#a31515">&quot;taux&quot;</span>: coeffr<span style="font-weight:bold">[i]</span>}</span></span>
+</code></pre></div>
+
+<p>Dieser Algorithmus wurde in Abschnitt 8.1.1 beschrieben.</p>
+<p><span id="toc48548977" name="toc48548977" class="odt-bookmark-anchor"></span>
+<span id="refheadingtoc2521392924280206" name="refheadingtoc2521392924280206" class="odt-bookmark-anchor"></span></p>
+<h3 id="826-die-funktion-get_decote">8.2.6. <span style="color: #4f81bd"><strong>Die Funktion</strong> [get_décôte]</span></h3>
+<p>Die Funktion <strong>[get_décôte]</strong> implementiert die Berechnung eines eventuellen Steuerabschlags (Abschnitt <a href="#calculdela"><u><span style="color: #0563c1">|Berechnung des</span></u></a> Steuerabschlags|):</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-python">
+<span class="odt-code-line"><span class="odt-code-line-content"># berechnet einen eventuellen Abschlag</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">def</span><span style="color:#000000"> get_décôte(</span><span style="color:#808080">marié</span><span style="color:#000000">: </span><span style="color:#2b91af">str</span><span style="color:#000000">, </span><span style="color:#808080">salaire</span><span style="color:#000000">: </span><span style="color:#2b91af">int</span><span style="color:#000000">, </span><span style="color:#808080">impots</span><span style="color:#000000">: </span><span style="color:#2b91af">int</span><span style="color:#000000">) -&gt; </span><span style="color:#2b91af">int</span><span style="color:#000000">:</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000"># Anfangswert des Abschlags: Null</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    décôte = 0</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000"># Höchststeuerbetrag für den Steuerabzug</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    plafond_impôt_pour_décôte = PLAFOND_IMPOT_COUPLE_POUR_DECOTE </span><span style="color:#0000ff">if</span><span style="color:#000000"> </span><span style="color:#808080">marié</span><span style="color:#000000"> == </span><span style="color:#a31515">&quot;oui&quot;</span><span style="color:#000000"> </span><span style="color:#0000ff">else</span><span style="color:#000000"> PLAFOND_IMPOT_CELIBATAIRE_POUR_DECOTE</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="color:#0000ff">if</span><span style="color:#000000"> </span><span style="color:#808080">impots</span><span style="color:#000000"> &lt; plafond_impôt_pour_décôte:</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#000000"># Höchstbetrag des Abschlags</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        plafond_décôte = PLAFOND_DECOTE_COUPLE </span><span style="color:#0000ff">if</span><span style="color:#000000"> </span><span style="color:#808080">marié</span><span style="color:#000000"> == </span><span style="color:#a31515">&quot;oui&quot;</span><span style="color:#000000"> </span><span style="color:#0000ff">else</span><span style="color:#000000"> PLAFOND_DECOTE_CELIBATAIRE</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#000000"># Theoretischer Abschlag</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        décôte = plafond_décôte - 0.75 * </span><span style="color:#808080">impots</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#000000"># Der Abschlag darf den Steuerbetrag nicht überschreiten</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        </span><span style="color:#0000ff">if</span><span style="color:#000000"> décôte &gt; </span><span style="color:#808080">impots</span><span style="color:#000000">:</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">            décôte = </span><span style="color:#808080">impots</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#000000"># kein Abschlag &lt;0</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        </span><span style="color:#0000ff">if</span><span style="color:#000000"> décôte &lt; 0:</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            décôte = 0</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000"># Ergebnis</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="color:#0000ff">return</span><span style="color:#000000"> </span><span style="color:#6f008a">math</span><span style="color:#000000">.ceil(décôte)</span></span></span>
+</code></pre></div>
+
+<p><span id="toc48548978" name="toc48548978" class="odt-bookmark-anchor"></span>
+<span id="refheadingtoc2521412924280206" name="refheadingtoc2521412924280206" class="odt-bookmark-anchor"></span></p>
+<h3 id="827-die-funktion-get_reduction">8.2.7. <span style="color: #4f81bd"><strong>Die Funktion</strong> [get_réduction]</span></h3>
+<p>Die Funktion <strong>[get_réduction]</strong> implementiert die Berechnung einer eventuellen Ermäßigung der zu zahlenden Steuer (Abschnitt <a href="#calculdela1"><u><span style="color: #0563c1">|Berechnung der Steuerermäßigung</span></u></a>|):</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-python">
+<span class="odt-code-line"><span class="odt-code-line-content"># berechnet eine eventuelle Ermäßigung</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">def</span><span style="color:#000000"> get_réduction(</span><span style="color:#808080">marié</span><span style="color:#000000">: </span><span style="color:#2b91af">str</span><span style="color:#000000">, </span><span style="color:#808080">salaire</span><span style="color:#000000">: </span><span style="color:#2b91af">int</span><span style="color:#000000">, </span><span style="color:#808080">enfants</span><span style="color:#000000">: </span><span style="color:#2b91af">int</span><span style="color:#000000">, </span><span style="color:#808080">impots</span><span style="color:#000000">: </span><span style="color:#2b91af">int</span><span style="color:#000000">) -&gt; </span><span style="color:#2b91af">int</span><span style="color:#000000">:</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000"># Einkommensobergrenze für den Anspruch auf den 20-prozentigen Nachlass</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    plafond_revenu_pour_réduction = PLAFOND_REVENUS_COUPLE_POUR_REDUCTION </span><span style="color:#0000ff">if</span><span style="color:#000000"> </span><span style="color:#808080">marié</span><span style="color:#000000"> == </span><span style="color:#a31515">&quot;oui&quot;</span><span style="color:#000000"> </span><span style="color:#0000ff">else</span><span style="color:#000000"> PLAFOND_REVENUS_CELIBATAIRE_POUR_REDUCTION</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    plafond_revenu_pour_réduction += </span><span style="color:#808080">enfants</span><span style="color:#000000"> * VALEUR_REDUC_DEMI_PART</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="color:#0000ff">if</span><span style="color:#000000"> </span><span style="color:#808080">enfants</span><span style="color:#000000"> &gt; 2:</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        plafond_revenu_pour_réduction += (</span><span style="color:#808080">enfants</span><span style="color:#000000"> - 2) * VALEUR_REDUC_DEMI_PART</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000"># steuerpflichtiges Einkommen</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    revenu_imposable = get_revenu_imposable(</span><span style="color:#808080">salaire</span><span style="color:#000000">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000"># Ermäßigung</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    réduction = 0</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="color:#0000ff">if</span><span style="color:#000000"> revenu_imposable &lt; plafond_revenu_pour_réduction:</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#000000"># Ermäßigung von 20 %</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        réduction = 0.2 * </span><span style="color:#808080">impots</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000"># Ergebnis</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="color:#0000ff">return</span><span style="color:#000000"> </span><span style="color:#6f008a">math</span><span style="color:#000000">.ceil(réduction)</span></span></span>
+</code></pre></div>
+
+<p><span id="toc48548979" name="toc48548979" class="odt-bookmark-anchor"></span>
+<span id="refheadingtoc2521432924280206" name="refheadingtoc2521432924280206" class="odt-bookmark-anchor"></span></p>
+<h3 id="828-die-funktion-get_revenu_imposable">8.2.8. <span style="color: #4f81bd"><strong>Die Funktion</strong> [get_revenu_imposable]</span></h3>
+<p>Die Funktion <strong>[get_revenu_imposable]</strong> berechnet das zu versteuernde Einkommen aus dem Jahresgehalt:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-python">
+<span class="odt-code-line"><span class="odt-code-line-content"># revenu_imposable = salaireAnnuel – Freibetrag</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># Der Freibetrag hat einen Mindest- und einen Höchstwert</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># ----------------------------------------</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">def</span><span style="color:#000000"> get_revenu_imposable(</span><span style="color:#808080">salaire</span><span style="color:#000000">: </span><span style="color:#2b91af">int</span><span style="color:#000000">) -&gt; </span><span style="color:#2b91af">int</span><span style="color:#000000">:</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000"># Abzug von 10 % des Gehalts</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    abattement = 0.1 * </span><span style="color:#808080">salaire</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000"># Dieser Abschlag darf ABATTEMENT_DIXPOURCENT_MAX nicht überschreiten</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="color:#0000ff">if</span><span style="color:#000000"> abattement &gt; ABATTEMENT_DIXPOURCENT_MAX:</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        abattement = ABATTEMENT_DIXPOURCENT_MAX</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000"># Der Freibetrag darf nicht unter ABATTEMENT_DIXPOURCENT_MIN liegen</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="color:#0000ff">if</span><span style="color:#000000"> abattement &lt; ABATTEMENT_DIXPOURCENT_MIN:</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        abattement = ABATTEMENT_DIXPOURCENT_MIN</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000"># steuerpflichtiges Einkommen</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    revenu_imposable = </span><span style="color:#808080">salaire</span><span style="color:#000000"> - abattement</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000"># Ergebnis</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="color:#0000ff">return</span><span style="color:#000000"> </span><span style="color:#6f008a">math</span><span style="color:#000000">.floor(revenu_imposable)</span></span></span>
+</code></pre></div>
+
+<p><span id="toc48548980" name="toc48548980" class="odt-bookmark-anchor"></span>
+<span id="refheadingtoc2521452924280206" name="refheadingtoc2521452924280206" class="odt-bookmark-anchor"></span></p>
+<h3 id="829-die-funktion-record_results">8.2.9. <span style="color: #4f81bd"><strong>Die Funktion</strong> [record_results]</span></h3>
+<p>Die Funktion <strong>[record_results]</strong> speichert die Ergebnisse der Steuerberechnung in einer Textdatei:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-python">
+<span class="odt-code-line"><span class="odt-code-line-content"># Ergebnisse in eine Textdatei schreiben</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># ----------------------------------------</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">def</span><span style="color:#000000"> record_results(</span><span style="color:#808080">results_filename</span><span style="color:#000000">: </span><span style="color:#2b91af">str</span><span style="color:#000000">, </span><span style="color:#808080">results</span><span style="color:#000000">: </span><span style="color:#2b91af">list</span><span style="color:#000000">):</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000"># results_filename: Name der Textdatei, in die die Ergebnisse geschrieben werden sollen</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000"># results: die Liste der Ergebnisse in Form einer Liste von Wörterbüchern</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000"># Jedes Wörterbuch wird in einer Textzeile geschrieben</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    résultats = </span><span style="color:#0000ff">None</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="color:#0000ff">try</span><span style="color:#000000">:</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#000000"># Öffnen der Ergebnisdatei</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        résultats = </span><span style="color:#6f008a">codecs</span><span style="color:#000000">.open(</span><span style="color:#808080">results_filename</span><span style="color:#000000">, </span><span style="color:#a31515">&quot;w&quot;</span><span style="color:#000000">, </span><span style="color:#a31515">&quot;utf8&quot;</span><span style="color:#000000">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#000000"># Auswertung der Steuerzahler</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        </span><span style="color:#0000ff">for</span><span style="color:#000000"> result </span><span style="color:#0000ff">in</span><span style="color:#000000"> </span><span style="color:#808080">results</span><span style="color:#000000">:</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            <span style="color:#000000"># Das Ergebnis wird in die Ergebnisdatei geschrieben</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">            résultats.write(</span><span style="color:#a31515">f&quot;{result}\n&quot;</span><span style="color:#000000">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            <span style="color:#000000"># Nächster Steuerpflichtiger</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="color:#0000ff">finally</span><span style="color:#000000">:</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#000000"># Die Datei wird geschlossen, falls sie geöffnet war</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        </span><span style="color:#0000ff">if</span><span style="color:#000000"> résultats:</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            résultats.close()</span></span>
+</code></pre></div>
+
+<p><span id="toc48548981" name="toc48548981" class="odt-bookmark-anchor"></span>
+<span id="refheadingtoc2521472924280206" name="refheadingtoc2521472924280206" class="odt-bookmark-anchor"></span></p>
+<h3 id="8210-die-ergebnisse">8.2.10. <span style="color: #4f81bd">Die Ergebnisse</span></h3>
+<p>Wie bereits erwähnt, mit der folgenden Steuerpflichtigen-Datei <strong>[taxpayersdata.txt]</strong>:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-5-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-5-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-5-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-5-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-5-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-5-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-5-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-5-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-5-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-5-10">10</a></span>
+<span class="normal"><a href="#__codelineno-5-11">11</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1"></a>oui,2,55555
+<a id="__codelineno-5-2" name="__codelineno-5-2"></a>oui,2,50000
+<a id="__codelineno-5-3" name="__codelineno-5-3"></a>oui,3,50000
+<a id="__codelineno-5-4" name="__codelineno-5-4"></a>non,2,100000
+<a id="__codelineno-5-5" name="__codelineno-5-5"></a>non,3,100000
+<a id="__codelineno-5-6" name="__codelineno-5-6"></a>oui,3,100000
+<a id="__codelineno-5-7" name="__codelineno-5-7"></a>oui,5,100000
+<a id="__codelineno-5-8" name="__codelineno-5-8"></a>non,0,100000
+<a id="__codelineno-5-9" name="__codelineno-5-9"></a>oui,2,30000
+<a id="__codelineno-5-10" name="__codelineno-5-10"></a>non,0,200000
+<a id="__codelineno-5-11" name="__codelineno-5-11"></a>oui,3,200000
+</code></pre></div></td></tr></table></div>
+<p>erstellt das Skript <strong>[main.py]</strong> die folgende Datei <strong>[résultats.txt]</strong>:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-6-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-6-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-6-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-6-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-6-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-6-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-6-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-6-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-6-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-6-10">10</a></span>
+<span class="normal"><a href="#__codelineno-6-11">11</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1"></a>{&#39;marié&#39;: &#39;oui&#39;, &#39;enfants&#39;: 2, &#39;salaire&#39;: 55555, &#39;impôt&#39;: 2814, &#39;surcôte&#39;: 0, &#39;décôte&#39;: 0, &#39;réduction&#39;: 0, &#39;taux&#39;: 0.14}
+<a id="__codelineno-6-2" name="__codelineno-6-2"></a>{&#39;marié&#39;: &#39;oui&#39;, &#39;enfants&#39;: 2, &#39;salaire&#39;: 50000, &#39;impôt&#39;: 1384, &#39;surcôte&#39;: 0, &#39;décôte&#39;: 384, &#39;réduction&#39;: 347, &#39;taux&#39;: 0.14}
+<a id="__codelineno-6-3" name="__codelineno-6-3"></a>{&#39;marié&#39;: &#39;oui&#39;, &#39;enfants&#39;: 3, &#39;salaire&#39;: 50000, &#39;impôt&#39;: 0, &#39;surcôte&#39;: 0, &#39;décôte&#39;: 720, &#39;réduction&#39;: 0, &#39;taux&#39;: 0.14}
+<a id="__codelineno-6-4" name="__codelineno-6-4"></a>{&#39;marié&#39;: &#39;non&#39;, &#39;enfants&#39;: 2, &#39;salaire&#39;: 100000, &#39;impôt&#39;: 19884, &#39;surcôte&#39;: 4480, &#39;décôte&#39;: 0, &#39;réduction&#39;: 0, &#39;taux&#39;: 0.41}
+<a id="__codelineno-6-5" name="__codelineno-6-5"></a>{&#39;marié&#39;: &#39;non&#39;, &#39;enfants&#39;: 3, &#39;salaire&#39;: 100000, &#39;impôt&#39;: 16782, &#39;surcôte&#39;: 7176, &#39;décôte&#39;: 0, &#39;réduction&#39;: 0, &#39;taux&#39;: 0.41}
+<a id="__codelineno-6-6" name="__codelineno-6-6"></a>{&#39;marié&#39;: &#39;oui&#39;, &#39;enfants&#39;: 3, &#39;salaire&#39;: 100000, &#39;impôt&#39;: 9200, &#39;surcôte&#39;: 2180, &#39;décôte&#39;: 0, &#39;réduction&#39;: 0, &#39;taux&#39;: 0.3}
+<a id="__codelineno-6-7" name="__codelineno-6-7"></a>{&#39;marié&#39;: &#39;oui&#39;, &#39;enfants&#39;: 5, &#39;salaire&#39;: 100000, &#39;impôt&#39;: 4230, &#39;surcôte&#39;: 0, &#39;décôte&#39;: 0, &#39;réduction&#39;: 0, &#39;taux&#39;: 0.14}
+<a id="__codelineno-6-8" name="__codelineno-6-8"></a>{&#39;marié&#39;: &#39;non&#39;, &#39;enfants&#39;: 0, &#39;salaire&#39;: 100000, &#39;impôt&#39;: 22986, &#39;surcôte&#39;: 0, &#39;décôte&#39;: 0, &#39;réduction&#39;: 0, &#39;taux&#39;: 0.41}
+<a id="__codelineno-6-9" name="__codelineno-6-9"></a>{&#39;marié&#39;: &#39;oui&#39;, &#39;enfants&#39;: 2, &#39;salaire&#39;: 30000, &#39;impôt&#39;: 0, &#39;surcôte&#39;: 0, &#39;décôte&#39;: 0, &#39;réduction&#39;: 0, &#39;taux&#39;: 0}
+<a id="__codelineno-6-10" name="__codelineno-6-10"></a>{&#39;marié&#39;: &#39;non&#39;, &#39;enfants&#39;: 0, &#39;salaire&#39;: 200000, &#39;impôt&#39;: 64210, &#39;surcôte&#39;: 7498, &#39;décôte&#39;: 0, &#39;réduction&#39;: 0, &#39;taux&#39;: 0.45}
+<a id="__codelineno-6-11" name="__codelineno-6-11"></a>{&#39;marié&#39;: &#39;oui&#39;, &#39;enfants&#39;: 3, &#39;salaire&#39;: 200000, &#39;impôt&#39;: 42842, &#39;surcôte&#39;: 17283, &#39;décôte&#39;: 0, &#39;réduction&#39;: 0, &#39;taux&#39;: 0.41}
+</code></pre></div></td></tr></table></div>
+<p>Diese Ergebnisse stimmen mit den offiziellen Zahlen im Abschnitt <a href="#chiffresofficiels"><u><span style="color: #0563c1">|Offizielle</span></u></a> Zahlen| überein.</p>
+<p>Führen wir nun diese Version in einem Konsolenfenster aus:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-python">
+<span class="odt-code-line"><span class="odt-code-line-content">(venv) C:\Data\st-2020\dev\python\cours-2020\python3-flask-2020\impots\v01&gt;python main.py</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">Traceback (most recent call last):</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  File &quot;main.py&quot;, line 4, in &lt;module&gt;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    from impots.v01.shared.impôts_module_01 import *</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">ModuleNotFoundError: <span style="background-color:#fff2cc">No module named &#x27;impots&#x27;</span></span></span>
+</code></pre></div>
+
+<p>Es tritt ein bereits bekannter Fehler auf: Ein Modul wird nicht gefunden, in diesem Fall das Modul <strong>[impots]</strong>. Zur Erinnerung: Das bedeutet, dass </p>
+<ul>
+<li>der Python-Interpreter die Verzeichnisse des Python-Pfads nacheinander durchsucht hat;</li>
+<li>in keinem davon hat er einen Ordner gefunden, in dem sich ein Skript namens <strong>[impots.py]</strong> befindet;</li>
+</ul>
+<p>Die Version <strong>[v02]</strong> wird dieses Problem beheben.</p>
+
+
+
+
+
+
+
+
+
+  
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner">
+
+      <div>
+        <a href="https://stahe.github.io" target="_blank">
+          https://stahe.github.io
+        </a>
+        <br>
+        Dieses Tutorial, verfasst von <strong>Serge Tahé</strong>, wird der Öffentlichkeit unter den Bedingungen der
+<em>Creative Commons Namensnennung – Nicht kommerziell –
+Weitergabe unter gleichen Bedingungen 3.0 Unported</em>.
+      </div>
+
+    </div>
+  </div>
+
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": ".", "features": ["navigation.sections", "navigation.indexes", "navigation.expand", "toc.integrate", "navigation.top"], "search": "assets/javascripts/workers/search.7a47a382.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="assets/javascripts/bundle.e71a0d61.min.js"></script>
+      
+        <script src="javascripts/focus.js"></script>
+      
+    
+  </body>
+</html>

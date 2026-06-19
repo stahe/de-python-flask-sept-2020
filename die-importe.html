@@ -1,0 +1,2360 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Einführung in Python 3 und das Web-Framework Flask anhand von Beispielen">
+      
+      
+        <meta name="author" content="Serge Tahé">
+      
+      
+        <link rel="canonical" href="https://stahe.github.io/de-python-flask-sept-2020/die-importe.html">
+      
+      
+        <link rel="prev" href="anwendungsaufgabe---version-1.html">
+      
+      
+        <link rel="next" href="anwendungsubung-version-2.html">
+      
+      
+        
+      
+      
+      <link rel="icon" href="assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.0">
+    
+    
+      
+        <title>9. Die Importe - Einführung in Python 3 und das Web-Framework Flask anhand von Beispielen</title>
+      
+    
+    
+      <link rel="stylesheet" href="assets/stylesheets/main.618322db.min.css">
+      
+        
+        <link rel="stylesheet" href="assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="stylesheets/focus.css">
+    
+      <link rel="stylesheet" href="stylesheets/bidi.css">
+    
+    <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-EBZC3JVJNR"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    var siteName = "Einführung in Python 3 und das Web-Framework Flask anhand von Beispielen";
+    gtag('config', 'G-EBZC3JVJNR', {
+        'page_title': siteName
+    });
+  </script>
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="blue" data-md-color-accent="purple">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#9-die-importe" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="index.html" title="Einführung in Python 3 und das Web-Framework Flask anhand von Beispielen" class="md-header__button md-logo" aria-label="Einführung in Python 3 und das Web-Framework Flask anhand von Beispielen" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Einführung in Python 3 und das Web-Framework Flask anhand von Beispielen
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              9. Die Importe
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="blue" data-md-color-accent="purple"  aria-label="Zum Dunkelmodus wechseln"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Zum Dunkelmodus wechseln" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="blue" data-md-color-accent="purple"  aria-label="Zum Hellmodus wechseln"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Zum Hellmodus wechseln" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://stahe.github.io/de-python-flask-sept-2020" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--integrated" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="index.html" title="Einführung in Python 3 und das Web-Framework Flask anhand von Beispielen" class="md-nav__button md-logo" aria-label="Einführung in Python 3 und das Web-Framework Flask anhand von Beispielen" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Einführung in Python 3 und das Web-Framework Flask anhand von Beispielen
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://stahe.github.io/de-python-flask-sept-2020" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Willkommen
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="vorwort.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Vorwort
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="einrichtung-einer-arbeitsumgebung.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Einrichtung einer Arbeitsumgebung
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="die-grundlagen-von-python.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Die Grundlagen von Python
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="die-zeichenfolgen.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Die Zeichenfolgen
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="die-ausnahmen.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Die Ausnahmen
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="die-funktionen.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Die Funktionen
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="die-textdateien.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. Die Textdateien
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="anwendungsaufgabe---version-1.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. Anwendungsaufgabe – Version 1
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    9. Die Importe
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="die-importe.html" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    9. Die Importe
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#91-skripte-import_01" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.1. Skripte [import_01]
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#92-skript-import_02" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.2. Skript [import_02]
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#93-skripte-import_03" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.3. Skripte [import_03]
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#94-skripte-import_04" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.4. Skripte [import_04]
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#95-skripte-import_05" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.5. Skripte [import_05]
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#96-skripte-import_06" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.6. Skripte [import_06]
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#97-skripte-import_07" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.7. Skripte [import_07]
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="9.7. Skripte [import_07]">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#971-installation-eines-maschinenweiten-moduls" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.7.1. Installation eines maschinenweiten Moduls
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#972-das-skript-configpy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.7.2. Das Skript [config.py]
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#973-das-skript-mainpy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.7.3. Das Skript [main.py]
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="anwendungsubung-version-2.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10. Anwendungsübung: Version 2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="anwendungsaufgabe-version-3.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    11. Anwendungsaufgabe: Version 3
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="klassen-und-objekte.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    12. Klassen und Objekte
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="die-generischen-klassen-baseentity-und-myexception.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    13. Die generischen Klassen [BaseEntity] und [MyException]
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="schichtenarchitektur-und-programmierung-uber-schnittstellen.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    14. Schichtenarchitektur und Programmierung über Schnittstellen
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="anwendungsaufgabe---version-4.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. Anwendungsaufgabe – Version 4
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="verwendung-von-sgbd-und-mysql.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    16. Verwendung von SGBD und MySQL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="verwendung-von-sgbd-und-postgresql.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    17. Verwendung von SGBD und PostgreSQL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="sgbd-unabhangigen-code-schreiben.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    18. SGBD-unabhängigen Code schreiben
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="verwendung-von-orm-und-sqlalchemy.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    19. Verwendung von ORM und SQLALCHEMY
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="anwendungsubung-version-5.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    20. Anwendungsübung: Version 5
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="internetfunktionen.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    21. Internetfunktionen
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="webdienste-mit-dem-flask-framework.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    22. Webdienste mit dem Flask-Framework
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="anwendungsubung-version-6.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    23. Anwendungsübung: Version 6
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="anwendungsubung-version-7.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    24. Anwendungsübung: Version 7
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="-anwendungsaufgabe-version-8.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    25.  Anwendungsaufgabe: Version 8
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="vom-worterbuch-zu-xml-und-umgekehrt.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    26. Vom Wörterbuch zu XML und umgekehrt
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="anwendungsubung-version-9.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    27. Anwendungsübung: Version 9
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="anwendungsubung-version-10.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    28. Anwendungsübung: Version 10
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="anwendungsaufgabe-version-11.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    29. Anwendungsaufgabe: Version 11
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="anwendungsubung-version-12.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    30. Anwendungsübung: Version 12
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="web-clients-fur-die-dienste-json-und-xml-der-version-12.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    31. Web-Clients für die Dienste jSON und XML der Version 12
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="der-modus-html-der-version-12.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    32. Der Modus HTML der Version 12
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="anwendungsubung-version-13.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    33. Anwendungsübung: Version 13
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="anwendungsaufgabe-version-14.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    34. Anwendungsaufgabe: Version 14
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="anwendungsubung-version-15.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    35. Anwendungsübung: Version 15
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="anwendungsubung-version-16.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    36. Anwendungsübung: Version 16
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="anwendungsubung-version-17.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    37. Anwendungsübung: Version 17
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="anwendungsaufgabe-version-18-.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    38. Anwendungsaufgabe: Version 18 
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="fazit.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    39. Fazit
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<p><span id="lesimports" name="lesimports" class="odt-bookmark-anchor"></span>
+<span id="toc48548982" name="toc48548982" class="odt-bookmark-anchor"></span></p>
+<h1 id="9-die-importe">9. <span style="color: #365f91">Die Importe</span></h1>
+<p>Der in Version 1 der Anwendungsübung aufgetretene Fehler veranlasst uns, die Rolle der Anweisung <strong>[import]</strong> näher zu betrachten.</p>
+<p><img src="images/10000001000000D10000012D4D95DD64.png" width="73" height="105" style="width:1.923cm;height:2.768cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000001000000D10000012D4D95DD64.png" /></p>
+<p><span id="toc48548983" name="toc48548983" class="odt-bookmark-anchor"></span></p>
+<h2 id="91-skripte-import_01">9.1. <span style="color: #4f81bd"><strong>Skripte</strong> [import_01]</span></h2>
+<p>Das Skript <strong>[imported]</strong> wird von verschiedenen Skripten (auch Module genannt) importiert:</p>
+<p><img src="images/1000000100000165000001099BBA76F1.png" width="124" height="92" style="width:3.29cm;height:2.441cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/1000000100000165000001099BBA76F1.png" /></p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-python">
+<span class="odt-code-line"><span class="odt-code-line-content"># Modul importiert</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># Diese Anweisung wird jedes Mal ausgeführt, wenn das Modul importiert wird</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">print(</span><span style="color:#a31515">&quot;2&quot;</span><span style="color:#000000">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># Variable, die zum importierten Modul gehört</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">x=4</span></span>
+</code></pre></div>
+
+<p>Ein Modul wird <strong>ausgeführt,</strong> sobald es importiert wird. Wenn also das Modul <strong>[imported]</strong> importiert wird:</p>
+<ul>
+<li>wird die Zeile 3 angezeigt;</li>
+<li>wird die Variable x in Zeile 5 mit ihrem Wert belegt;</li>
+</ul>
+<p>Das Skript <strong>[main_01]</strong> lautet wie folgt:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-python">
+<span class="odt-code-line"><span class="odt-code-line-content"># Ein importiertes Modul wird ausgeführt</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">import</span><span style="color:#000000"> </span><span style="color:#6f008a">imported</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># Verwendung der Variablen x aus dem importierten Modul</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">print(</span><span style="color:#6f008a">imported</span><span style="color:#000000">.x)</span></span></span>
+</code></pre></div>
+
+<ul>
+<li>Zeile 2: Das Modul <strong>[imported]</strong> wird importiert. Dies führt zu seiner Ausführung:<ul>
+<li>Der Wert 2 wird angezeigt;</li>
+<li>Die Variable x wird mit dem Wert 4 angelegt;</li>
+</ul>
+</li>
+<li>Zeile 4: Die Variable x aus dem importierten Modul wird verwendet;</li>
+</ul>
+<p>In PyCharm wird ein Fehler gemeldet:</p>
+<p>In <strong>[1]</strong> weist PyCharm darauf hin, dass das Modul <strong>[imported]</strong> nicht bekannt ist. Technisch gesehen bedeutet dies, dass sich der Ordner, der das Modul <strong>[imported]</strong> enthält, nicht im Python-Pfad von PyCharm befindet. Der Python-Pfad ist die Gesamtheit der Verzeichnisse, in denen nach importierten Modulen gesucht wird. Um dieses Problem zu beheben, muss lediglich das Verzeichnis, in dem sich das Modul <strong>[imported]</strong> befindet – in diesem Fall das Verzeichnis <strong>[import/01]</strong> –, <strong>in [Sources root]</strong> deklariert werden:</p>
+<p><img src="images/1000000000000383000000F22A24F5ED.png" width="316" height="85" style="width:8.37cm;height:2.252cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/1000000000000383000000F22A24F5ED.png" /></p>
+<p><img src="images/1000000000000216000002A7BAF59978.png" width="233" height="297" style="width:6.172cm;height:7.848cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/1000000000000216000002A7BAF59978.png" /></p>
+<p>Nach diesem Schritt wird der Ordner <strong>„[import/01]“</strong> in den Python-Pfad von PyCharm aufgenommen und der Fehler verschwindet:</p>
+<p><img src="images/1000000000000375000000E9BB9A2FCE.png" width="386" height="102" style="width:10.209cm;height:2.688cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/1000000000000375000000E9BB9A2FCE.png" /></p>
+<ul>
+<li>Bei <strong>[1]</strong> hat der Ordner <strong>[01]</strong> seine Farbe geändert;</li>
+<li>bei <strong>[2-3]</strong> liegt kein Fehler mehr vor;</li>
+</ul>
+<p>Die Ergebnisse der Ausführung lauten wie folgt:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-0-1">1</a></span>
+<span class="normal"><a href="#__codelineno-0-2">2</a></span>
+<span class="normal"><a href="#__codelineno-0-3">3</a></span>
+<span class="normal"><a href="#__codelineno-0-4">4</a></span>
+<span class="normal"><a href="#__codelineno-0-5">5</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1"></a><span class="n">C</span><span class="p">:</span>\<span class="n">Data</span>\<span class="n">st</span><span class="o">-</span><span class="mi">2020</span>\<span class="n">dev</span>\<span class="n">python</span>\<span class="n">cours</span><span class="o">-</span><span class="mi">2020</span>\<span class="n">python3</span><span class="o">-</span><span class="n">flask</span><span class="o">-</span><span class="mi">2020</span>\<span class="n">venv</span>\<span class="n">Scripts</span>\<span class="n">python</span><span class="o">.</span><span class="n">exe</span> <span class="n">C</span><span class="p">:</span><span class="o">/</span><span class="n">Data</span><span class="o">/</span><span class="n">st</span><span class="o">-</span><span class="mi">2020</span><span class="o">/</span><span class="n">dev</span><span class="o">/</span><span class="n">python</span><span class="o">/</span><span class="n">cours</span><span class="o">-</span><span class="mi">2020</span><span class="o">/</span><span class="n">python3</span><span class="o">-</span><span class="n">flask</span><span class="o">-</span><span class="mi">2020</span><span class="o">/</span><span class="n">import</span><span class="o">/</span><span class="mi">01</span><span class="o">/</span><span class="n">main_01</span><span class="o">.</span><span class="n">py</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2"></a><span class="mi">2</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3"></a><span class="mi">4</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4"></a>
+<a id="__codelineno-0-5" name="__codelineno-0-5"></a><span class="n">Process</span> <span class="n">finished</span> <span class="k">with</span> <span class="n">exit</span> <span class="n">code</span> <span class="mi">0</span>
+</code></pre></div></td></tr></table></div>
+<p><strong>Anmerkungen</strong></p>
+<ul>
+<li>Zeile 2 ist das Ergebnis der Ausführung des importierten Moduls;</li>
+<li>Zeile 3 zeigt den Wert der Variablen x des importierten Moduls an;</li>
+</ul>
+<p>Aus diesem Beispiel lässt sich das wichtige Konzept ableiten, dass ein importiertes Modul (oder Skript) <strong>ausgeführt</strong> wird.</p>
+<p>Das Skript <strong>[main_02]</strong> lautet wie folgt:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-python">
+<span class="odt-code-line"><span class="odt-code-line-content"># Die Variable x des importierten Moduls wird importiert</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">from</span><span style="color:#000000"> </span><span style="color:#6f008a">imported</span><span style="color:#000000"> </span><span style="color:#0000ff">import</span><span style="color:#000000"> x</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># sie wird angezeigt</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">print(x)</span></span>
+</code></pre></div>
+
+<ul>
+<li>In Zeile 2 sehen wir eine andere Syntax für den Import <strong>von [from module import objet1, objet2, …]</strong>. Hier wird die Variable <strong>[imported.x]</strong> importiert. Mit dieser Syntax wird die Variable x zu einer Variablen des Skripts <strong>[main_02]</strong>. Man muss ihr nicht mehr das Modul <strong>[imported]</strong> voranstellen;</li>
+<li>Zeile 4: Die Variable x aus <strong>[main_02]</strong> wird ausgegeben;</li>
+</ul>
+<p>Die Ergebnisse der Ausführung lauten wie folgt:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-1-1">1</a></span>
+<span class="normal"><a href="#__codelineno-1-2">2</a></span>
+<span class="normal"><a href="#__codelineno-1-3">3</a></span>
+<span class="normal"><a href="#__codelineno-1-4">4</a></span>
+<span class="normal"><a href="#__codelineno-1-5">5</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1"></a><span class="n">C</span><span class="p">:</span>\<span class="n">Data</span>\<span class="n">st</span><span class="o">-</span><span class="mi">2020</span>\<span class="n">dev</span>\<span class="n">python</span>\<span class="n">cours</span><span class="o">-</span><span class="mi">2020</span>\<span class="n">python3</span><span class="o">-</span><span class="n">flask</span><span class="o">-</span><span class="mi">2020</span>\<span class="n">venv</span>\<span class="n">Scripts</span>\<span class="n">python</span><span class="o">.</span><span class="n">exe</span> <span class="n">C</span><span class="p">:</span><span class="o">/</span><span class="n">Data</span><span class="o">/</span><span class="n">st</span><span class="o">-</span><span class="mi">2020</span><span class="o">/</span><span class="n">dev</span><span class="o">/</span><span class="n">python</span><span class="o">/</span><span class="n">cours</span><span class="o">-</span><span class="mi">2020</span><span class="o">/</span><span class="n">python3</span><span class="o">-</span><span class="n">flask</span><span class="o">-</span><span class="mi">2020</span><span class="o">/</span><span class="n">import</span><span class="o">/</span><span class="mi">01</span><span class="o">/</span><span class="n">main_02</span><span class="o">.</span><span class="n">py</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2"></a><span class="mi">2</span>
+<a id="__codelineno-1-3" name="__codelineno-1-3"></a><span class="mi">4</span>
+<a id="__codelineno-1-4" name="__codelineno-1-4"></a>
+<a id="__codelineno-1-5" name="__codelineno-1-5"></a><span class="n">Process</span> <span class="n">finished</span> <span class="k">with</span> <span class="n">exit</span> <span class="n">code</span> <span class="mi">0</span>
+</code></pre></div></td></tr></table></div>
+<p>Das Skript <strong>[main_03]</strong> lautet wie folgt:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-python">
+<span class="odt-code-line"><span class="odt-code-line-content"># Es wird alles importiert, was im importierten Modul sichtbar ist</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">from</span><span style="color:#000000"> </span><span style="color:#6f008a">imported</span><span style="color:#000000"> </span><span style="color:#0000ff">import</span><span style="color:#000000"> *</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># Die Variable x aus dem importierten Modul wird verwendet</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">print(x)</span></span>
+</code></pre></div>
+
+<p>Die Notation <strong>[import *]</strong> in Zeile 2 bedeutet, dass alle sichtbaren Objekte des importierten Moduls (Variablen, Funktionen) importiert werden.</p>
+<p>Die Ergebnisse lauten wie folgt:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-2-1">1</a></span>
+<span class="normal"><a href="#__codelineno-2-2">2</a></span>
+<span class="normal"><a href="#__codelineno-2-3">3</a></span>
+<span class="normal"><a href="#__codelineno-2-4">4</a></span>
+<span class="normal"><a href="#__codelineno-2-5">5</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1"></a><span class="n">C</span><span class="p">:</span>\<span class="n">Data</span>\<span class="n">st</span><span class="o">-</span><span class="mi">2020</span>\<span class="n">dev</span>\<span class="n">python</span>\<span class="n">cours</span><span class="o">-</span><span class="mi">2020</span>\<span class="n">python3</span><span class="o">-</span><span class="n">flask</span><span class="o">-</span><span class="mi">2020</span>\<span class="n">venv</span>\<span class="n">Scripts</span>\<span class="n">python</span><span class="o">.</span><span class="n">exe</span> <span class="n">C</span><span class="p">:</span><span class="o">/</span><span class="n">Data</span><span class="o">/</span><span class="n">st</span><span class="o">-</span><span class="mi">2020</span><span class="o">/</span><span class="n">dev</span><span class="o">/</span><span class="n">python</span><span class="o">/</span><span class="n">cours</span><span class="o">-</span><span class="mi">2020</span><span class="o">/</span><span class="n">python3</span><span class="o">-</span><span class="n">flask</span><span class="o">-</span><span class="mi">2020</span><span class="o">/</span><span class="n">import</span><span class="o">/</span><span class="mi">01</span><span class="o">/</span><span class="n">main_03</span><span class="o">.</span><span class="n">py</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2"></a><span class="mi">2</span>
+<a id="__codelineno-2-3" name="__codelineno-2-3"></a><span class="mi">4</span>
+<a id="__codelineno-2-4" name="__codelineno-2-4"></a>
+<a id="__codelineno-2-5" name="__codelineno-2-5"></a><span class="n">Process</span> <span class="n">finished</span> <span class="k">with</span> <span class="n">exit</span> <span class="n">code</span> <span class="mi">0</span>
+</code></pre></div></td></tr></table></div>
+<p>Das Skript <strong>[main_04]</strong> lautet wie folgt:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-python">
+<span class="odt-code-line"><span class="odt-code-line-content"># Die Variable x aus dem importierten Modul wird importiert</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># und benennen sie in y um</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">from</span><span style="color:#000000"> </span><span style="color:#6f008a">imported</span><span style="color:#000000"> </span><span style="color:#0000ff">import</span><span style="color:#000000"> x </span><span style="color:#0000ff">as</span><span style="color:#000000"> y</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># Die Variable y wird ausgegeben</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">print(y) </span></span>
+</code></pre></div>
+
+<p>Zeile 3 zeigt, dass man ein Objekt aus dem importierten Modul importieren und ihm einen Alias zuweisen kann. Hier wird die Variable <strong>[imported.x]</strong> zur Variable <strong>[main_04.y]</strong>. Die Ergebnisse sind dieselben wie zuvor.</p>
+<p><span id="toc48548984" name="toc48548984" class="odt-bookmark-anchor"></span></p>
+<h2 id="92-skript-import_02">9.2. <span style="color: #4f81bd"><strong>Skript</strong> [import_02]</span></h2>
+<p><img src="images/10000001000001280000009EB2C9DE0E.png" width="104" height="56" style="width:2.76cm;height:1.475cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000001000001280000009EB2C9DE0E.png" /></p>
+<p>Das importierte Modul <strong>[module1.py]</strong> lautet hier wie folgt:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-python">
+<span class="odt-code-line"><span class="odt-code-line-content"># eine Funktion</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">def</span><span style="color:#000000"> f1():</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    print(</span><span style="color:#a31515">&quot;f1&quot;</span><span style="color:#000000">)</span></span></span>
+</code></pre></div>
+
+<p>Das importierte Modul definiert eine Funktion, was häufig vorkommt.</p>
+<p>Das Skript <strong>[main_01]</strong> lautet wie folgt:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-python">
+<span class="odt-code-line"><span class="odt-code-line-content"># import</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">import</span><span style="color:#000000"> </span><span style="color:#6f008a">module1</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># Ausführung von f1</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#6f008a">module1</span><span style="color:#000000">.f1()</span></span></span>
+</code></pre></div>
+
+<ul>
+<li>Zeile 2: Das Modul wird importiert. Es wird ausgeführt. Hier wird nichts angezeigt;</li>
+<li>Zeile 4: Die Funktion <strong>[f1]</strong> des importierten Moduls wird ausgeführt;</li>
+</ul>
+<p>Die Ergebnisse der Ausführung lauten wie folgt:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-3-1">1</a></span>
+<span class="normal"><a href="#__codelineno-3-2">2</a></span>
+<span class="normal"><a href="#__codelineno-3-3">3</a></span>
+<span class="normal"><a href="#__codelineno-3-4">4</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1"></a><span class="n">C</span><span class="p">:</span>\<span class="n">Data</span>\<span class="n">st</span><span class="o">-</span><span class="mi">2020</span>\<span class="n">dev</span>\<span class="n">python</span>\<span class="n">cours</span><span class="o">-</span><span class="mi">2020</span>\<span class="n">python3</span><span class="o">-</span><span class="n">flask</span><span class="o">-</span><span class="mi">2020</span>\<span class="n">venv</span>\<span class="n">Scripts</span>\<span class="n">python</span><span class="o">.</span><span class="n">exe</span> <span class="n">C</span><span class="p">:</span><span class="o">/</span><span class="n">Data</span><span class="o">/</span><span class="n">st</span><span class="o">-</span><span class="mi">2020</span><span class="o">/</span><span class="n">dev</span><span class="o">/</span><span class="n">python</span><span class="o">/</span><span class="n">cours</span><span class="o">-</span><span class="mi">2020</span><span class="o">/</span><span class="n">python3</span><span class="o">-</span><span class="n">flask</span><span class="o">-</span><span class="mi">2020</span><span class="o">/</span><span class="n">import</span><span class="o">/</span><span class="mi">02</span><span class="o">/</span><span class="n">main_01</span><span class="o">.</span><span class="n">py</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2"></a><span class="n">f1</span>
+<a id="__codelineno-3-3" name="__codelineno-3-3"></a>
+<a id="__codelineno-3-4" name="__codelineno-3-4"></a><span class="n">Process</span> <span class="n">finished</span> <span class="k">with</span> <span class="n">exit</span> <span class="n">code</span> <span class="mi">0</span>
+</code></pre></div></td></tr></table></div>
+<p><strong>Hinweis</strong>: Um zu verhindern, dass PyCharm beim Import in Zeile 2 einen Fehler meldet, muss der Ordner, der <strong>[module1]</strong> enthält, in den Ordner von <strong>[Sources Root]</strong> von PyCharm verschoben werden:</p>
+<p><img src="images/1000000000000130000000FE1D0C40DC.png" width="105" height="88" style="width:2.79cm;height:2.332cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/1000000000000130000000FE1D0C40DC.png" /></p>
+<p>In <strong>[1]</strong> wurde der Ordner <strong>[02]</strong>, der in <strong>[Sources Root]</strong> abgelegt wurde, blau markiert. Es ist zu beachten, dass der gemeldete Fehler hier die korrekte Ausführung der Skripte nicht verhindert. Tatsächlich wird bei der Ausführung des Skripts <strong>[main_0x]</strong> der Ordner des Skripts automatisch in den Python-Pfad aufgenommen. Dadurch wird <strong>[module1]</strong> gefunden. Wenn nun auf einem Screenshot ein Ordner blau dargestellt wird, bedeutet dies, dass er in den <strong>[Sources Root]</strong> von PyCharm aufgenommen wurde.</p>
+<p>Das Skript <strong>[main_02]</strong> lautet wie folgt:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-python">
+<span class="odt-code-line"><span class="odt-code-line-content"># Import</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">from</span><span style="color:#000000"> </span><span style="color:#6f008a">module1</span><span style="color:#000000"> </span><span style="color:#0000ff">import</span><span style="color:#000000"> f1</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># Ausführung von f1</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">f1()</span></span>
+</code></pre></div>
+
+<ul>
+<li>In Zeile 2 wird die Funktion <strong>[f1]</strong> aus dem Modul <strong>[module1]</strong> importiert;</li>
+<li>In Zeile 4 wird die Funktion f1 verwendet;</li>
+</ul>
+<p>Die Ergebnisse sind identisch mit denen des Skripts <strong>[main_01]</strong>.</p>
+<p><span id="toc48548985" name="toc48548985" class="odt-bookmark-anchor"></span></p>
+<h2 id="93-skripte-import_03">9.3. <span style="color: #4f81bd"><strong>Skripte</strong> [import_03]</span></h2>
+<p><img src="images/1000000000000127000001374B92EB8C.png" width="102" height="108" style="width:2.709cm;height:2.858cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/1000000000000127000001374B92EB8C.png" /></p>
+<p><strong>Hinweis</strong>: <strong>[03]</strong> befindet sich im Projekt <strong>[Sources Root]</strong>.</p>
+<p>Die neuen Skripte importieren das Modul <strong>[module2],</strong> das sich nicht im selben Ordner wie sie befindet.</p>
+<p>Das Skript <strong>[module2]</strong> lautet wie folgt:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-python">
+<span class="odt-code-line"><span class="odt-code-line-content"># eine Funktion</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">def</span><span style="color:#000000"> f2():</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    print(</span><span style="color:#a31515">&quot;f2&quot;</span><span style="color:#000000">)</span></span></span>
+</code></pre></div>
+
+<p>Das Skript definiert also eine Funktion <strong>[f2]</strong>.</p>
+<p>Das Skript <strong>[main_01]</strong> lautet wie folgt:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-python">
+<span class="odt-code-line"><span class="odt-code-line-content"># Import des Moduls Class2</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">import</span><span style="color:#000000"> </span><span style="color:#6f008a">dir1</span><span style="color:#000000">.</span><span style="color:#6f008a">module2</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># Ausführung f2</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#6f008a">dir1</span><span style="color:#000000">.module2.f2()</span></span></span>
+</code></pre></div>
+
+<ul>
+<li>Zeile 2: Es wird eine spezielle Notation verwendet, um anzugeben, wie das Modul <strong>[module2]</strong> zu finden ist. <strong>[dir1.module2]</strong> ist als Pfad <strong>[dir1/module2]</strong> zu lesen: Um <strong>[module2]</strong> zu finden, beginnt man im Ordner des aktuellen Skripts <strong>[main_01]</strong>, wechselt dann zu <strong>[dir1]</strong> und findet dort <strong>[module2]</strong>. Dabei darf man nicht vergessen, dass der Ausgangspunkt des Pfades der Ordner des Skripts ist, das importiert wird;</li>
+<li>Zeile 4: Um die Funktion <strong>[f2]</strong> aus <strong>[module2]</strong> auszuführen;</li>
+</ul>
+<p>Die Ergebnisse lauten wie folgt:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-4-1">1</a></span>
+<span class="normal"><a href="#__codelineno-4-2">2</a></span>
+<span class="normal"><a href="#__codelineno-4-3">3</a></span>
+<span class="normal"><a href="#__codelineno-4-4">4</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1"></a><span class="n">C</span><span class="p">:</span>\<span class="n">Data</span>\<span class="n">st</span><span class="o">-</span><span class="mi">2020</span>\<span class="n">dev</span>\<span class="n">python</span>\<span class="n">cours</span><span class="o">-</span><span class="mi">2020</span>\<span class="n">python3</span><span class="o">-</span><span class="n">flask</span><span class="o">-</span><span class="mi">2020</span>\<span class="n">venv</span>\<span class="n">Scripts</span>\<span class="n">python</span><span class="o">.</span><span class="n">exe</span> <span class="n">C</span><span class="p">:</span><span class="o">/</span><span class="n">Data</span><span class="o">/</span><span class="n">st</span><span class="o">-</span><span class="mi">2020</span><span class="o">/</span><span class="n">dev</span><span class="o">/</span><span class="n">python</span><span class="o">/</span><span class="n">cours</span><span class="o">-</span><span class="mi">2020</span><span class="o">/</span><span class="n">python3</span><span class="o">-</span><span class="n">flask</span><span class="o">-</span><span class="mi">2020</span><span class="o">/</span><span class="n">import</span><span class="o">/</span><span class="mi">03</span><span class="o">/</span><span class="n">main_01</span><span class="o">.</span><span class="n">py</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2"></a><span class="n">f2</span>
+<a id="__codelineno-4-3" name="__codelineno-4-3"></a>
+<a id="__codelineno-4-4" name="__codelineno-4-4"></a><span class="n">Process</span> <span class="n">finished</span> <span class="k">with</span> <span class="n">exit</span> <span class="n">code</span> <span class="mi">0</span>
+</code></pre></div></td></tr></table></div>
+<p>Zeile 2: das Ergebnis der Funktion <strong>[f2]</strong>.</p>
+<p>Das Skript <strong>[main_02]</strong> lautet wie folgt:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-python">
+<span class="odt-code-line"><span class="odt-code-line-content"># Import des Moduls dir1.module2, das umbenannt wird</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">import</span><span style="color:#000000"> </span><span style="color:#6f008a">dir1</span><span style="color:#000000">.</span><span style="color:#6f008a">module2</span><span style="color:#000000"> </span><span style="color:#0000ff">as</span><span style="color:#000000"> </span><span style="color:#6f008a">module2</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># Ausführung von f2</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#6f008a">module2</span><span style="color:#000000">.f2()</span></span></span>
+</code></pre></div>
+
+<p>Zeile 2: Das Modul <strong>[dir1.module]</strong> wird umbenannt, um die Schreibweise in Zeile 4 zu vereinfachen.</p>
+<p>Das Skript <strong>[main_03]</strong> lautet wie folgt:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-python">
+<span class="odt-code-line"><span class="odt-code-line-content"># Import der Funktion f2 aus dem Modul dir1.module2</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">from</span><span style="color:#000000"> </span><span style="color:#6f008a">dir1</span><span style="color:#000000">.</span><span style="color:#6f008a">module2</span><span style="color:#000000"> </span><span style="color:#0000ff">import</span><span style="color:#000000"> f2</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># Ausführung von f2</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">f2()</span></span>
+</code></pre></div>
+
+<p>Diesmal wird in Zeile 2 nur die Funktion <strong>[f2]</strong> importiert, die somit zu einer Funktion des Skripts <strong>[main_03]</strong> wird (Zeile 4).</p>
+<p>Alle diese Skripte funktionieren sowohl im Kontext von PyCharm als auch in einer Python-Konsole. Der Grund dafür ist, dass in beiden Fällen der Ordner des ausgeführten Skripts – hier der Ordner <strong>„[03]“</strong> – Teil des Python-Pfads ist. Dadurch wird der Ordner <strong>„[dir1/module2]“</strong> gefunden.</p>
+<p><span id="toc48548986" name="toc48548986" class="odt-bookmark-anchor"></span></p>
+<h2 id="94-skripte-import_04">9.4. <span style="color: #4f81bd"><strong>Skripte</strong> [import_04]</span></h2>
+<p><img src="images/100000000000016A000001A351983500.png" width="125" height="145" style="width:3.32cm;height:3.844cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/100000000000016A000001A351983500.png" /></p>
+<p>Hier wurden die Ordner <strong>„[dir1]“</strong> und <strong>„[dir2]“</strong> in den Ordner <strong>„[Sources Root]“</strong> des Projekts „PyCharm“ verschoben.</p>
+<p>Das erste importierte Modul ist <strong>[module3]</strong>:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-python">
+<span class="odt-code-line"><span class="odt-code-line-content"># eine Funktion</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">def</span><span style="color:#000000"> f3():</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    print(</span><span style="color:#a31515">&quot;f3&quot;</span><span style="color:#000000">)</span></span></span>
+</code></pre></div>
+
+<p>Das zweite importierte Modul ist <strong>[module4]</strong>:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-python">
+<span class="odt-code-line"><span class="odt-code-line-content">from<span style="color:#000000"> </span><span style="color:#6f008a">module3</span><span style="color:#000000"> </span>import<span style="color:#000000"> f3</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># eine Funktion</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">def<span style="color:#000000"> f4():</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    f3()</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    print(</span><span style="color:#a31515">&quot;f4&quot;</span><span style="color:#000000">)</span></span></span>
+</code></pre></div>
+
+<ul>
+<li>In Zeile 1 wird die Funktion <strong>[f3]</strong> aus <strong>[module3]</strong> importiert. Hier ist <strong>[module3]</strong> sichtbar, da man dessen Ordner <strong>[dir1]</strong> in den Ordner <strong>[Sources Root]</strong> verschoben hat;</li>
+<li>Zeilen 4–6: Es wird eine Funktion <strong>[f4]</strong> definiert, die die Funktion <strong>[f3]</strong> aus <strong>[module3]</strong> aufruft;</li>
+</ul>
+<p>Das Hauptskript <strong>[main_01]</strong> lautet wie folgt:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-python">
+<span class="odt-code-line"><span class="odt-code-line-content"># Modul4 wird importiert</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">from</span><span style="color:#000000"> </span><span style="color:#6f008a">module4</span><span style="color:#000000"> </span><span style="color:#0000ff">import</span><span style="color:#000000"> f4</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># Ausführung f4</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">f4()</span></span>
+</code></pre></div>
+
+<ul>
+<li>In Zeile 2 wird das Modul <strong>[module4]</strong> importiert. Dieses ist sichtbar, da sein Ordner <strong>[dir2]</strong> in den Ordner <strong>[Sources Root]</strong> von PyCharm verschoben wurde;</li>
+<li>Zeile 4: Ausführung der Funktion <strong>[f4]</strong> aus <strong>[module4]</strong>;</li>
+</ul>
+<p>Die Ergebnisse der Ausführung von <strong>[main_01]</strong> in PyCharm lauten wie folgt:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-5-1">1</a></span>
+<span class="normal"><a href="#__codelineno-5-2">2</a></span>
+<span class="normal"><a href="#__codelineno-5-3">3</a></span>
+<span class="normal"><a href="#__codelineno-5-4">4</a></span>
+<span class="normal"><a href="#__codelineno-5-5">5</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1"></a><span class="n">C</span><span class="p">:</span>\<span class="n">Data</span>\<span class="n">st</span><span class="o">-</span><span class="mi">2020</span>\<span class="n">dev</span>\<span class="n">python</span>\<span class="n">cours</span><span class="o">-</span><span class="mi">2020</span>\<span class="n">python3</span><span class="o">-</span><span class="n">flask</span><span class="o">-</span><span class="mi">2020</span>\<span class="n">venv</span>\<span class="n">Scripts</span>\<span class="n">python</span><span class="o">.</span><span class="n">exe</span> <span class="n">C</span><span class="p">:</span><span class="o">/</span><span class="n">Data</span><span class="o">/</span><span class="n">st</span><span class="o">-</span><span class="mi">2020</span><span class="o">/</span><span class="n">dev</span><span class="o">/</span><span class="n">python</span><span class="o">/</span><span class="n">cours</span><span class="o">-</span><span class="mi">2020</span><span class="o">/</span><span class="n">python3</span><span class="o">-</span><span class="n">flask</span><span class="o">-</span><span class="mi">2020</span><span class="o">/</span><span class="n">import</span><span class="o">/</span><span class="mi">04</span><span class="o">/</span><span class="n">main_01</span><span class="o">.</span><span class="n">py</span>
+<a id="__codelineno-5-2" name="__codelineno-5-2"></a><span class="n">f3</span>
+<a id="__codelineno-5-3" name="__codelineno-5-3"></a><span class="n">f4</span>
+<a id="__codelineno-5-4" name="__codelineno-5-4"></a>
+<a id="__codelineno-5-5" name="__codelineno-5-5"></a><span class="n">Process</span> <span class="n">finished</span> <span class="k">with</span> <span class="n">exit</span> <span class="n">code</span> <span class="mi">0</span>
+</code></pre></div></td></tr></table></div>
+<p>Führen wir nun <strong>[main_01]</strong> in einem Python-Terminal (Konsole) aus:</p>
+<p><img src="images/1000000000000147000002CCB9B7E723.png" width="142" height="312" style="width:3.769cm;height:8.255cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/1000000000000147000002CCB9B7E723.png" /></p>
+<p>Die Ergebnisse lauten wie folgt:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-6-1">1</a></span>
+<span class="normal"><a href="#__codelineno-6-2">2</a></span>
+<span class="normal"><a href="#__codelineno-6-3">3</a></span>
+<span class="normal"><a href="#__codelineno-6-4">4</a></span>
+<span class="normal"><a href="#__codelineno-6-5">5</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1"></a><span class="p">(</span><span class="n">venv</span><span class="p">)</span> <span class="n">C</span><span class="p">:</span>\<span class="n">Data</span>\<span class="n">st</span><span class="o">-</span><span class="mi">2020</span>\<span class="n">dev</span>\<span class="n">python</span>\<span class="n">cours</span><span class="o">-</span><span class="mi">2020</span>\<span class="n">python3</span><span class="o">-</span><span class="n">flask</span><span class="o">-</span><span class="mi">2020</span>\<span class="n">import</span>\<span class="mi">04</span><span class="o">&gt;</span><span class="n">python</span> <span class="n">main_01</span><span class="o">.</span><span class="n">py</span>
+<a id="__codelineno-6-2" name="__codelineno-6-2"></a><span class="n">Traceback</span> <span class="p">(</span><span class="n">most</span> <span class="n">recent</span> <span class="n">call</span> <span class="n">last</span><span class="p">):</span>
+<a id="__codelineno-6-3" name="__codelineno-6-3"></a>  <span class="n">File</span> <span class="s2">&quot;main_01.py&quot;</span><span class="p">,</span> <span class="n">line</span> <span class="mi">2</span><span class="p">,</span> <span class="ow">in</span> <span class="o">&lt;</span><span class="n">module</span><span class="o">&gt;</span>
+<a id="__codelineno-6-4" name="__codelineno-6-4"></a>    <span class="kn">from</span><span class="w"> </span><span class="nn">module4</span><span class="w"> </span><span class="kn">import</span> <span class="n">f4</span>
+<a id="__codelineno-6-5" name="__codelineno-6-5"></a><span class="ne">ModuleNotFoundError</span><span class="p">:</span> <span class="n">No</span> <span class="n">module</span> <span class="n">named</span> <span class="s1">&#39;module4&#39;</span>
+</code></pre></div></td></tr></table></div>
+<p>Was ist passiert? Das Python-Terminal hat keine Kenntnis vom Python-Path und von den Skripten <strong>[Sources Root]</strong> und PyCharm. Es verfügt über einen eigenen Python-Pfad. Darin befindet sich immer der Ordner des Skripts, das gerade ausgeführt wird, in diesem Fall das Skript <strong>[main_01]</strong>. Es kennt also den Ordner <strong>[import/04]</strong>. Im ausgeführten Skript findet es die Zeile:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-python">
+<span class="odt-code-line"><span class="odt-code-line-content">from<span style="color:#000000"> </span><span style="color:#6f008a">module4</span><span style="color:#000000"> </span>import<span style="color:#000000"> f4</span></span></span>
+</code></pre></div>
+
+<p>Der Python-Interpreter sucht in den Verzeichnissen seines Python-Pfads nach <strong>[module4]</strong>. <strong>[module4]</strong> befindet sich jedoch nicht in <strong>[import/04]</strong> – das zwar im Python-Pfad enthalten ist –, sondern in <strong>[import/04/dir2],</strong> das dort nicht vorhanden ist. Daher der Fehler.</p>
+<p>Wir haben es also mit einem bereits bekannten Problem zu tun: Ein Skript, das in PyCharm korrekt ausgeführt wird, kann im Kontext eines Python-Terminals abstürzen. Dies ist ein wiederkehrendes Problem, das wir lösen müssen.</p>
+<p><span id="toc48548987" name="toc48548987" class="odt-bookmark-anchor"></span></p>
+<h2 id="95-skripte-import_05">9.5. <span style="color: #4f81bd"><strong>Skripte</strong> [import_05]</span></h2>
+<p><img src="images/100000000000018100000231B0B3CD88.png" width="136" height="198" style="width:3.59cm;height:5.232cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/100000000000018100000231B0B3CD88.png" /></p>
+<p><strong>Hinweis</strong>: Die Ordner <strong>[dir1]</strong> und <strong>[dir2]</strong> werden in den Python-Pfad aufgenommen. Es ist bereits zu beachten, dass hier ein Konflikt vorliegt: <strong>[module3]</strong> und <strong>[module4]</strong> werden an zwei Stellen im Python-Pfad von PyCharm gefunden:</p>
+<ul>
+<li>in <strong>[import/04/dir1]</strong> und <strong>[import/05/dir1]</strong> für <strong>[module3]</strong>;</li>
+<li>in <strong>[import/04/dir2]</strong> und <strong>[import/05/dir2]</strong> für <strong>[module4]</strong>;</li>
+</ul>
+<p>Man kann dann <strong>[import/04/dir1]</strong> und <strong>[import/04/dir2]</strong> aus <strong>den [Sources Root]</strong> des Projekts PyCharm herausnehmen. Zufälligerweise ist <strong>[import/05/dir1]</strong> hier eine Kopie von <strong>[import/04/dir1]</strong> (das Gleiche gilt für <strong>[dir2]</strong>), sodass kein Problem vorliegt. Es sei jedoch angemerkt, dass man innerhalb von PyCharm auf die Ordnerliste von <strong>[Sources Root]</strong> achten muss, um Konflikte zu vermeiden.</p>
+<p>Das Skript <strong>[main_01]</strong> sieht nun wie folgt aus:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-python">
+<span class="odt-code-line"><span class="odt-code-line-content">import<span style="color:#000000"> </span><span style="color:#6f008a">sys</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># sys.path wird so geändert, dass es die Ordner enthält</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># die die zu importierenden Klassen enthalten</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#6f008a">sys</span><span style="color:#000000">.path.append(</span><span style="color:#a31515">&quot;.&quot;</span><span style="color:#000000">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#6f008a">sys</span><span style="color:#000000">.path.append(</span><span style="color:#a31515">&quot;./dir1&quot;</span><span style="color:#000000">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#6f008a">sys</span><span style="color:#000000">.path.append(</span><span style="color:#a31515">&quot;./dir2&quot;</span><span style="color:#000000">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># Modul4 wird importiert</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">from<span style="color:#000000"> </span><span style="color:#6f008a">module4</span><span style="color:#000000"> </span>import<span style="color:#000000"> f4</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># Ausführung F4</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">f4()</span></span>
+</code></pre></div>
+
+<p>Wir versuchen, das Problem mit dem Python-Pfad zu lösen. Wir möchten einen Pfad, der sowohl unter PyCharm als auch in einem Python-Terminal funktioniert. Dazu werden wir das Problem selbst beheben.</p>
+<ul>
+<li>Zeilen 4–6: Wir fügen die Ordner <strong>[., ./dir1, ./dir2]</strong> zum Python-Pfad hinzu. Damit dies funktioniert, muss der aktuelle Ordner zum Zeitpunkt der Ausführung der Ordner <strong>[import/05]</strong> sein. Dies ist in PyCharm der Fall, aber nicht unbedingt in einem Python-Terminal, wie wir noch sehen werden;</li>
+<li>Zeile 8: Wir importieren <strong>[module4]</strong>. Nach den eben durchgeführten Schritten sollte es in <strong>[./dir2]</strong> gefunden werden;</li>
+</ul>
+<p>Die Ausführung in PyCharm liefert folgende Ergebnisse:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-7-1">1</a></span>
+<span class="normal"><a href="#__codelineno-7-2">2</a></span>
+<span class="normal"><a href="#__codelineno-7-3">3</a></span>
+<span class="normal"><a href="#__codelineno-7-4">4</a></span>
+<span class="normal"><a href="#__codelineno-7-5">5</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1"></a><span class="n">C</span><span class="p">:</span>\<span class="n">Data</span>\<span class="n">st</span><span class="o">-</span><span class="mi">2020</span>\<span class="n">dev</span>\<span class="n">python</span>\<span class="n">cours</span><span class="o">-</span><span class="mi">2020</span>\<span class="n">python3</span><span class="o">-</span><span class="n">flask</span><span class="o">-</span><span class="mi">2020</span>\<span class="n">venv</span>\<span class="n">Scripts</span>\<span class="n">python</span><span class="o">.</span><span class="n">exe</span> <span class="n">C</span><span class="p">:</span><span class="o">/</span><span class="n">Data</span><span class="o">/</span><span class="n">st</span><span class="o">-</span><span class="mi">2020</span><span class="o">/</span><span class="n">dev</span><span class="o">/</span><span class="n">python</span><span class="o">/</span><span class="n">cours</span><span class="o">-</span><span class="mi">2020</span><span class="o">/</span><span class="n">python3</span><span class="o">-</span><span class="n">flask</span><span class="o">-</span><span class="mi">2020</span><span class="o">/</span><span class="n">import</span><span class="o">/</span><span class="mi">05</span><span class="o">/</span><span class="n">main_01</span><span class="o">.</span><span class="n">py</span>
+<a id="__codelineno-7-2" name="__codelineno-7-2"></a><span class="n">f3</span>
+<a id="__codelineno-7-3" name="__codelineno-7-3"></a><span class="n">f4</span>
+<a id="__codelineno-7-4" name="__codelineno-7-4"></a>
+<a id="__codelineno-7-5" name="__codelineno-7-5"></a><span class="n">Process</span> <span class="n">finished</span> <span class="k">with</span> <span class="n">exit</span> <span class="n">code</span> <span class="mi">0</span>
+</code></pre></div></td></tr></table></div>
+<p>Nun in einem Python-Terminal:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-python">
+<span class="odt-code-line"><span class="odt-code-line-content">(venv) C:\Data\st-2020\dev\python\cours-2020\python3-flask-2020\<span style="background-color:#fff2cc">import\05</span>&gt;python main_01.py</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">f3</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">f4</span></span>
+</code></pre></div>
+
+<p>Zeile 1: Der Ausführungsordner ist <strong>[import/05]</strong>.</p>
+<p>Gehen wir nun in der Verzeichnisstruktur von <strong>[import/05]</strong> eine Ebene zurück:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-python">
+<span class="odt-code-line"><span class="odt-code-line-content">(venv) C:\Data\st-2020\dev\python\cours-2020\python3-flask-2020\import\05&gt;<span style="background-color:#fff2cc">cd ..</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">(venv) C:\Data\st-2020\dev\python\cours-2020\python3-flask-2020\<span style="background-color:#fff2cc">import</span>&gt;python <span style="background-color:#fff2cc">05/main_01.py</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">Traceback (most recent call last):</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  File &quot;05/main_01.py&quot;, line 8, in &lt;module&gt;</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    from module4 import f4</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">ModuleNotFoundError: No module named &#x27;module4&#x27;</span></span>
+</code></pre></div>
+
+<ul>
+<li>Zeile 2: Wenn <strong>[main_01]</strong> ausgeführt wird, befinden wir uns nicht mehr im Ordner <strong>[import/05],</strong> sondern in <strong>[import]</strong>. Wir haben jedoch geschrieben:</li>
+</ul>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-text">
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#6f008a">sys</span>.path.append(<span style="color:#a31515">&quot;.&quot;</span>)</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#6f008a">sys</span>.path.append(<span style="color:#a31515">&quot;./dir1&quot;</span>)</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#6f008a">sys</span>.path.append(<span style="color:#a31515">&quot;./dir2&quot;</span>)</span></span>
+</code></pre></div>
+
+<p>Dadurch werden die Ordner <strong>„[import, import/dir1, import/dir2]“</strong> zum Python-Pfad hinzugefügt, was überhaupt nicht beabsichtigt ist. Beachten Sie, dass das Hinzufügen von nicht existierenden Ordnern (import/dir1, import/dir2) zum Python-Pfad keine Fehler verursacht.</p>
+<p>Wir sind zwar einen Schritt weitergekommen, aber das reicht noch nicht aus. Dem Python-Pfad müssen keine relativen, sondern absolute Pfade hinzugefügt werden.</p>
+<p>Das Skript <strong>[main_02]</strong> ist eine Variante von <strong>[main_01],</strong> die eine Konfigurationsdatei namens <strong>[config.json]</strong> verwendet:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-python">
+<span class="odt-code-line"><span class="odt-code-line-content">{</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#2e75b6">&quot;dependencies&quot;</span>: <span style="font-weight:bold">[</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold">    </span><span style="font-weight:bold;color:#a31515">&quot;C:/Data/st-2020/dev/python/cours-2020/python3-flask-2020/import/05/dir1&quot;</span><span style="font-weight:bold">,</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold">    </span><span style="font-weight:bold;color:#a31515">&quot;C:/Data/st-2020/dev/python/cours-2020/python3-flask-2020/import/05/dir2&quot;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  ]</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">}</span></span>
+</code></pre></div>
+
+<p>Der Wert des Schlüssels <strong>[dependencies]</strong> ist die Liste der Ordner, die dem Python-Pfad hinzugefügt werden sollen. Beachten Sie, dass hier absolute und keine relativen Pfadnamen angegeben wurden.</p>
+<p>Das Skript <strong>[main_02]</strong> verwendet die Datei <strong>[config.json]</strong> wie folgt:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-python">
+<span class="odt-code-line"><span class="odt-code-line-content">import<span style="color:#000000"> </span><span style="color:#6f008a">codecs</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">import<span style="color:#000000"> </span><span style="color:#6f008a">json</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">import<span style="color:#000000"> </span><span style="color:#6f008a">sys</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># Konfigurationsdatei</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">config_filename=</span><span style="color:#a31515">&quot;C:/Data/st-2020/dev/python/cours-2020/python3-flask-2020/import/05/config.json&quot;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># Einlesen der JSON-Konfigurationsdatei</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">with<span style="color:#000000"> </span><span style="color:#6f008a">codecs</span><span style="color:#000000">.open(config_filename, </span><span style="color:#a31515">&quot;r&quot;</span><span style="color:#000000">, </span><span style="color:#a31515">&quot;utf-8&quot;</span><span style="color:#000000">) </span>as<span style="color:#000000"> file:</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    config = </span><span style="color:#6f008a">json</span><span style="color:#000000">.load(file)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># Änderung von sys.path</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">for<span style="color:#000000"> directory </span>in<span style="color:#000000"> config</span><span style="font-weight:bold;color:#000000">[</span><span style="font-weight:bold;color:#a31515">&#x27;dependencies&#x27;</span><span style="font-weight:bold;color:#000000">]</span><span style="color:#000000">:</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="color:#6f008a">sys</span><span style="color:#000000">.path.append(directory)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># Modul4 wird importiert</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">from<span style="color:#000000"> </span><span style="color:#6f008a">module4</span><span style="color:#000000"> </span>import<span style="color:#000000"> f4</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># Ausführung von F4</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">f4()</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+</code></pre></div>
+
+<ul>
+<li>Zeile 6: Beachten Sie, dass der absolute Name der Konfigurationsdatei verwendet wurde;</li>
+<li>Zeilen 8–9: Die Konfigurationsdatei wird eingelesen. Aus ihrem Inhalt wird ein Wörterbuch <strong>[config]</strong> (Zeile 9) erstellt;</li>
+<li>Zeilen 11–13: Die Elemente des Arrays <strong>[</strong><strong><span style="color: #000000">config[&#x27;dependencies&#x27;]</span></strong>] werden dem Python-Pfad hinzugefügt. Da in <strong>[config.json]</strong> absolute Ordnernamen angegeben wurden, werden dem Python-Pfad absolute Namen hinzugefügt;</li>
+<li>Zeile 16: <strong>[module4]</strong> wird importiert. Es sollte gefunden werden, da sich <strong>[dir2]</strong> nun im Python-Pfad befindet;</li>
+</ul>
+<p>Die Ausführung liefert dieselben Ergebnisse wie bei <strong>[main_02],</strong> außer dass das Skript weiterhin funktioniert, wenn der Ausführungsordner nicht mehr <strong>[import/05]</strong> ist:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-python">
+<span class="odt-code-line"><span class="odt-code-line-content">(venv) C:\Data\st-2020\dev\python\cours-2020\python3-flask-2020\<span style="background-color:#fff2cc">import</span>&gt;python <span style="background-color:#fff2cc">05/main_02.py</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">f3</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">f4</span></span>
+</code></pre></div>
+
+<p>Zeile 1: Der Ausführungsverzeichnis ist <strong>[import]</strong>.</p>
+<p>Wir sind einen Schritt weitergekommen. Wir haben gesehen:</p>
+<ul>
+<li>dass wir den Python-Pfad selbst erstellen mussten;</li>
+<li>dass wir darin die absoluten Pfade aller Ordner angeben mussten, die die von der Anwendung importierten Module enthalten;</li>
+</ul>
+<p>Allerdings ist die Verwendung absoluter Pfade in Skripten keine Lösung. Sobald das Projekt an einen anderen Standort verlagert wird, funktioniert es nicht mehr. Wir müssen eine andere Lösung finden.</p>
+<p><span id="toc48548988" name="toc48548988" class="odt-bookmark-anchor"></span></p>
+<h2 id="96-skripte-import_06">9.6. <span style="color: #4f81bd"><strong>Skripte</strong> [import_06]</span></h2>
+<p><img src="images/100000000000016F0000013E247ECD7F.png" width="130" height="112" style="width:3.433cm;height:2.974cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/100000000000016F0000013E247ECD7F.png" /></p>
+<p><strong>Hinweis</strong>: Die Ordner <strong>„[06, dir1, dir2]“</strong> wurden in die <strong>Ordner „[Sources Root]“</strong> des Projekts „PyCharm“ verschoben. Die Ordner <strong>„[dir1, dir2]“</strong> sind identisch mit denen aus den vorherigen Beispielen.</p>
+<p>Die Datei <strong>[config.json]</strong> sieht wie folgt aus:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-python">
+<span class="odt-code-line"><span class="odt-code-line-content">{</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#2e75b6">&quot;rootDir&quot;</span>: <span style="color:#a31515">&quot;C:/Data/st-2020/dev/python/cours-2020/v-02/imports/06&quot;</span>,</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#2e75b6">&quot;relativeDependencies&quot;</span>: <span style="font-weight:bold">[</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold">    </span><span style="font-weight:bold;color:#a31515">&quot;dir1&quot;</span><span style="font-weight:bold">,</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold">    </span><span style="font-weight:bold;color:#a31515">&quot;dir2&quot;</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold">  ]</span>,</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  <span style="color:#2e75b6">&quot;absoluteDependencies&quot;</span>: <span style="font-weight:bold">[</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">   ]</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">}</span></span>
+</code></pre></div>
+
+<p>Wir führen zwei Arten von Pfaden ein:</p>
+<ul>
+<li>absolute Pfade, Zeilen 7–8;</li>
+<li>relative Pfade, Zeilen 3–6. Sie beziehen sich auf das Stammverzeichnis in Zeile 2. Wenn das Projekt also an einen anderen Speicherort verschoben wird, muss nur diese Zeile geändert werden;</li>
+</ul>
+<p>Das Skript <strong>„[utils.py]“</strong> nutzt die Datei <strong>„[config.json]“</strong> und erstellt den Python-Pfad:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-python">
+<span class="odt-code-line"><span class="odt-code-line-content"># Importe</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">import</span> codecs</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">import<span style="color:#000000"> json</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">import<span style="color:#000000"> os</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">import<span style="color:#000000"> sys</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># Anwendungskonfiguration</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">def</span> config_app(config_filename: str) -&gt; dict:</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span># config_filename: Name der Konfigurationsdatei</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span># Ausnahmen werden weitergeleitet</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span># Auswertung der Konfigurationsdatei</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">with</span> codecs.open(config_filename, <span style="color:#a31515">&quot;r&quot;</span>, <span style="color:#a31515">&quot;utf-8&quot;</span>) <span style="color:#0000ff">as</span> file:</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        config = json.load(file)</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span># Hinzufügen der Abhängigkeiten zu sys.path</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    rootDir = config<span style="font-weight:bold">[</span><span style="font-weight:bold;color:#a31515">&#x27;rootDir&#x27;</span><span style="font-weight:bold">]</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span># Die relativen Abhängigkeiten des Projekts werden zum Syspath hinzugefügt</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">for</span> directory <span style="color:#0000ff">in</span> config<span style="font-weight:bold">[</span><span style="font-weight:bold;color:#a31515">&#x27;relativeDependencies&#x27;</span><span style="font-weight:bold">]</span>:</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        </span># Die Abhängigkeit wird am Anfang des Syspaths hinzugefügt</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        sys.path.insert(<span style="color:#098658">0</span>, <span style="color:#0000ff">f</span><span style="color:#a31515">&quot;</span>{rootDir}<span style="color:#a31515">/</span>{directory}<span style="color:#a31515">&quot;</span>)</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span># Die absoluten Abhängigkeiten des Projekts werden dem Syspath hinzugefügt</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">for</span> directory <span style="color:#0000ff">in</span> config<span style="font-weight:bold">[</span><span style="font-weight:bold;color:#a31515">&#x27;absoluteDependencies&#x27;</span><span style="font-weight:bold">]</span>:</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        </span># Die Abhängigkeit wird am Anfang des Syspaths hinzugefügt</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        sys.path.insert(<span style="color:#098658">0</span>, directory)</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span># Das Konfigurationswörterbuch wird erstellt</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">return</span> config</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># Ordner des ausgeführten Skripts</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">def</span> get_scriptdir():</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">return</span> os.path.dirname(os.path.abspath(__file__))</span></span>
+</code></pre></div>
+
+<ul>
+<li>Zeile 8: Die Funktion <strong>[config_app]</strong> erhält als Parameter den Namen der Konfigurationsdatei;</li>
+<li>Zeilen 12–14: Die Konfigurationsdatei wird verwendet, um das Wörterbuch <strong>[config]</strong> zu erstellen;</li>
+<li>Zeile 20: <strong>[sys.path]</strong> ist die Liste der Verzeichnisse im Python-Pfad;</li>
+<li>Zeilen 17–20: Die relativen Abhängigkeiten der Konfigurationsdatei werden dem Python-Pfad hinzugefügt. Sie werden am Anfang des Arrays <strong>[sys.path]</strong> (Zeile 20) eingefügt. Denn wenn Python nach einem Modul sucht, durchsucht es die Ordner des <strong>[sys.path]</strong> der Reihe nach. In diesem Dokument befinden sich jedoch Module mit denselben Namen in verschiedenen Verzeichnissen des <strong>[sys.path]</strong>. Indem die Abhängigkeiten der Anwendung an den Anfang des Arrays <strong>[sys.path]</strong> gesetzt werden, wird sichergestellt, dass diese vor anderen Ordnern des Arrays <strong>[sys.path]</strong> durchsucht werden, die Module mit denselben Namen enthalten könnten;</li>
+<li>Zeilen 21–24: Die absoluten Abhängigkeiten der Konfigurationsdatei werden dem Python-Pfad hinzugefügt;</li>
+<li>Zeile 26: Die Konfiguration der Anwendung wird zurückgegeben;</li>
+<li>Zeilen 29–30: Die Funktion <strong>[get_scriptdir]</strong> gibt den absoluten Namen des Ordners des aktuell ausgeführten Skripts zurück (in dem sich der Funktionsaufruf befindet);</li>
+</ul>
+<p>Das Hauptskript <strong>[main]</strong> lautet wie folgt:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-python">
+<span class="odt-code-line"><span class="odt-code-line-content"># Importe</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">import</span><span style="color:#000000"> </span><span style="color:#6f008a">sys</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">from</span><span style="color:#000000"> </span><span style="color:#6f008a">utils</span><span style="color:#000000"> </span><span style="color:#0000ff">import</span><span style="color:#000000"> config_app</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">def</span><span style="color:#000000"> affiche_path(</span><span style="color:#808080">msg</span><span style="color:#000000">: </span><span style="color:#2b91af">str</span><span style="color:#000000">):</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000"># Meldung</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    print(</span><span style="color:#a31515">f&quot;{msg}------------------------------&quot;</span><span style="color:#000000">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000"># sys.path</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="color:#0000ff">for</span><span style="color:#000000"> path </span><span style="color:#0000ff">in</span><span style="color:#000000"> </span><span style="color:#6f008a">sys</span><span style="color:#000000">.path:</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        print(path)</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># Hauptprogramm -------------</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">try</span><span style="color:#000000">:</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000"># sys.path ist konfiguriert</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    affiche_path(</span><span style="color:#a31515">&quot;avant....&quot;</span><span style="color:#000000">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    config = config_app(</span><span style="color:#a31515">f&quot;{get_scriptdir()}/config.json&quot;</span><span style="color:#000000">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    affiche_path(</span><span style="color:#a31515">&quot;après....&quot;</span><span style="color:#000000">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000"># Modul4 wird importiert</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="color:#0000ff">from</span><span style="color:#000000"> </span><span style="color:#6f008a">module4</span><span style="color:#000000"> </span><span style="color:#0000ff">import</span><span style="color:#000000"> f4</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000"># Ausführung F4</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    f4()</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">except</span><span style="color:#000000"> </span><span style="color:#2b91af">BaseException</span><span style="color:#000000"> </span><span style="color:#0000ff">as</span><span style="color:#000000"> erreur:</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    print(</span><span style="color:#a31515">f&quot;L&#x27;erreur suivante s&#x27;est produite : {erreur}&quot;</span><span style="color:#000000">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">finally</span><span style="color:#000000">:</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    print(</span><span style="color:#a31515">&quot;done&quot;</span><span style="color:#000000">)</span></span></span>
+</code></pre></div>
+
+<ul>
+<li>Zeile 4: Die Funktion <strong>[config_app]</strong> wird importiert. Da sich <strong>[utils]</strong> und <strong>[main]</strong> im selben Ordner befinden, funktioniert <strong>[import]</strong> immer. Der Ordner des Hauptskripts wird nämlich automatisch zum Python-Path hinzugefügt;</li>
+<li>Zeilen 7–12: Die Funktion <strong>[affiche_path]</strong> zeigt die Liste der Ordner im Python-Pfad an;</li>
+<li>Zeile 19: Die Anwendung wird konfiguriert. Beachten Sie, dass der absolute Pfad der Konfigurationsdatei an die Funktion <strong>[config_app]</strong> übergeben wird. Nach dieser Anweisung wurde der Python-Pfad neu aufgebaut;</li>
+<li>Zeile 22: <strong>[module4]</strong> wird importiert. Dank des neu aufgebauten Python-Pfads wird dieses Modul gefunden;</li>
+<li>Zeile 24: Die Funktion <strong>[f4]</strong> wird ausgeführt;</li>
+</ul>
+<p>Im Kontext von PyCharm sind die Ergebnisse der Ausführung wie folgt:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-java">
+<span class="odt-code-line"><span class="odt-code-line-content">C:\Data\st-2020\dev\python\cours-2020\python3-flask-2020\venv\Scripts\python.exe C:/Data/st-2020/dev/python/cours-2020/python3-flask-2020/<span style="background-color:#fff2cc">import/06/main.py</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">avant....------------------------------</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">C:\Data\st-2020\dev\python\cours-2020\python3-flask-2020\import\06</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">C:\Data\st-2020\dev\python\cours-2020\python3-flask-2020</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">C:\Data\st-2020\dev\python\cours-2020\python3-flask-2020\fonctions\shared</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">C:\Data\st-2020\dev\python\cours-2020\python3-flask-2020\impots\v01\shared</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">…</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">C:\Program Files\Python38\python38.zip</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">C:\Program Files\Python38\DLLs</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">C:\Program Files\Python38\lib</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">C:\Program Files\Python38</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">C:\Data\st-2020\dev\python\cours-2020\python3-flask-2020\venv</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">C:\Data\st-2020\dev\python\cours-2020\python3-flask-2020\venv\lib\site-packages</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">après....------------------------------</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">C:/Data/st-2020/dev/python/cours-2020/v-02/imports/06/dir2</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">C:/Data/st-2020/dev/python/cours-2020/v-02/imports/06/dir1</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">C:\Data\st-2020\dev\python\cours-2020\python3-flask-2020\import\06</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">C:\Data\st-2020\dev\python\cours-2020\python3-flask-2020</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">C:\Data\st-2020\dev\python\cours-2020\python3-flask-2020\fonctions\shared</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">C:\Data\st-2020\dev\python\cours-2020\python3-flask-2020\impots\v01\shared</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">….</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">C:\Program Files\Python38\python38.zip</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">C:\Program Files\Python38\DLLs</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">C:\Program Files\Python38\lib</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">C:\Program Files\Python38</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">C:\Data\st-2020\dev\python\cours-2020\python3-flask-2020\venv</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">C:\Data\st-2020\dev\python\cours-2020\python3-flask-2020\venv\lib\site-packages</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">f3</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">f4</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">done</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">Process finished with exit code 0</span></span>
+</code></pre></div>
+
+<p><strong>Anmerkungen</strong></p>
+<ul>
+<li>Zeilen 2–13: Der Python-Pfad von PyCharm. Darin sind alle Ordner enthalten, die in den <strong>[Sources Root]-Dateien</strong> des Projekts abgelegt wurden;</li>
+<li>Zeilen 14–29: Der von der Funktion <strong>[config_app]</strong> erstellte Python-Pfad. In den Zeilen 15–16 finden sich die beiden von uns hinzugefügten Abhängigkeiten;</li>
+<li>Zeilen 22–27: die Systemordner des Python-Interpreters, der das Skript ausgeführt hat;</li>
+<li>Zeilen 28–29: Die Ausführung verläuft normal;</li>
+</ul>
+<p>Begeben wir uns nun in den Kontext, der bisher einen Ausführungsfehler verursacht hat:</p>
+<ul>
+<li>Wir öffnen ein Python-Terminal;</li>
+<li>wechseln in ein anderes Verzeichnis als dasjenige, das das ausgeführte Skript enthält;</li>
+</ul>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-java">
+<span class="odt-code-line"><span class="odt-code-line-content">(venv) C:\Data\st-2020\dev\python\cours-2020\python3-flask-2020\<span style="background-color:#fff2cc">import</span>&gt;python <span style="background-color:#fff2cc">06/main.py</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">avant....------------------------------</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">C:\Data\st-2020\dev\python\cours-2020\python3-flask-2020\import\06</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">C:\Program Files\Python38\python38.zip</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">C:\Program Files\Python38\DLLs</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">C:\Program Files\Python38\lib</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">C:\Program Files\Python38</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">C:\Data\st-2020\dev\python\cours-2020\python3-flask-2020\venv</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">C:\Data\st-2020\dev\python\cours-2020\python3-flask-2020\venv\lib\site-packages</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">après....------------------------------</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">C:/Data/st-2020/dev/python/cours-2020/v-02/imports/06/<span style="background-color:#fff2cc">dir2</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">C:/Data/st-2020/dev/python/cours-2020/v-02/imports/06/<span style="background-color:#fff2cc">dir1</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">C:\Data\st-2020\dev\python\cours-2020\python3-flask-2020\import\06</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">C:\Program Files\Python38\python38.zip</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">C:\Program Files\Python38\DLLs</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">C:\Program Files\Python38\lib</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">C:\Program Files\Python38</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">C:\Data\st-2020\dev\python\cours-2020\python3-flask-2020\venv</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">C:\Data\st-2020\dev\python\cours-2020\python3-flask-2020\venv\lib\site-packages</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">f3</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">f4</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">done</span></span>
+</code></pre></div>
+
+<p>Diesmal klappt es (Zeilen 20–21). Man beachte, dass <strong>[sys.path]</strong> nicht dieselben Ordner enthält wie bei der Ausführung unter PyCharm. </p>
+<p><span id="toc48548989" name="toc48548989" class="odt-bookmark-anchor"></span></p>
+<h2 id="97-skripte-import_07">9.7. <span style="color: #4f81bd"><strong>Skripte</strong> [import_07]</span></h2>
+<p>Wir verbessern die vorherige Lösung in zweierlei Hinsicht:</p>
+<ul>
+<li>Wir ersetzen die Konfigurationsdatei <strong>[config.json]</strong> durch ein Skript <strong>[config.py]</strong>. Die Datei jSON weist nämlich ein großes Problem auf: Sie lässt sich nicht mit Kommentaren versehen. Das Wörterbuch <strong>„[config.json]“</strong> kann durch ein Python-Wörterbuch ersetzt werden, das den Vorteil hat, dass es mit Kommentaren versehen werden kann;</li>
+<li>wir verwenden ein Modul, das für alle Python-Projekte auf dem Rechner sichtbar ist;</li>
+</ul>
+<p><span id="installationdunmodule" name="installationdunmodule" class="odt-bookmark-anchor"></span>
+<span id="toc48548990" name="toc48548990" class="odt-bookmark-anchor"></span></p>
+<h3 id="971-installation-eines-maschinenweiten-moduls">9.7.1. <span style="color: #4f81bd">Installation eines maschinenweiten Moduls</span></h3>
+<p><img src="images/1000000100000128000000D56ECC7998.png" width="105" height="75" style="width:2.769cm;height:1.993cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/1000000100000128000000D56ECC7998.png" /></p>
+<p>Oben erstellen wir einen Ordner <strong>„[packages/myutils]“</strong> im Projekt „PyCharm“ (die Namen spielen keine Rolle).</p>
+<p>Das Skript <strong>[myutils.py]</strong> lautet wie folgt:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-python">
+<span class="odt-code-line"><span class="odt-code-line-content"># Importe</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">import</span><span style="color:#000000"> </span><span style="color:#6f008a">sys</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">import</span><span style="color:#000000"> </span><span style="color:#6f008a">os</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">def</span> set_syspath(absolute_dependencies: list):</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span># absolute_dependencies: eine Liste absoluter Ordnernamen</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span># Die absoluten Abhängigkeiten des Projekts werden zum Syspath hinzugefügt</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">for</span> directory <span style="color:#0000ff">in</span> absolute_dependencies:</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        </span># Es wird überprüft, ob der Ordner vorhanden ist</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        existe = os.path.exists(directory) <span style="color:#0000ff">and</span> os.path.isdir(directory)</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#0000ff">if</span> <span style="color:#0000ff">not</span> existe:</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">            </span># Es wird eine Ausnahme ausgelöst</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">            </span><span style="color:#0000ff">raise</span><span style="color:#000000"> BaseException(</span><span style="color:#0000ff">f</span>&quot;<span style="font-weight:bold">[set_syspath]</span> le dossier du Python Path <span style="font-weight:bold">[</span><span style="font-weight:bold;color:#000000">{directory}</span><span style="font-weight:bold">]</span> n&#x27;existe pas&quot;<span style="color:#000000">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#0000ff">else</span>:</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">            </span># Der Ordner wird an den Anfang des Syspaths hinzugefügt</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">            sys.path.insert(<span style="color:#098658">0</span>, directory)</span></span>
+</code></pre></div>
+
+<ul>
+<li>Zeilen 6–18: Die Funktion <strong>[set_syspath]</strong> erstellt einen Python-Pfad mit der Liste der Ordner, die ihr als Parameter übergeben werden;</li>
+<li>Zeilen 12–15: Es wird überprüft, ob der Ordner, der in den Python-Pfad aufgenommen werden soll, existiert;</li>
+</ul>
+<p>Das Skript <strong>[__init.py__]</strong> (zwei Unterstriche vor und hinter dem Namen; dieser ist vorgeschrieben) lautet wie folgt:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-python">
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">from</span> .<span style="color:#6f008a">myutils</span> <span style="color:#0000ff">import</span> set_syspath</span></span>
+</code></pre></div>
+
+<p>Wir importieren die Funktion <strong>[set_syspath]</strong> aus dem Skript <strong>[myutils]</strong>. Die Notation <strong>[.myutils]</strong> bezeichnet den Pfad <strong>[./myutils]</strong>, also das Skript <strong>[myutils],</strong> das sich im selben Ordner wie <strong>[__init.py]</strong> befindet. Man hätte auch die Notation <strong>[myutils]</strong> verwenden können. Allerdings werden wir ein Modul <strong>[myutils]</strong> mit maschinenweitem Geltungsbereich erstellen. Daher würde die Notation <strong>[from myutils import set_syspath]</strong> dann mehrdeutig werden. Ist damit das Skript <strong>[myutils]</strong> aus dem aktuellen Ordner gemeint oder das maschinenweite Skript <strong>[myutils]</strong>? Die Notation <strong>[.myutils]</strong> beseitigt diese Mehrdeutigkeit.</p>
+<p>Das Skript <strong>[setup.py]</strong> (auch hier ist der Name vorgegeben) lautet wie folgt:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-python">
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">from</span> setuptools <span style="color:#0000ff">import</span> setup</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">setup(name=<span style="color:#a31515">&#x27;myutils&#x27;</span>,</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      version=<span style="color:#a31515">&#x27;0.1&#x27;</span>,</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      description=<span style="color:#a31515">&#x27;Utilitaire fixant le Python Path&#x27;</span>,</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      url=<span style="color:#a31515">&#x27;#&#x27;</span>,</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      author=<span style="color:#a31515">&#x27;st&#x27;</span>,</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      author_email=<span style="color:#a31515">&#x27;st@gmail.com&#x27;</span>,</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      license=<span style="color:#a31515">&#x27;MIT&#x27;</span>,</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      packages=<span style="font-weight:bold">[</span><span style="font-weight:bold;color:#a31515">&#x27;myutils&#x27;</span><span style="font-weight:bold">]</span>,</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      zip_safe=<span style="color:#0000ff">False</span>)</span></span>
+</code></pre></div>
+
+<p>In diesem Skript wird das Modul beschrieben, das erstellt werden soll. Hier erstellen wir es lokal. Der gleiche Prozess wird jedoch auch zur Erstellung eines offiziell vertriebenen Moduls verwendet (siehe |pypi|). Die wichtigsten Punkte sind dabei folgende:</p>
+<ul>
+<li>Zeile 3: der Name des erstellten Moduls;</li>
+<li>Zeile 4: die Version des Moduls;</li>
+<li>Zeile 5: die Beschreibung des Moduls;</li>
+<li>Zeilen 7–8: der Autor des Moduls;</li>
+</ul>
+<p>Um dieses Modul mit einem maschinenweiten Geltungsbereich zu installieren, gehen wir wie folgt vor:</p>
+<p><img src="images/100000010000024B0000027B01C4A14B.png" width="263" height="285" style="width:6.96cm;height:7.528cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/100000010000024B0000027B01C4A14B.png" /></p>
+<p>Anschließend gibt man im Python-Terminal den folgenden Befehl ein: <strong>[pip install .]</strong>:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-java">
+<span class="odt-code-line"><span class="odt-code-line-content">(venv) C:\Data\st-2020\dev\python\cours-2020\python3-flask-2020\packages&gt;<span style="background-color:#fff2cc">pip install .</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">Processing c:\data\st-2020\dev\python\cours-2020\python3-flask-2020\packages</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">Using legacy setup.py install for myutils, since package &#x27;wheel&#x27; is not installed.</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">Installing collected packages: myutils</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">  Attempting uninstall: myutils</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    Found existing installation: myutils 0.1</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    Uninstalling myutils-0.1:</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">      Successfully uninstalled myutils-0.1</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    Running setup.py install for myutils ... done</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">Successfully installed myutils-0.1</span></span>
+</code></pre></div>
+
+<p>Ab sofort kann jedes Skript der Maschine das Modul <strong>[myutils]</strong> importieren, ohne dass dieses im Projektcode enthalten ist.</p>
+<p><span id="toc48548991" name="toc48548991" class="odt-bookmark-anchor"></span></p>
+<h3 id="972-das-skript-configpy">9.7.2. <span style="color: #4f81bd"><strong>Das Skript</strong> [config.py]</span></h3>
+<p><img src="images/100000010000010D000000D33929E6BE.png" width="135" height="106" style="width:3.56cm;height:2.792cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/100000010000010D000000D33929E6BE.png" /></p>
+<p>Das Skript <strong>[config.py]</strong> sorgt für die Konfiguration der Anwendung:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-python">
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">def</span> configure():</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">import</span> os</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#008000"># absoluter Pfad des Konfigurationsskripts</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    script_dir = os.path.dirname(os.path.abspath(__file__))</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#008000"># Absolute Pfade der Ordner, die in den Syspath aufgenommen werden sollen</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    absolute_dependencies = <span style="font-weight:bold">[</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold">        </span><span style="font-weight:bold;color:#008000"># lokale Ordner</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold">        </span><span style="font-weight:bold;color:#0000ff">f</span><span style="font-weight:bold;color:#a31515">&quot;</span><span style="font-weight:bold">{script_dir}</span><span style="font-weight:bold;color:#a31515">/dir1&quot;</span><span style="font-weight:bold">,</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold">        </span><span style="font-weight:bold;color:#0000ff">f</span><span style="font-weight:bold;color:#a31515">&quot;</span><span style="font-weight:bold">{script_dir}</span><span style="font-weight:bold;color:#a31515">/dir2&quot;</span><span style="font-weight:bold">,</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    ]</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#008000"># Aktualisierung des Syspath</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">from</span> myutils <span style="color:#0000ff">import</span> set_syspath</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    set_syspath(absolute_dependencies)</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#008000"># Die Konfiguration wird zurückgegeben</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">return</span> {}</span></span>
+</code></pre></div>
+
+<ul>
+<li>Zeile 1: Die Funktion <strong>[configure]</strong> sorgt für die Konfiguration der Anwendung;</li>
+<li>Zeilen 7–10: das Wörterbuch, das zuvor in <strong>[config.json]</strong> enthalten war;</li>
+<li>Zeilen 9–10: Da es sich um ein Skript handelt, können die absoluten Namen der Ordner <strong>„[dir1, dir2]“</strong> direkt verwendet werden;</li>
+<li>Zeilen 12–14: Wir verwenden die Funktion <strong>[set_syspath]</strong> aus dem soeben erstellten Modul <strong>[myutils]</strong>, um den Python-Pfad der Konfiguration festzulegen;</li>
+<li>Zeile 20: Wir geben das Wörterbuch der Anwendungskonfiguration zurück. Hier ist es leer;</li>
+</ul>
+<p><span id="toc48548992" name="toc48548992" class="odt-bookmark-anchor"></span></p>
+<h3 id="973-das-skript-mainpy">9.7.3. <span style="color: #4f81bd"><strong>Das Skript</strong> [main.py]</span></h3>
+<p>Das Hauptskript <strong>[main]</strong> lautet wie folgt:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-python">
+<span class="odt-code-line"><span class="odt-code-line-content"># Die Anwendung wird konfiguriert</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">import</span><span style="color:#000000"> </span><span style="color:#6f008a">config</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#6f008a">config</span><span style="color:#000000"> = </span><span style="color:#6f008a">config</span><span style="color:#000000">.configure()</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># Der Syspath ist konfiguriert – die Importe können durchgeführt werden</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">from</span><span style="color:#000000"> </span><span style="color:#6f008a">module4</span><span style="color:#000000"> </span><span style="color:#0000ff">import</span><span style="color:#000000"> f4</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># Hauptprogramm -------------</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">try</span><span style="color:#000000">:</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    f4()</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">except</span><span style="color:#000000"> </span><span style="color:#2b91af">BaseException</span><span style="color:#000000"> </span><span style="color:#0000ff">as</span><span style="color:#000000"> erreur:</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    print(</span><span style="color:#a31515">f&quot;L&#x27;erreur suivante s&#x27;est produite : {erreur}&quot;</span><span style="color:#000000">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">finally</span><span style="color:#000000">:</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    print(</span><span style="color:#a31515">&quot;done&quot;</span><span style="color:#000000">)</span></span></span>
+</code></pre></div>
+
+<ul>
+<li>Zeilen 2–4: Die Anwendung wird mithilfe des Moduls <strong>[config.py]</strong> konfiguriert. Dieses ist verfügbar, da es sich im selben Ordner wie das Hauptskript befindet. Der Ordner des Hauptskripts ist jedoch immer Teil des Python-Pfads;</li>
+<li>Wenn man zu Zeile 6 gelangt, wurde der Python-Pfad bereits so aufgebaut, dass er den Ordner des Moduls <strong>[module4]</strong> enthält. Dieses Modul kann daher in Zeile 7 importiert werden;</li>
+<li>Zeilen 10–15: Nun muss nur noch die Funktion <strong>[f4]</strong> ausgeführt werden;</li>
+</ul>
+<p>Die Ergebnisse der Ausführung in PyCharm lauten wie folgt:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-8-1">1</a></span>
+<span class="normal"><a href="#__codelineno-8-2">2</a></span>
+<span class="normal"><a href="#__codelineno-8-3">3</a></span>
+<span class="normal"><a href="#__codelineno-8-4">4</a></span>
+<span class="normal"><a href="#__codelineno-8-5">5</a></span>
+<span class="normal"><a href="#__codelineno-8-6">6</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1"></a><span class="n">C</span><span class="p">:</span>\<span class="n">Data</span>\<span class="n">st</span><span class="o">-</span><span class="mi">2020</span>\<span class="n">dev</span>\<span class="n">python</span>\<span class="n">cours</span><span class="o">-</span><span class="mi">2020</span>\<span class="n">python3</span><span class="o">-</span><span class="n">flask</span><span class="o">-</span><span class="mi">2020</span>\<span class="n">venv</span>\<span class="n">Scripts</span>\<span class="n">python</span><span class="o">.</span><span class="n">exe</span> <span class="n">C</span><span class="p">:</span><span class="o">/</span><span class="n">Data</span><span class="o">/</span><span class="n">st</span><span class="o">-</span><span class="mi">2020</span><span class="o">/</span><span class="n">dev</span><span class="o">/</span><span class="n">python</span><span class="o">/</span><span class="n">cours</span><span class="o">-</span><span class="mi">2020</span><span class="o">/</span><span class="n">python3</span><span class="o">-</span><span class="n">flask</span><span class="o">-</span><span class="mi">2020</span><span class="o">/</span><span class="n">import</span><span class="o">/</span><span class="mi">07</span><span class="o">/</span><span class="n">main</span><span class="o">.</span><span class="n">py</span>
+<a id="__codelineno-8-2" name="__codelineno-8-2"></a><span class="n">f3</span>
+<a id="__codelineno-8-3" name="__codelineno-8-3"></a><span class="n">f4</span>
+<a id="__codelineno-8-4" name="__codelineno-8-4"></a><span class="n">done</span>
+<a id="__codelineno-8-5" name="__codelineno-8-5"></a>
+<a id="__codelineno-8-6" name="__codelineno-8-6"></a><span class="n">Process</span> <span class="n">finished</span> <span class="k">with</span> <span class="n">exit</span> <span class="n">code</span> <span class="mi">0</span>
+</code></pre></div></td></tr></table></div>
+<p>In einem Python-Terminal und außerhalb des Ordners des Hauptskripts lauten die Ergebnisse wie folgt:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-9-1">1</a></span>
+<span class="normal"><a href="#__codelineno-9-2">2</a></span>
+<span class="normal"><a href="#__codelineno-9-3">3</a></span>
+<span class="normal"><a href="#__codelineno-9-4">4</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1"></a><span class="p">(</span><span class="n">venv</span><span class="p">)</span> <span class="n">C</span><span class="p">:</span>\<span class="n">Data</span>\<span class="n">st</span><span class="o">-</span><span class="mi">2020</span>\<span class="n">dev</span>\<span class="n">python</span>\<span class="n">cours</span><span class="o">-</span><span class="mi">2020</span>\<span class="n">python3</span><span class="o">-</span><span class="n">flask</span><span class="o">-</span><span class="mi">2020</span>\<span class="n">import</span><span class="o">&gt;</span><span class="n">python</span> <span class="mi">07</span><span class="o">/</span><span class="n">main</span><span class="o">.</span><span class="n">py</span>
+<a id="__codelineno-9-2" name="__codelineno-9-2"></a><span class="n">f3</span>
+<a id="__codelineno-9-3" name="__codelineno-9-3"></a><span class="n">f4</span>
+<a id="__codelineno-9-4" name="__codelineno-9-4"></a><span class="n">done</span>
+</code></pre></div></td></tr></table></div>
+<p>Von nun an werden wir bei der Konfiguration einer Anwendung immer wie folgt vorgehen:</p>
+<ul>
+<li>Vorhandensein eines Skripts <strong>[config.py]</strong> im Ordner des Hauptskripts. Dieses Skript enthält eine Funktion <strong>[configure],</strong> die zwei Zwecke erfüllt:<ul>
+<li>den Python-Pfad für die Anwendung erstellen. Dazu listet <strong>[config.py]</strong> alle Ordner auf, die die von der Anwendung verwendeten Module enthalten, und erstellt den Python-Pfad mit deren absoluten Namen;</li>
+<li>das <strong>[config]</strong>-Wörterbuch mit der Anwendungskonfiguration erstellen;</li>
+</ul>
+</li>
+</ul>
+<p>Wir wenden dieses Schema auf die zweite Version der Anwendungsübung an. Wir erinnern uns nämlich daran, dass Version 1 in der Umgebung PyCharm funktionierte, nicht jedoch in einem Python-Terminal. Das Problem lag am Python-Pfad.</p>
+
+
+
+
+
+
+
+
+
+  
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner">
+
+      <div>
+        <a href="https://stahe.github.io" target="_blank">
+          https://stahe.github.io
+        </a>
+        <br>
+        Dieses Tutorial, verfasst von <strong>Serge Tahé</strong>, wird der Öffentlichkeit unter den Bedingungen der
+<em>Creative Commons Namensnennung – Nicht kommerziell –
+Weitergabe unter gleichen Bedingungen 3.0 Unported</em>.
+      </div>
+
+    </div>
+  </div>
+
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": ".", "features": ["navigation.sections", "navigation.indexes", "navigation.expand", "toc.integrate", "navigation.top"], "search": "assets/javascripts/workers/search.7a47a382.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="assets/javascripts/bundle.e71a0d61.min.js"></script>
+      
+        <script src="javascripts/focus.js"></script>
+      
+    
+  </body>
+</html>

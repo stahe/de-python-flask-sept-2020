@@ -1,0 +1,2276 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Einführung in Python 3 und das Web-Framework Flask anhand von Beispielen">
+      
+      
+        <meta name="author" content="Serge Tahé">
+      
+      
+        <link rel="canonical" href="https://stahe.github.io/de-python-flask-sept-2020/die-funktionen.html">
+      
+      
+        <link rel="prev" href="die-ausnahmen.html">
+      
+      
+        <link rel="next" href="die-textdateien.html">
+      
+      
+        
+      
+      
+      <link rel="icon" href="assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.0">
+    
+    
+      
+        <title>6. Die Funktionen - Einführung in Python 3 und das Web-Framework Flask anhand von Beispielen</title>
+      
+    
+    
+      <link rel="stylesheet" href="assets/stylesheets/main.618322db.min.css">
+      
+        
+        <link rel="stylesheet" href="assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="stylesheets/focus.css">
+    
+      <link rel="stylesheet" href="stylesheets/bidi.css">
+    
+    <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-EBZC3JVJNR"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    var siteName = "Einführung in Python 3 und das Web-Framework Flask anhand von Beispielen";
+    gtag('config', 'G-EBZC3JVJNR', {
+        'page_title': siteName
+    });
+  </script>
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="blue" data-md-color-accent="purple">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#6-die-funktionen" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="index.html" title="Einführung in Python 3 und das Web-Framework Flask anhand von Beispielen" class="md-header__button md-logo" aria-label="Einführung in Python 3 und das Web-Framework Flask anhand von Beispielen" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Einführung in Python 3 und das Web-Framework Flask anhand von Beispielen
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              6. Die Funktionen
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="blue" data-md-color-accent="purple"  aria-label="Zum Dunkelmodus wechseln"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Zum Dunkelmodus wechseln" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="blue" data-md-color-accent="purple"  aria-label="Zum Hellmodus wechseln"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Zum Hellmodus wechseln" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://stahe.github.io/de-python-flask-sept-2020" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--integrated" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="index.html" title="Einführung in Python 3 und das Web-Framework Flask anhand von Beispielen" class="md-nav__button md-logo" aria-label="Einführung in Python 3 und das Web-Framework Flask anhand von Beispielen" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Einführung in Python 3 und das Web-Framework Flask anhand von Beispielen
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://stahe.github.io/de-python-flask-sept-2020" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Willkommen
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="vorwort.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Vorwort
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="einrichtung-einer-arbeitsumgebung.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Einrichtung einer Arbeitsumgebung
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="die-grundlagen-von-python.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Die Grundlagen von Python
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="die-zeichenfolgen.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Die Zeichenfolgen
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="die-ausnahmen.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Die Ausnahmen
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Die Funktionen
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="die-funktionen.html" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Die Funktionen
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#61-skript-fonc_01-geltungsbereich-von-variablen" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.1. Skript [fonc_01]: Geltungsbereich von Variablen
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#62-skript-fonc_02-geltungsbereich-von-variablen" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.2. Skript [fonc_02]: Geltungsbereich von Variablen
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#63-skript-fonc_03-geltungsbereich-der-variablen" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.3. Skript [fonc_03]: Geltungsbereich der Variablen
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#64-skript-fonc_04-art-der-parameterubergabe" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.4. Skript [fonc_04]: Art der Parameterübergabe
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#65-skript-fonc_05-reihenfolge-der-funktionen-in-einem-skript" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.5. Skript [fonc_05]: Reihenfolge der Funktionen in einem Skript
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#66-skript-fonc_06-reihenfolge-der-funktionen-in-einem-skript" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.6. Skript [fonc_06]: Reihenfolge der Funktionen in einem Skript
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#67-skript-fonc_07-verwendung-von-modulen" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.7. Skript [fonc_07]: Verwendung von Modulen
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#68-skript-fonc_08-ordner-zu-python-path-hinzufugen" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.8. Skript [fonc_08]: Ordner zu [Python Path] hinzufügen
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#69-skript-fonc_09-typdeklaration-der-parameter" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.9. Skript [fonc_09]: Typdeklaration der Parameter
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#610-skript-fonc_10-benannte-parameter" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.10. Skript [fonc_10]: benannte Parameter
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#611-skript-fonc_11-rekursive-funktion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.11. Skript [fonc_11]: rekursive Funktion
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#612-skript-fonc_12-rekursive-funktion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.12. Skript [fonc_12]: rekursive Funktion
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="die-textdateien.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. Die Textdateien
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="anwendungsaufgabe---version-1.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. Anwendungsaufgabe – Version 1
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="die-importe.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    9. Die Importe
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="anwendungsubung-version-2.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10. Anwendungsübung: Version 2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="anwendungsaufgabe-version-3.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    11. Anwendungsaufgabe: Version 3
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="klassen-und-objekte.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    12. Klassen und Objekte
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="die-generischen-klassen-baseentity-und-myexception.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    13. Die generischen Klassen [BaseEntity] und [MyException]
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="schichtenarchitektur-und-programmierung-uber-schnittstellen.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    14. Schichtenarchitektur und Programmierung über Schnittstellen
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="anwendungsaufgabe---version-4.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. Anwendungsaufgabe – Version 4
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="verwendung-von-sgbd-und-mysql.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    16. Verwendung von SGBD und MySQL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="verwendung-von-sgbd-und-postgresql.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    17. Verwendung von SGBD und PostgreSQL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="sgbd-unabhangigen-code-schreiben.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    18. SGBD-unabhängigen Code schreiben
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="verwendung-von-orm-und-sqlalchemy.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    19. Verwendung von ORM und SQLALCHEMY
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="anwendungsubung-version-5.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    20. Anwendungsübung: Version 5
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="internetfunktionen.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    21. Internetfunktionen
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="webdienste-mit-dem-flask-framework.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    22. Webdienste mit dem Flask-Framework
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="anwendungsubung-version-6.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    23. Anwendungsübung: Version 6
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="anwendungsubung-version-7.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    24. Anwendungsübung: Version 7
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="-anwendungsaufgabe-version-8.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    25.  Anwendungsaufgabe: Version 8
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="vom-worterbuch-zu-xml-und-umgekehrt.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    26. Vom Wörterbuch zu XML und umgekehrt
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="anwendungsubung-version-9.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    27. Anwendungsübung: Version 9
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="anwendungsubung-version-10.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    28. Anwendungsübung: Version 10
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="anwendungsaufgabe-version-11.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    29. Anwendungsaufgabe: Version 11
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="anwendungsubung-version-12.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    30. Anwendungsübung: Version 12
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="web-clients-fur-die-dienste-json-und-xml-der-version-12.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    31. Web-Clients für die Dienste jSON und XML der Version 12
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="der-modus-html-der-version-12.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    32. Der Modus HTML der Version 12
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="anwendungsubung-version-13.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    33. Anwendungsübung: Version 13
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="anwendungsaufgabe-version-14.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    34. Anwendungsaufgabe: Version 14
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="anwendungsubung-version-15.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    35. Anwendungsübung: Version 15
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="anwendungsubung-version-16.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    36. Anwendungsübung: Version 16
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="anwendungsubung-version-17.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    37. Anwendungsübung: Version 17
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="anwendungsaufgabe-version-18-.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    38. Anwendungsaufgabe: Version 18 
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="fazit.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    39. Fazit
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<p><span id="toc48548943" name="toc48548943" class="odt-bookmark-anchor"></span>
+<span id="lesfonctions" name="lesfonctions" class="odt-bookmark-anchor"></span>
+<span id="refheadingtoc2521012924280206" name="refheadingtoc2521012924280206" class="odt-bookmark-anchor"></span></p>
+<h1 id="6-die-funktionen">6. <span style="color: #365f91">Die Funktionen</span></h1>
+<p><img src="images/10000001000001D000000225461F936F.png" width="163" height="193" style="width:4.309cm;height:5.099cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000001000001D000000225461F936F.png" /></p>
+<p><span id="toc48548944" name="toc48548944" class="odt-bookmark-anchor"></span>
+<span id="refheadingtoc2521032924280206" name="refheadingtoc2521032924280206" class="odt-bookmark-anchor"></span></p>
+<h2 id="61-skript-fonc_01-geltungsbereich-von-variablen">6.1. <span style="color: #4f81bd"><strong>Skript</strong> [fonc_01]<strong>: Geltungsbereich von Variablen</strong></span></h2>
+<p>Das Skript <strong>[fonc_01]</strong> zeigt Beispiele für den Gültigkeitsbereich von Variablen zwischen Funktionen:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-python">
+<span class="odt-code-line"><span class="odt-code-line-content"># Gültigkeitsbereich der Variablen</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">def</span><span style="color:#000000"> f1():</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000"># Die Verwendung globaler Variablen sollte vermieden werden</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000"># globale Variable i</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="color:#0000ff">global</span><span style="color:#000000"> i</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    i += 1</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000"># lokale Variable j</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    j = 10</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    print(</span><span style="color:#a31515">f&quot;f1</span><span style="font-weight:bold;color:#a31515">[i,j]</span><span style="color:#a31515">=</span><span style="font-weight:bold;color:#a31515">[{i},{j}]</span><span style="color:#a31515">&quot;</span><span style="color:#000000">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">def</span><span style="color:#000000"> f2():</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000"># Die Verwendung globaler Variablen ist zu vermeiden</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000"># globale Variable i</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="color:#0000ff">global</span><span style="color:#000000"> i</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    i += 1</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000"># lokale Variable j</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    j = 20</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    print(</span><span style="color:#a31515">f&quot;f2</span><span style="font-weight:bold;color:#a31515">[i,j]</span><span style="color:#a31515">=</span><span style="font-weight:bold;color:#a31515">[{i},{j}]</span><span style="color:#a31515">&quot;</span><span style="color:#000000">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">def</span><span style="color:#000000"> f3():</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000"># lokale Variable i</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    i = 1</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000"># lokale Variable j</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    j = 30</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    print(</span><span style="color:#a31515">f&quot;f3</span><span style="font-weight:bold;color:#a31515">[i,j]</span><span style="color:#a31515">=</span><span style="font-weight:bold;color:#a31515">[{i},{j}]</span><span style="color:#a31515">&quot;</span><span style="color:#000000">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># Hauptprogramm</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">i = 0</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">j = 0</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># Diese beiden Variablen sind einer Funktion f</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># nur dann bekannt sein, wenn diese mit der Anweisung „global“ ausdrücklich angibt, dass sie diese verwenden möchte</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># oder die Funktion die globale Variable nur lesend verwendet</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">f1()</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">f2()</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">f3()</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># j hat sich nicht geändert, aber i hat sich geändert</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">print(</span><span style="color:#a31515">f&quot;</span><span style="font-weight:bold;color:#a31515">[i,j]</span><span style="color:#a31515">=</span><span style="font-weight:bold;color:#a31515">[{i},{j}]</span><span style="color:#a31515">&quot;</span><span style="color:#000000">)</span></span></span>
+</code></pre></div>
+
+<p><strong>Ergebnisse</strong></p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-text">
+<span class="odt-code-line"><span class="odt-code-line-content">C:\Data\st-2020\dev\python\cours-2020\python3-flask-2020\venv\Scripts\python.exe C:/Data/st-2020/dev/python/cours-2020/python3-flask-2020/fonctions/fonc_01.py</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">f1<span style="font-weight:bold">[i,j]</span>=<span style="font-weight:bold">[1,10]</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">f2<span style="font-weight:bold">[i,j]</span>=<span style="font-weight:bold">[2,20]</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">f3<span style="font-weight:bold">[i,j]</span>=<span style="font-weight:bold">[1,30]</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold">[i,j]</span>=<span style="font-weight:bold">[2,0]</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">Process finished with exit code 0</span></span>
+</code></pre></div>
+
+<p><strong>Anmerkungen</strong>:</p>
+<ul>
+<li>Das Skript veranschaulicht die Verwendung der Variablen i, die in den Funktionen f1 und f2 global deklariert wurde. In diesem Fall nutzen das Hauptprogramm sowie die Funktionen f1 und f2 dieselbe Variable i.</li>
+</ul>
+<p><span id="toc48548945" name="toc48548945" class="odt-bookmark-anchor"></span>
+<span id="refheadingtoc2521052924280206" name="refheadingtoc2521052924280206" class="odt-bookmark-anchor"></span></p>
+<h2 id="62-skript-fonc_02-geltungsbereich-von-variablen">6.2. <span style="color: #4f81bd"><strong>Skript</strong> [fonc_02]<strong>: Geltungsbereich von Variablen</strong></span></h2>
+<p>Das Skript <strong>[fonc_03]</strong> knüpft an das Skript <strong>[fonc_02]</strong> an und zeigt, wie die Verwendung globaler Variablen vermieden werden kann:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-python">
+<span class="odt-code-line"><span class="odt-code-line-content"># Gültigkeitsbereich von Variablen</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">def</span><span style="color:#000000"> f1(</span><span style="color:#808080">i</span><span style="color:#000000">):</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000"># lokale Variable i</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="color:#808080">i</span><span style="color:#000000"> += 1</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000"># lokale Variable j</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    j = 10</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    print(</span><span style="color:#a31515">f&quot;f1</span><span style="font-weight:bold;color:#a31515">[i,j]</span><span style="color:#a31515">=</span><span style="font-weight:bold;color:#a31515">[{i},{j}]</span><span style="color:#a31515">&quot;</span><span style="color:#000000">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000"># Der geänderte Wert wird zurückgegeben</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="color:#0000ff">return</span><span style="color:#000000"> </span><span style="color:#808080">i</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">def</span><span style="color:#000000"> f2(</span><span style="color:#808080">i</span><span style="color:#000000">):</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000"># lokale Variable i</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="color:#808080">i</span><span style="color:#000000"> += 1</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000"># lokale Variable j</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    j = 20</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    print(</span><span style="color:#a31515">f&quot;f2</span><span style="font-weight:bold;color:#a31515">[i,j]</span><span style="color:#a31515">=</span><span style="font-weight:bold;color:#a31515">[{i},{j}]</span><span style="color:#a31515">&quot;</span><span style="color:#000000">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000"># der geänderte Wert wird zurückgegeben</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="color:#0000ff">return</span><span style="color:#000000"> </span><span style="color:#808080">i</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">def</span><span style="color:#000000"> f3():</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000"># lokale Variable i</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    i = 1</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000"># lokale Variable j</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    j = 30</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    print(</span><span style="color:#a31515">f&quot;f3</span><span style="font-weight:bold;color:#a31515">[i,j]</span><span style="color:#a31515">=</span><span style="font-weight:bold;color:#a31515">[{i},{j}]</span><span style="color:#a31515">&quot;</span><span style="color:#000000">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># Hauptprogramm</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">i = 0</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">j = 0</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># Diese beiden Variablen sind einer Funktion f</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># nur dann bekannt, wenn diese mit der Anweisung „global“ ausdrücklich angibt, dass sie diese verwenden möchte</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># oder wenn die Funktion die globale Variable nur lesend verwendet</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">i = f1(i)</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">i = f2(i)</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">f3()</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># j hat sich nicht geändert, aber i hat sich geändert</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">print(</span><span style="color:#a31515">f&quot;</span><span style="font-weight:bold;color:#a31515">[i,j]</span><span style="color:#a31515">=</span><span style="font-weight:bold;color:#a31515">[{i},{j}]</span><span style="color:#a31515">&quot;</span><span style="color:#000000">)</span></span></span>
+</code></pre></div>
+
+<p><strong>Anmerkungen</strong>:</p>
+<ul>
+<li>Zeilen 2, 12: Anstatt global deklariert zu werden, wird die Variable <strong>[i]</strong> als Parameter an die Funktionen f1 und f2 übergeben;</li>
+<li>Zeilen 9, 19: Die Funktionen f1 und f2 geben die geänderte Variable <strong>[i]</strong> an das Hauptprogramm zurück. Dieses ruft sie in den Zeilen 36 und 37 ab;</li>
+</ul>
+<p><strong>Ergebnisse</strong></p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-text">
+<span class="odt-code-line"><span class="odt-code-line-content">C:\Data\st-2020\dev\python\cours-2020\python3-flask-2020\venv\Scripts\python.exe C:/Data/st-2020/dev/python/cours-2020/python3-flask-2020/fonctions/fonc_02.py</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">f1<span style="font-weight:bold">[i,j]</span>=<span style="font-weight:bold">[1,10]</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">f2<span style="font-weight:bold">[i,j]</span>=<span style="font-weight:bold">[2,20]</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">f3<span style="font-weight:bold">[i,j]</span>=<span style="font-weight:bold">[1,30]</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold">[i,j]</span>=<span style="font-weight:bold">[2,0]</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">Process finished with exit code 0</span></span>
+</code></pre></div>
+
+<p><span id="toc48548946" name="toc48548946" class="odt-bookmark-anchor"></span>
+<span id="refheadingtoc2521072924280206" name="refheadingtoc2521072924280206" class="odt-bookmark-anchor"></span></p>
+<h2 id="63-skript-fonc_03-geltungsbereich-der-variablen">6.3. <span style="color: #4f81bd"><strong>Skript</strong> [fonc_03]<strong>: Geltungsbereich der Variablen</strong></span></h2>
+<p>Das Skript <strong>[fonc_03]</strong> veranschaulicht eine Besonderheit der Variablen, die sowohl in einer Funktion als auch im aufrufenden Code verwendet werden, je nachdem, ob diese Variable in der Funktion ausschließlich <strong>lesbar</strong> ist oder nicht.</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-python">
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">def</span> f1():</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    # hier ist die globale Variable i bekannt</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    print(<span style="color:#a31515">f&quot;</span><span style="font-weight:bold;color:#a31515">[f1]</span><span style="color:#a31515"> i={i}&quot;</span>)</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    # hier ist die globale Variable j bekannt</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    print(<span style="color:#a31515">f&quot;</span><span style="font-weight:bold;color:#a31515">[f1]</span><span style="color:#a31515"> j={j}&quot;</span>)</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">def</span> f2():</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    # Hier ist die globale Variable i nicht bekannt</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    # da die Funktion f2 eine gleichnamige lokale Variable definiert</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    # dann hat diese Vorrang</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">try</span>:</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        # Versuch, die weiter unten definierte lokale Variable i anzuzeigen</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        print(<span style="color:#a31515">f&quot;</span><span style="font-weight:bold;color:#a31515">[f2]</span><span style="color:#a31515"> i={i}&quot;</span>)</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        # Die folgende Anweisung macht „i“ zu einer lokalen Variablen der Funktion f2</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        i = 7</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">except</span> <span style="color:#2b91af">BaseException</span> <span style="color:#0000ff">as</span> erreur:</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        print(<span style="color:#a31515">f&quot;</span><span style="font-weight:bold;color:#a31515">[f2]</span><span style="color:#a31515"> erreur={erreur}&quot;</span>)</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">def</span> f3():</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    # Hier ist die globale Variable „i“ nicht bekannt</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    # da die Funktion f3 eine gleichnamige lokale Variable definiert</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    # diese hat dann Vorrang</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    # Die folgende Anweisung definiert „i“ als lokale Variable</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    i = 7</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    # Ausgabe – hier ist „i“ bekannt</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    print(<span style="color:#a31515">f&quot;</span><span style="font-weight:bold;color:#a31515">[f3]</span><span style="color:#a31515"> i={i}&quot;</span>)</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># main -----------</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># globale Variablen in Funktionen</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">i = 10</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">j = 20</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># Aufruf von f1</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">f1()</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">print(<span style="color:#a31515">f&quot;</span><span style="font-weight:bold;color:#a31515">[main]</span><span style="color:#a31515"> i={i}, j={j}&quot;</span>)</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># Aufruf von f2</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">f2()</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">print(<span style="color:#a31515">f&quot;</span><span style="font-weight:bold;color:#a31515">[main]</span><span style="color:#a31515"> i={i}&quot;</span>)</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># Aufruf von f3</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">f3()</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">print(<span style="color:#a31515">f&quot;</span><span style="font-weight:bold;color:#a31515">[main]</span><span style="color:#a31515"> i={i}&quot;</span>)</span></span>
+</code></pre></div>
+
+<p><strong>Anmerkungen</strong></p>
+<ul>
+<li>Zeile 34: Der Hauptcode definiert eine Variable <strong>[i]</strong>;</li>
+<li>Zeilen 1–5: Die Funktion f1 verwendet ebenfalls eine Variable <strong>[i],</strong> ohne ihr einen Wert zuzuweisen. Es handelt sich um ein <strong>Auslesen</strong> der Variablen <strong>[i]</strong>. In diesem Fall wird die Variable <strong>[i]</strong> aus dem aufrufenden Code (Zeile 34) verwendet;</li>
+<li>Zeilen 8–18: Die Funktion f2 verwendet ebenfalls eine Variable <strong>[i]</strong>, weist ihr jedoch in Zeile 16 einen Wert zu. Durch die Zuweisung eines Werts an die Variable <strong>[i]</strong> in f2 wird <strong>[i]</strong> automatisch zu einer lokalen Variablen der Funktion <strong>[f2]</strong>. Diese „überdeckt“ somit die Variable <strong>[i]</strong> des aufrufenden Codes;</li>
+<li>Zeile 14: Der Schreibvorgang für die lokale Variable <strong>[i]</strong> schlägt fehl, da diese bei Erreichen von Zeile 14 noch keinen Wert hat. Sie erhält ihren Wert erst in Zeile 16. Es wird eine Ausnahme ausgelöst. Aus diesem Grund wurde Zeile 14 in einen try/catch-Block eingefügt;</li>
+<li>Zeilen 21–29: Die Funktion f3 macht dasselbe wie die Funktion f2, definiert jedoch ihre lokale Variable <strong>[i]</strong> früher;</li>
+</ul>
+<p><strong>Ergebnisse</strong></p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-text">
+<span class="odt-code-line"><span class="odt-code-line-content">C:\Data\st-2020\dev\python\cours-2020\python3-flask-2020\venv\Scripts\python.exe C:/Data/st-2020/dev/python/cours-2020/python3-flask-2020/fonctions/fonc_03.py</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold">[f1]</span> i=10</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold">[f1]</span> j=20</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold">[main]</span> i=10, j=20</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold">[f2]</span> erreur=local variable &#x27;i&#x27; referenced before assignment</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold">[main]</span> i=10</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold">[f3]</span> i=7</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="font-weight:bold">[main]</span> i=10</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">Process finished with exit code 0</span></span>
+</code></pre></div>
+
+<p><span id="toc48548947" name="toc48548947" class="odt-bookmark-anchor"></span>
+<span id="refheading382622423505" name="refheading382622423505" class="odt-bookmark-anchor"></span></p>
+<h2 id="64-skript-fonc_04-art-der-parameterubergabe">6.4. <span style="color: #4f81bd"><strong>Skript</strong> [fonc_04]<strong>: Art der Parameterübergabe</strong></span></h2>
+<p>Das Skript lautet wie folgt:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-python">
+<span class="odt-code-line"><span class="odt-code-line-content"># Funktion f1</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">def</span><span style="color:#000000"> f1(</span><span style="color:#808080">a</span><span style="color:#000000">):</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="color:#808080">a</span><span style="color:#000000"> = 2</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># Funktion f2</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">def</span><span style="color:#000000"> f2(</span><span style="color:#808080">a</span><span style="color:#000000">, </span><span style="color:#808080">b</span><span style="color:#000000">):</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="color:#808080">a</span><span style="color:#000000"> = 2</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="color:#808080">b</span><span style="color:#000000"> = 3</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="color:#0000ff">return</span><span style="color:#000000"> </span><span style="color:#808080">a</span><span style="color:#000000">, </span><span style="color:#808080">b</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># ------------------------ main</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">x = 1</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">f1(x)</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">print(</span><span style="color:#a31515">f&quot;x={x}&quot;</span><span style="color:#000000">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">(x, y) = (-1, -1)</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">(x, y) = f2(x, y)</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">print(</span><span style="color:#a31515">f&quot;x={x}, y={y}&quot;</span><span style="color:#000000">)</span></span></span>
+</code></pre></div>
+
+<p><strong>Ergebnisse</strong></p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-0-1">1</a></span>
+<span class="normal"><a href="#__codelineno-0-2">2</a></span>
+<span class="normal"><a href="#__codelineno-0-3">3</a></span>
+<span class="normal"><a href="#__codelineno-0-4">4</a></span>
+<span class="normal"><a href="#__codelineno-0-5">5</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1"></a>C:\Data\st-2020\dev\python\cours-2020\python3-flask-2020\venv\Scripts\python.exe C:/Data/st-2020/dev/python/cours-2020/python3-flask-2020/fonctions/fonc_04.py
+<a id="__codelineno-0-2" name="__codelineno-0-2"></a>x=1
+<a id="__codelineno-0-3" name="__codelineno-0-3"></a>x=2, y=3
+<a id="__codelineno-0-4" name="__codelineno-0-4"></a>
+<a id="__codelineno-0-5" name="__codelineno-0-5"></a>Process finished with exit code 0
+</code></pre></div></td></tr></table></div>
+<p><strong>Anmerkungen</strong>:</p>
+<ul>
+<li>In Python ist alles ein Objekt. Bestimmte Objekte werden als „unveränderlich“ (engl. „immutable“) bezeichnet: Sie können nicht verändert werden. Dies gilt für Zahlen, Zeichenketten und Tupel. Wenn Python-Objekte als Parameter an Funktionen übergeben werden, werden deren Referenzen übergeben, es sei denn, diese Objekte sind „unveränderlich“; in diesem Fall wird der Wert des Objekts übergeben;</li>
+<li>Die Funktionen <em>f1</em> (Zeile 2) und <em>f2</em> (Zeile 7) sollen die Übergabe eines Ausgabeparameters veranschaulichen. Es soll erreicht werden, dass der tatsächliche Parameter einer Funktion durch die Funktion verändert wird;</li>
+<li>Zeilen 2–3: Die Funktion <em>f1</em> ändert ihren formalen Parameter a. Wir möchten wissen, ob auch der effektive Parameter geändert wird;</li>
+<li>Zeilen 14–15: Der effektive Parameter lautet <em>x=1</em>. Zeile 2 der Ergebnisse zeigt, dass der effektive Parameter nicht verändert wird. Somit sind der effektive Parameter <strong>x</strong> und der formale Parameter <strong>a zwei verschiedene Objekte;</strong></li>
+<li>Zeilen 8–10: Die Funktion <em>f2</em> ändert ihre formalen Parameter <strong>a</strong> und <strong>b</strong> und gibt sie als Ergebnisse zurück;</li>
+<li>Zeilen 17–18: An <em>f2</em> werden die effektiven Parameter (x, y) übergeben, und das Ergebnis von <em>f2</em> wird in (x, y) zurückgespeichert. Zeile 3 der Ergebnisse zeigt, dass die effektiven Parameter (x, y) geändert wurden.</li>
+</ul>
+<p>Daraus lässt sich schließen, dass „unveränderliche“ Objekte, die als Ausgabeparameter dienen, Teil der von der Funktion zurückgegebenen Ergebnisse sein müssen.</p>
+<p><span id="toc48548948" name="toc48548948" class="odt-bookmark-anchor"></span>
+<span id="refheadingtoc2521092924280206" name="refheadingtoc2521092924280206" class="odt-bookmark-anchor"></span></p>
+<h2 id="65-skript-fonc_05-reihenfolge-der-funktionen-in-einem-skript">6.5. <span style="color: #4f81bd"><strong>Skript</strong> [fonc_05]<strong>: Reihenfolge der Funktionen in einem Skript</strong></span></h2>
+<p>Das Skript <strong>[fonc_05]</strong> zeigt, dass eine Funktion nicht aufgerufen werden kann, wenn sie zuvor im Code noch nicht aufgetreten ist:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-python">
+<span class="odt-code-line"><span class="odt-code-line-content"># ------------------------ main</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">print(f2(100, 200))</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># Funktion f1</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">def</span><span style="color:#000000"> f1(</span><span style="color:#808080">a</span><span style="color:#000000">):</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="color:#0000ff">return</span><span style="color:#000000"> </span><span style="color:#808080">a</span><span style="color:#000000"> + 10</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># Funktion f2</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">def</span><span style="color:#000000"> f2(</span><span style="color:#808080">a</span><span style="color:#000000">, </span><span style="color:#808080">b</span><span style="color:#000000">):</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="color:#0000ff">return</span><span style="color:#000000"> f1(</span><span style="color:#808080">a</span><span style="color:#000000"> + </span><span style="color:#808080">b</span><span style="color:#000000">)</span></span></span>
+</code></pre></div>
+
+<p><strong>Hinweise</strong></p>
+<ul>
+<li>Zeile 2 führt zu einem Fehler, da sie die Funktion f2 verwendet, die im Skript noch nicht definiert wurde;</li>
+</ul>
+<p><strong>Ergebnisse</strong></p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-1-1">1</a></span>
+<span class="normal"><a href="#__codelineno-1-2">2</a></span>
+<span class="normal"><a href="#__codelineno-1-3">3</a></span>
+<span class="normal"><a href="#__codelineno-1-4">4</a></span>
+<span class="normal"><a href="#__codelineno-1-5">5</a></span>
+<span class="normal"><a href="#__codelineno-1-6">6</a></span>
+<span class="normal"><a href="#__codelineno-1-7">7</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1"></a><span class="n">C</span><span class="p">:</span>\<span class="n">Data</span>\<span class="n">st</span><span class="o">-</span><span class="mi">2020</span>\<span class="n">dev</span>\<span class="n">python</span>\<span class="n">cours</span><span class="o">-</span><span class="mi">2020</span>\<span class="n">python3</span><span class="o">-</span><span class="n">flask</span><span class="o">-</span><span class="mi">2020</span>\<span class="n">venv</span>\<span class="n">Scripts</span>\<span class="n">python</span><span class="o">.</span><span class="n">exe</span> <span class="n">C</span><span class="p">:</span><span class="o">/</span><span class="n">Data</span><span class="o">/</span><span class="n">st</span><span class="o">-</span><span class="mi">2020</span><span class="o">/</span><span class="n">dev</span><span class="o">/</span><span class="n">python</span><span class="o">/</span><span class="n">cours</span><span class="o">-</span><span class="mi">2020</span><span class="o">/</span><span class="n">python3</span><span class="o">-</span><span class="n">flask</span><span class="o">-</span><span class="mi">2020</span><span class="o">/</span><span class="n">fonctions</span><span class="o">/</span><span class="n">fonc_05</span><span class="o">.</span><span class="n">py</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2"></a><span class="n">Traceback</span> <span class="p">(</span><span class="n">most</span> <span class="n">recent</span> <span class="n">call</span> <span class="n">last</span><span class="p">):</span>
+<a id="__codelineno-1-3" name="__codelineno-1-3"></a>  <span class="n">File</span> <span class="s2">&quot;C:/Data/st-2020/dev/python/cours-2020/python3-flask-2020/fonctions/fonc_05.py&quot;</span><span class="p">,</span> <span class="n">line</span> <span class="mi">2</span><span class="p">,</span> <span class="ow">in</span> <span class="o">&lt;</span><span class="n">module</span><span class="o">&gt;</span>
+<a id="__codelineno-1-4" name="__codelineno-1-4"></a>    <span class="nb">print</span><span class="p">(</span><span class="n">f2</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mi">200</span><span class="p">))</span>
+<a id="__codelineno-1-5" name="__codelineno-1-5"></a><span class="ne">NameError</span><span class="p">:</span> <span class="n">name</span> <span class="s1">&#39;f2&#39;</span> <span class="ow">is</span> <span class="ow">not</span> <span class="n">defined</span>
+<a id="__codelineno-1-6" name="__codelineno-1-6"></a>
+<a id="__codelineno-1-7" name="__codelineno-1-7"></a><span class="n">Process</span> <span class="n">finished</span> <span class="k">with</span> <span class="n">exit</span> <span class="n">code</span> <span class="mi">1</span>
+</code></pre></div></td></tr></table></div>
+<p><span id="toc48548949" name="toc48548949" class="odt-bookmark-anchor"></span>
+<span id="refheadingtoc2521112924280206" name="refheadingtoc2521112924280206" class="odt-bookmark-anchor"></span></p>
+<h2 id="66-skript-fonc_06-reihenfolge-der-funktionen-in-einem-skript">6.6. <span style="color: #4f81bd"><strong>Skript</strong> [fonc_06]<strong>: Reihenfolge der Funktionen in einem Skript</strong></span></h2>
+<p>Das Skript <strong>[fonc_06]</strong> zeigt, dass das, was für den aufrufenden Code gilt, nicht für die Funktionen gilt:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-python">
+<span class="odt-code-line"><span class="odt-code-line-content"># Funktion f2</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">def</span><span style="color:#000000"> f2(</span><span style="color:#808080">a</span><span style="color:#000000">, </span><span style="color:#808080">b</span><span style="color:#000000">):</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="color:#0000ff">return</span><span style="color:#000000"> f1(</span><span style="color:#808080">a</span><span style="color:#000000"> + </span><span style="color:#808080">b</span><span style="color:#000000">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># Funktion f1</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">def</span><span style="color:#000000"> f1(</span><span style="color:#808080">a</span><span style="color:#000000">):</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="color:#0000ff">return</span><span style="color:#000000"> </span><span style="color:#808080">a</span><span style="color:#000000"> + 10</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># ------------------------ main</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">print(f2(100, 200))</span></span>
+</code></pre></div>
+
+<p><strong>Anmerkungen</strong></p>
+<ul>
+<li>Zeile 3: Die Funktion <strong>[f2]</strong> verwendet die Funktion <strong>[f1], die</strong> weiter unten im Skript definiert ist. Dies führt jedoch zu keinem Fehler. Daraus lässt sich schließen, dass die Reihenfolge der Funktionsdefinitionen in einem Python-Skript keine Rolle spielt;</li>
+</ul>
+<p><strong>Ergebnisse</strong></p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-2-1">1</a></span>
+<span class="normal"><a href="#__codelineno-2-2">2</a></span>
+<span class="normal"><a href="#__codelineno-2-3">3</a></span>
+<span class="normal"><a href="#__codelineno-2-4">4</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1"></a>C:\Data\st-2020\dev\python\cours-2020\python3-flask-2020\venv\Scripts\python.exe C:/Data/st-2020/dev/python/cours-2020/python3-flask-2020/fonctions/fonc_06.py
+<a id="__codelineno-2-2" name="__codelineno-2-2"></a>310
+<a id="__codelineno-2-3" name="__codelineno-2-3"></a>
+<a id="__codelineno-2-4" name="__codelineno-2-4"></a>Process finished with exit code 0
+</code></pre></div></td></tr></table></div>
+<p><span id="toc48548950" name="toc48548950" class="odt-bookmark-anchor"></span>
+<span id="refheadingtoc2521132924280206" name="refheadingtoc2521132924280206" class="odt-bookmark-anchor"></span></p>
+<h2 id="67-skript-fonc_07-verwendung-von-modulen">6.7. <span style="color: #4f81bd"><strong>Skript</strong> [fonc_07]<strong>: Verwendung von Modulen</strong></span></h2>
+<p>Das Skript <strong>[fonc_07]</strong> zeigt, wie Funktionen in einem Modul isoliert werden können.</p>
+<p><img src="images/10000000000001A2000001E95C62738A.png" width="182" height="213" style="width:4.821cm;height:5.639cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000001A2000001E95C62738A.png" /></p>
+<p>Wir kapseln wiederverwendbare Funktionen in einem Modul. Anstatt sie von einem Skript zum anderen zu übertragen,</p>
+<ul>
+<li>legen wir sie in einer separaten Datei ab, die auf besondere Weise deklariert wird;</li>
+<li>die Skripte, die diese Funktionen benötigen, „importieren“ das Modul, das sie enthält;</li>
+</ul>
+<p>Das Skript <strong>[fonctions_module_01]</strong> lautet wie folgt:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-python">
+<span class="odt-code-line"><span class="odt-code-line-content"># Funktion f2</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">def</span><span style="color:#000000"> f2(a, b):</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="color:#0000ff">return</span><span style="color:#000000"> f1(a + b)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># Funktion f1</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">def</span><span style="color:#000000"> f1(a):</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="color:#0000ff">return</span><span style="color:#000000"> a + </span><span style="color:#098658">10</span></span></span>
+</code></pre></div>
+
+<p>Damit die Funktionen des Skripts <strong>[fonctions_module_01]</strong> von anderen Skripten aufgerufen werden können, gibt es verschiedene Möglichkeiten. Diese unterscheiden sich je nachdem, ob das Skript innerhalb von <strong>[PyCharm]</strong> ausgeführt wird oder nicht.</p>
+<p>Unter <strong>[PyCharm]</strong> werden die importierten Module in bestimmten Ordnern namens <strong>[Sources Root]</strong> gesucht. Es gibt zwei Möglichkeiten, einen Ordner zu einem <strong>[Sources Root]</strong> zu machen:</p>
+<p><img src="images/10000000000004060000030AD1D7093D.png" width="621" height="469" style="width:16.431cm;height:12.411cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000004060000030AD1D7093D.png" /></p>
+<ul>
+<li>In <strong>[4]</strong> hat der Ordner seine Farbe geändert;</li>
+</ul>
+<p>Nach diesem Vorgang wird der Ordner <strong>„[fonctions/modules]“</strong> als Quellordner erkannt. Man kann dann in einem Skript schreiben:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">fonctions_module_01</span><span class="w"> </span><span class="kn">import</span> <span class="n">f2</span>
+</code></pre></div>
+<p>um die im Modul <strong>[fonctions_module_01.py]</strong> definierte Funktion f2 zu importieren bzw. zu verwenden.</p>
+<table class="odt-table" style="border-collapse: collapse; width: 100%; margin-bottom: 1em;"><tr><td style="border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left;"><img src="images/100000000000051C000002086882FC9E.png" width="571" height="227" style="display:inline-block; margin:4px;width:15.109cm;height:6.008cm;" class="odt-zoomable" data-zoom-src="images/100000000000051C000002086882FC9E.png" /></td></tr></table>
+
+<p>Eine weitere Methode besteht darin, die Projekteigenschaften zu nutzen:</p>
+<ul>
+<li>Oben ermöglicht die Sequenz <strong>[1-6]</strong>, den Ordner <strong>[shared]</strong> als Ordner zum Ablegen der zu importierenden Module zu verwenden;</li>
+</ul>
+<p>Wir werden vorerst außer dem Stammverzeichnis des Projekts keinen Ordner wie <strong>[Sources Root]</strong> deklarieren:</p>
+<p><img src="images/1000000000000557000002557F6FC5D5.png" width="546" height="239" style="width:14.452cm;height:6.311cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/1000000000000557000002557F6FC5D5.png" /></p>
+<p>Nachdem dies erledigt ist, können wir das folgende Skript <strong>[fonc-07]</strong> schreiben:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-python">
+<span class="odt-code-line"><span class="odt-code-line-content"># Verwendung von Modulen</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">import<span style="color:#000000"> </span><span style="color:#6f008a">sys</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># ------------------------ main</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">print(</span>f&quot;Python path={sys.path}&quot;<span style="color:#000000">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">from</span><span style="color:#000000"> </span>fonctions<span style="color:#000000">.</span>shared<span style="color:#000000">.</span>fonctions_module_01<span style="color:#000000"> </span><span style="color:#0000ff">import</span><span style="color:#000000"> f2</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">print(f2(100, 200))</span></span>
+</code></pre></div>
+
+<ul>
+<li>Zeile 2: Das Objekt <strong>[sys]</strong> wird importiert, um in Zeile 5 dessen Attribut <strong>[path]</strong> nutzen zu können, das das sogenannte <strong>[Python Path]</strong> liefert: eine Liste von Ordnern, die auf der Suche nach importierten Modulen durchsucht werden;</li>
+<li>Zeile 6: Man importiert die Funktion f2 aus dem Modul <strong>[fonctions_module_01]</strong>. Um dieses Modul anzugeben, verwendet man den Pfad, der vom Projektstammverzeichnis zum Modul führt. Bei PyCharm gehört das Projektstammverzeichnis immer zu den durchsuchten Ordnern, wenn in einem Skript nach einem importierten Modul gesucht wird. Dieser Ordner ist also Teil des <strong>[Python Path]</strong> des Projekts. Das können wir anhand von Zeile 5 überprüfen;</li>
+<li>Zeile 6: Würde man den Pfad beschreiben, der vom Projektstammverzeichnis zum Ordner <strong>„[fonctions_module_01]“</strong> führt, würde man <strong>„[fonctions/shared/fonctions_module_01]“</strong> schreiben. Im Pfad eines Moduls wird das Zeichen „/“ durch einen Punkt ersetzt. Man schreibt also <strong>„[fonctions.modules.fonctions_module_01]“</strong>;</li>
+<li>Nach Zeile 6 ist die Funktion f2 bekannt. Sie wird in Zeile 8 verwendet;</li>
+</ul>
+<p><strong>Ergebnisse</strong></p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-java">
+<span class="odt-code-line"><span class="odt-code-line-content">C:\Data\st-2020\dev\python\cours-2020\python3-flask-2020\venv\Scripts\python.exe C:/Data/st-2020/dev/python/cours-2020/python3-flask-2020/fonctions/fonc_07.py</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">Python path=<span style="font-weight:bold">[</span><span style="font-weight:bold;background-color:#fff2cc">&#x27;C:\\Data\\st-2020\\dev\\python\\cours-2020\\python3-flask-2020\\fonctions</span><span style="font-weight:bold">&#x27;, </span><span style="font-weight:bold;background-color:#e2efd9">&#x27;C:\\Data\\st-2020\\dev\\python\\cours-2020\\python3-flask-2020</span><span style="font-weight:bold">&#x27;, </span><span style="font-weight:bold;background-color:#deeaf6">&#x27;C:\\Data\\st-2020\\dev\\python\\cours-2020\\python3-flask-2020\\fonctions\\shared</span><span style="font-weight:bold">&#x27;, &#x27;C:\\myprograms\\Python38\\python38.zip&#x27;, &#x27;C:\\myprograms\\Python38\\DLLs&#x27;, &#x27;C:\\myprograms\\Python38\\lib&#x27;, &#x27;C:\\myprograms\\Python38&#x27;, &#x27;C:\\Data\\st-2020\\dev\\python\\cours-2020\\python3-flask-2020\\venv&#x27;, &#x27;C:\\Data\\st-2020\\dev\\python\\cours-2020\\python3-flask-2020\\venv\\lib\\site-packages&#x27;]</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">310</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">Process finished with exit code 0</span></span>
+</code></pre></div>
+
+<p>Oben:</p>
+<ul>
+<li>grün hervorgehoben, sieht man, dass das Projektstammverzeichnis Teil von <strong>[Python Path]</strong> ist;</li>
+<li>gelb hervorgehoben ist zu sehen, dass der Ordner des ausgeführten Skripts ebenfalls Teil von <strong>[Python Path]</strong> ist;</li>
+<li>die übrigen Elemente von <strong>[Python Path]</strong> stammen direkt aus dem Python-Installationsordner;</li>
+</ul>
+<p>Was passiert, wenn man PyCharm nicht zum Ausführen von <strong>[fonc-07]</strong> verwendet?</p>
+<p><img src="images/10000001000001A4000001F247934B80.png" width="268" height="318" style="width:7.093cm;height:8.408cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000001000001A4000001F247934B80.png" /></p>
+<p><img src="images/100000000000058400000154DD0D1166.png" width="616" height="148" style="width:16.311cm;height:3.928cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/100000000000058400000154DD0D1166.png" /></p>
+<ul>
+<li>Bei <strong>[1]</strong> wird das Skript <strong>[fonc-07]</strong> ausgeführt. Man befindet sich im Ordner <strong>[fonctions]</strong>;</li>
+<li>in <strong>[2]</strong> sieht man, dass der Ausführungsordner Teil von <strong>[Python Path]</strong> ist. Das ist immer so. Man sieht auch, dass der Stammordner <strong>[C:\\Data\\st-2020\\dev\\python\\cours-2020\\python3-flask-2020]</strong> nicht Teil von <strong>[Python Path]</strong> ist;</li>
+<li>in <strong>[3]</strong> meldet der Python-Interpreter, dass er das Modul <strong>[fonctions]</strong> nicht findet;</li>
+</ul>
+<p>Um nach dem importierten Modul <strong>[fonctions.shared.fonctions_module_01]</strong> zu suchen, durchsucht der Python-Interpreter die Ordner von <strong>[Python Path]</strong> nach einem Unterordner namens <strong>[fonctions]</strong>. Er findet ihn nirgendwo. Tatsächlich befindet sich der Unterordner <strong>„[fonctions]“</strong> im Ordner <strong>„[C:\Data\st-2020\dev\python\cours-2020\python3-flask-2020]“,</strong> der nicht Teil von <strong>„[Python Path]“</strong> ist.</p>
+<p>Das Skript <strong>[fonc-08]</strong> bietet eine mögliche Lösung für dieses Problem.</p>
+<p><span id="toc48548951" name="toc48548951" class="odt-bookmark-anchor"></span>
+<span id="refheadingtoc2521152924280206" name="refheadingtoc2521152924280206" class="odt-bookmark-anchor"></span></p>
+<h2 id="68-skript-fonc_08-ordner-zu-python-path-hinzufugen">6.8. <span style="color: #4f81bd"><strong>Skript</strong> [fonc_08]<strong>: Ordner zu</strong> [Python Path] <strong>hinzufügen</strong></span></h2>
+<p>Es ist möglich, das Skript <strong>[Python Path]</strong> programmgesteuert zu ändern, wie das Skript <strong>[fonc-08]</strong> zeigt:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-python">
+<span class="odt-code-line"><span class="odt-code-line-content"># Verwendung von Modulen</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">import</span><span style="color:#000000"> </span><span style="color:#6f008a">os</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">import</span><span style="color:#000000"> </span><span style="color:#6f008a">sys</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># Skriptverzeichnis</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">script_dir = </span><span style="color:#6f008a">os</span><span style="color:#000000">.</span><span style="color:#6f008a">path</span><span style="color:#000000">.dirname(</span><span style="color:#6f008a">os</span><span style="color:#000000">.</span><span style="color:#6f008a">path</span><span style="color:#000000">.abspath(__file__))</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># Python-Pfad vor der Änderung</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">print(</span><span style="color:#a31515">f&quot;Python path avant={sys.path}&quot;</span><span style="color:#000000">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># Der Ordner [shared] wird zum Python-Pfad hinzugefügt</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#6f008a">sys</span><span style="color:#000000">.path.append(</span><span style="color:#a31515">f&quot;{script_dir}/shared&quot;</span><span style="color:#000000">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># Python-Pfad nach der Änderung</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">print(</span><span style="color:#a31515">f&quot;Python path après={sys.path}&quot;</span><span style="color:#000000">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># import f2</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">from</span><span style="color:#000000"> </span><span style="color:#6f008a">fonctions_module_01</span><span style="color:#000000"> </span><span style="color:#0000ff">import</span><span style="color:#000000"> f2</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># ------------------------ main</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">print(f2(100, 200))</span></span>
+</code></pre></div>
+
+<p><strong>Hinweise</strong></p>
+<ul>
+<li>Zeile 4: Die spezielle Variable <strong>[__file__]</strong> ist der Name des Skripts, das ausgeführt wird. Je nach Ausführungskontext kann dieser Name absolut (PyCharm) oder relativ (Konsole) sein. Die Funktion <strong>[os.path.abspath]</strong> gibt den absoluten Namen der Datei zurück, deren Name ihr übergeben wird. Die Funktion <strong>[os.path.dirname]</strong> gibt den absoluten Namen des Ordners zurück, der die Datei enthält, deren Name ihr übergeben wird;</li>
+<li>Zeile 10: <strong>[sys.path]</strong> ist ein Array, das die Namen der Ordner enthält, die bei der Suche nach einem Modul durchsucht werden sollen. Zu diesem Array wird das in Zeile 4 definierte Projektstammverzeichnis hinzugefügt;</li>
+<li><strong>[Python Path]</strong> wird vor (Zeile 8) und nach (Zeile 12) der Änderung angezeigt;</li>
+<li>Zeile 15: Das Modul <strong>[fonctions_module_01],</strong> das die Funktion f2 enthält, wird importiert;</li>
+</ul>
+<p>Die Ausführung in PyCharm liefert folgende Ergebnisse:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-java">
+<span class="odt-code-line"><span class="odt-code-line-content">C:\Data\st-2020\dev\python\cours-2020\python3-flask-2020\venv\Scripts\python.exe C:/Data/st-2020/dev/python/cours-2020/python3-flask-2020/fonctions/fonc_08.py</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="background-color:#fff2cc">Python path avant</span>=<span style="font-weight:bold">[&#x27;C:\\Data\\st-2020\\dev\\python\\cours-2020\\python3-flask-2020\\fonctions&#x27;, &#x27;C:\\Data\\st-2020\\dev\\python\\cours-2020\\python3-flask-2020&#x27;, &#x27;C:\\Data\\st-2020\\dev\\python\\cours-2020\\python3-flask-2020\\fonctions\\shared&#x27;, &#x27;C:\\myprograms\\Python38\\python38.zip&#x27;, &#x27;C:\\myprograms\\Python38\\DLLs&#x27;, &#x27;C:\\myprograms\\Python38\\lib&#x27;, &#x27;C:\\myprograms\\Python38&#x27;, &#x27;C:\\Data\\st-2020\\dev\\python\\cours-2020\\python3-flask-2020\\venv&#x27;, &#x27;C:\\Data\\st-2020\\dev\\python\\cours-2020\\python3-flask-2020\\venv\\lib\\site-packages&#x27;]</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="background-color:#fff2cc">Python path après</span>=<span style="font-weight:bold">[&#x27;C:\\Data\\st-2020\\dev\\python\\cours-2020\\python3-flask-2020\\fonctions&#x27;, &#x27;C:\\Data\\st-2020\\dev\\python\\cours-2020\\python3-flask-2020&#x27;, &#x27;C:\\Data\\st-2020\\dev\\python\\cours-2020\\python3-flask-2020\\fonctions\\shared&#x27;, &#x27;C:\\myprograms\\Python38\\python38.zip&#x27;, &#x27;C:\\myprograms\\Python38\\DLLs&#x27;, &#x27;C:\\myprograms\\Python38\\lib&#x27;, &#x27;C:\\myprograms\\Python38&#x27;, &#x27;C:\\Data\\st-2020\\dev\\python\\cours-2020\\python3-flask-2020\\venv&#x27;, &#x27;C:\\Data\\st-2020\\dev\\python\\cours-2020\\python3-flask-2020\\venv\\lib\\site-packages&#x27;, &#x27;C:\\Data\\st-2020\\dev\\python\\cours-2020\\python3-flask-2020\\fonctions/shared&#x27;]</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">310</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">Process finished with exit code 0</span></span>
+</code></pre></div>
+
+<ul>
+<li>Zeile 3: Man sieht, dass der Ordner <strong>„[shared]“</strong> zweimal in <strong>„[Python Path]“</strong> vorkommt. Das lässt sich vermeiden, stört hier aber nicht;</li>
+<li>Zeile 4: Die Funktion f2 wurde erfolgreich ausgeführt;</li>
+</ul>
+<p>Führen wir nun <strong>[fonc-08]</strong> in einem Terminal aus:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-java">
+<span class="odt-code-line"><span class="odt-code-line-content">(venv) C:\Data\st-2020\dev\python\cours-2020\python3-flask-2020\fonctions&gt;python fonc_08.py</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="background-color:#fff2cc">Python path avant</span>=<span style="font-weight:bold">[&#x27;C:\\Data\\st-2020\\dev\\python\\cours-2020\\python3-flask-2020\\fonctions&#x27;, &#x27;C:\\myprograms\\Python38\\python38.zip&#x27;, &#x27;C:\\myprograms\\Python38\\DLLs&#x27;, &#x27;C:\\myprograms\\Python38\\lib&#x27;, &#x27;C:\\myprograms\\Python38&#x27;, &#x27;C:\\Data\\st-2020\\dev\\python\\cours-2020\\python3-flask-2020\\venv&#x27;, &#x27;C:\\Data\\st-2020\\dev\\python\\cours-2020\\python3-flask-2020\\venv\\lib\\site-packages&#x27;]</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="background-color:#fff2cc">Python path après</span>=<span style="font-weight:bold">[&#x27;C:\\Data\\st-2020\\dev\\python\\cours-2020\\python3-flask-2020\\fonctions&#x27;, &#x27;C:\\myprograms\\Python38\\python38.zip&#x27;, &#x27;C:\\myprograms\\Python38\\DLLs&#x27;, &#x27;C:\\myprograms\\Python38\\lib&#x27;, &#x27;C:\\myprograms\\Python38&#x27;, &#x27;C:\\Data\\st-2020\\dev\\python\\cours-2020\\python3-flask-2020\\venv&#x27;, &#x27;C:\\Data\\st-2020\\dev\\python\\cours-2020\\python3-flask-2020\\venv\\lib\\site-packages&#x27;, &#x27;C:\\Data\\st-2020\\dev\\python\\cours-2020\\python3-flask-2020\\fonctions/shared&#x27;]</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">310</span></span>
+</code></pre></div>
+
+<ul>
+<li>Zeile 2: Wie zuvor befindet sich der Ordner <strong>„[shared]“</strong> nicht in <strong>„[Python Path]“</strong>;</li>
+<li>Zeile 3: Jetzt ist er darin enthalten;</li>
+<li>Zeile 4: Die Funktion f2 wurde gefunden;</li>
+</ul>
+<p><span id="toc48548952" name="toc48548952" class="odt-bookmark-anchor"></span>
+<span id="refheadingtoc2521172924280206" name="refheadingtoc2521172924280206" class="odt-bookmark-anchor"></span></p>
+<h2 id="69-skript-fonc_09-typdeklaration-der-parameter">6.9. <span style="color: #4f81bd"><strong>Skript</strong> [fonc_09]<strong>: Typdeklaration der Parameter</strong></span></h2>
+<p>Das Skript <strong>[fonc_09]</strong> zeigt, dass man den Typ der Parameter einer Funktion sowie den des Ergebnisses deklarieren kann. Diese Deklaration dient jedoch lediglich der Dokumentation der Funktion. Der Python-Interpreter überprüft nicht, ob die tatsächlichen Parameter der Funktion tatsächlich den erwarteten Typ haben. PyCharm meldet jedoch Typinkonsistenzen zwischen tatsächlichen und formalen Parametern. Allein dieser Grund reicht aus, um Typdeklarationen unverzichtbar zu machen. </p>
+<p>Das Skript lautet wie folgt:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-python">
+<span class="odt-code-line"><span class="odt-code-line-content"># Eine Funktion mit Angabe des Parametertyps</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># Dies dient lediglich der Dokumentation, da der Python-Interpreter dies nicht berücksichtigt</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">def</span> show(<span style="color:#808080">param</span>: <span style="color:#2b91af">int</span>) -&gt; <span style="color:#2b91af">int</span>:</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    print(</span>f&quot;param={param}, type(param)={type(param)}&quot;<span style="color:#000000">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">return</span> <span style="color:#808080">param</span> + 1</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># main -------------------------</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">print(show(4))</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">show(<span style="color:#a31515">&quot;xyz&quot;</span>)</span></span>
+</code></pre></div>
+
+<p><strong>Anmerkungen</strong>:</p>
+<ul>
+<li>Zeile 5: Es wird deklariert, dass der formale Parameter <strong>[param]</strong> vom Typ <strong>[int]</strong> ist und dass das Ergebnis der Funktion ebenfalls vom Typ <strong>[int]</strong> ist;</li>
+<li>Zeile 11: Der effektive Parameter der Funktion <strong>[show]</strong> hat den richtigen Typ;</li>
+<li>Zeile 12: Der tatsächliche Parameter der Funktion <strong>[show]</strong> hat nicht den richtigen Typ;</li>
+</ul>
+<p><strong>Ergebnisse</strong></p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-4-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-4-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-4-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-4-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-4-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-4-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-4-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-4-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-4-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-4-10">10</a></span>
+<span class="normal"><a href="#__codelineno-4-11">11</a></span>
+<span class="normal"><a href="#__codelineno-4-12">12</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1"></a>C:\Data\st-2020\dev\python\cours-2020\python3-flask-2020\venv\Scripts\python.exe C:/Data/st-2020/dev/python/cours-2020/python3-flask-2020/fonctions/fonc_09.py
+<a id="__codelineno-4-2" name="__codelineno-4-2"></a>param=4, type(param)=&lt;class &#39;int&#39;&gt;
+<a id="__codelineno-4-3" name="__codelineno-4-3"></a>5
+<a id="__codelineno-4-4" name="__codelineno-4-4"></a>param=xyz, type(param)=&lt;class &#39;str&#39;&gt;
+<a id="__codelineno-4-5" name="__codelineno-4-5"></a>Traceback (most recent call last):
+<a id="__codelineno-4-6" name="__codelineno-4-6"></a>  File &quot;C:/Data/st-2020/dev/python/cours-2020/python3-flask-2020/fonctions/fonc_09.py&quot;, line 11, in &lt;module&gt;
+<a id="__codelineno-4-7" name="__codelineno-4-7"></a>    show(&quot;xyz&quot;)
+<a id="__codelineno-4-8" name="__codelineno-4-8"></a>  File &quot;C:/Data/st-2020/dev/python/cours-2020/python3-flask-2020/fonctions/fonc_09.py&quot;, line 6, in show
+<a id="__codelineno-4-9" name="__codelineno-4-9"></a>    return param + 1
+<a id="__codelineno-4-10" name="__codelineno-4-10"></a>TypeError: can only concatenate str (not &quot;int&quot;) to str
+<a id="__codelineno-4-11" name="__codelineno-4-11"></a>
+<a id="__codelineno-4-12" name="__codelineno-4-12"></a>Process finished with exit code 1
+</code></pre></div></td></tr></table></div>
+<ul>
+<li>Zeile 10: Der Typ des Parameters <strong>[param]</strong> ist vom Typ <strong>[str]</strong>. Wenn diese Meldung angezeigt wird, befindet man sich bereits im Code der Funktion <strong>[show]</strong>. Der Python-Interpreter hat also akzeptiert, dass der tatsächliche Parameter der Funktion <strong>[show]</strong> vom Typ <strong>[str]</strong> ist;</li>
+<li>Zeile 7 des Codes löst die Ausnahme aus, die in den Zeilen 4–10 der Ergebnisse dargestellt wird;</li>
+</ul>
+<p>PyCharm weist jedoch auf eine Anomalie hin:</p>
+<p><img src="images/10000000000002D9000001945D4D8660.png" width="318" height="176" style="width:8.41cm;height:4.66cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/10000000000002D9000001945D4D8660.png" /></p>
+<p>In <strong>[1]</strong> hat PyCharm den fehlerhaften Aufruf hervorgehoben.</p>
+<p><span id="toc48548953" name="toc48548953" class="odt-bookmark-anchor"></span>
+<span id="refheadingtoc2521192924280206" name="refheadingtoc2521192924280206" class="odt-bookmark-anchor"></span></p>
+<h2 id="610-skript-fonc_10-benannte-parameter">6.10. <span style="color: #4f81bd"><strong>Skript</strong> [fonc_10]<strong>: benannte Parameter</strong></span></h2>
+<p>Um Parameter an eine Funktion zu übergeben, können die Namen der formalen Parameter dieser Funktion verwendet werden. In diesem Fall muss die Reihenfolge der formalen Parameter nicht eingehalten werden:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-python">
+<span class="odt-code-line"><span class="odt-code-line-content"># Die tatsächlichen Parameter können mit ihren formalen Namen bezeichnet werden</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">def</span> f(<span style="color:#808080">x</span>, <span style="color:#808080">y</span>):</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">return</span> <span style="color:#808080">x</span> + <span style="color:#808080">y</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># main</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">print(f(y=10, x=3))</span></span>
+</code></pre></div>
+
+<p><strong>Anmerkungen</strong></p>
+<ul>
+<li>Zeile 2: Die Funktion f hat zwei formale Parameter x und y;</li>
+<li>Zeile 7: Beim Aufruf der Funktion f können die Namen der formalen Parameter verwendet werden. Diese Vorgehensweise kann zumindest in zwei Fällen nützlich sein:<ul>
+<li>Die Funktion hat viele Parameter, von denen die meisten einen Standardwert haben. Beim Aufruf ermöglicht die oben beschriebene Technik, nur die Parameter zu initialisieren, für die man den Standardwert nicht verwenden möchte;</li>
+<li>Wenn die formalen Parameter aussagekräftige Namen haben, verbessert die Verwendung benannter Parameter beim Aufruf der Funktion die Lesbarkeit des Codes;</li>
+</ul>
+</li>
+</ul>
+<p><strong>Ergebnisse</strong></p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-5-1">1</a></span>
+<span class="normal"><a href="#__codelineno-5-2">2</a></span>
+<span class="normal"><a href="#__codelineno-5-3">3</a></span>
+<span class="normal"><a href="#__codelineno-5-4">4</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1"></a>C:\Data\st-2020\dev\python\cours-2020\python3-flask-2020\venv\Scripts\python.exe C:/Data/st-2020/dev/python/cours-2020/python3-flask-2020/fonctions/fonc_10.py
+<a id="__codelineno-5-2" name="__codelineno-5-2"></a>13
+<a id="__codelineno-5-3" name="__codelineno-5-3"></a>
+<a id="__codelineno-5-4" name="__codelineno-5-4"></a>Process finished with exit code 0
+</code></pre></div></td></tr></table></div>
+<p><span id="toc48548954" name="toc48548954" class="odt-bookmark-anchor"></span></p>
+<h2 id="611-skript-fonc_11-rekursive-funktion">6.11. <span style="color: #4f81bd"><strong>Skript</strong> [fonc_11]<strong>: rekursive Funktion</strong></span></h2>
+<p>Das Skript <strong>[fonc_11]</strong> ist ein Beispiel für eine rekursive Funktion (die sich selbst aufruft):</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-python">
+<span class="odt-code-line"><span class="odt-code-line-content"># rekursive Funktion</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">def</span> fact(<span style="color:#808080">i</span>: <span style="color:#2b91af">int</span>) -&gt; <span style="color:#2b91af">int</span>:</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000"># Fakultät(1) ist 1</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000"># Eine rekursive Funktion muss irgendwann enden</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">if</span> <span style="color:#808080">i</span> == 1:</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#0000ff">return</span> 1</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#0000ff">else</span>:</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#000000"># Fakultät(i) = i * Fakultät(i-1)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#0000ff">return</span> <span style="color:#808080">i</span> * fact(<span style="color:#808080">i</span> - 1)</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># ---------- main</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">print(</span>f&quot;fact(8)={fact(8)}&quot;<span style="color:#000000">)</span></span></span>
+</code></pre></div>
+
+<p><strong>Kommentare</strong></p>
+<ul>
+<li>Zeilen 1–9: die Fakultätsfunktion;</li>
+<li>Zeile 9: Die Funktion <strong>[factorielle]</strong> ruft sich selbst auf;</li>
+<li>Zeilen 5–6: Eine rekursive Funktion muss immer dann aufhören, wenn eine Bedingung erfüllt ist, da es sonst zu einer unendlichen Rekursion kommt;</li>
+</ul>
+<p><strong>Ergebnisse</strong></p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-6-1">1</a></span>
+<span class="normal"><a href="#__codelineno-6-2">2</a></span>
+<span class="normal"><a href="#__codelineno-6-3">3</a></span>
+<span class="normal"><a href="#__codelineno-6-4">4</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1"></a>C:\Data\st-2020\dev\python\cours-2020\python3-flask-2020\venv\Scripts\python.exe C:/Data/st-2020/dev/python/cours-2020/python3-flask-2020/fonctions/fonc_11.py
+<a id="__codelineno-6-2" name="__codelineno-6-2"></a>fact(8)=40320
+<a id="__codelineno-6-3" name="__codelineno-6-3"></a>
+<a id="__codelineno-6-4" name="__codelineno-6-4"></a>Process finished with exit code 0
+</code></pre></div></td></tr></table></div>
+<p><span id="toc48548955" name="toc48548955" class="odt-bookmark-anchor"></span></p>
+<h2 id="612-skript-fonc_12-rekursive-funktion">6.12. <span style="color: #4f81bd"><strong>Skript</strong> [fonc_12]<strong>: rekursive Funktion</strong></span></h2>
+<p>Die Funktion <strong>[fonc_12]</strong> liefert weitere Details zur Funktionsweise der Rekursion:</p>
+<div class="odt-code-rich" data-linenums="true" style="counter-reset: odtline 0;"><pre><code class="language-python">
+<span class="odt-code-line"><span class="odt-code-line-content"># rekursive Funktion</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># Verhalten des Parameters j</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#0000ff">def</span><span style="color:#000000"> fact(</span><span style="color:#808080">i</span><span style="color:#000000">: </span><span style="color:#2b91af">int</span><span style="color:#000000">, </span><span style="color:#808080">j</span><span style="color:#000000">: </span><span style="color:#2b91af">int</span><span style="color:#000000">) -&gt; </span><span style="color:#2b91af">int</span><span style="color:#000000">:</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">    <span style="color:#000000"># Beendigung der rekursiven Funktion</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="color:#0000ff">if</span><span style="color:#000000"> </span><span style="color:#808080">i</span><span style="color:#000000"> == 1:</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        print(</span><span style="color:#a31515">f&quot;j={j}&quot;</span><span style="color:#000000">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        </span><span style="color:#0000ff">return</span><span style="color:#000000"> 1</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">    </span><span style="color:#0000ff">else</span><span style="color:#000000">:</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#000000"># j wird bearbeitet</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        </span><span style="color:#808080">j</span><span style="color:#000000"> += 1</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        print(</span><span style="color:#a31515">f&quot;avant fact j={j}&quot;</span><span style="color:#000000">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#000000"># Rekursion</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        f = fact(</span><span style="color:#808080">i</span><span style="color:#000000"> - 1, </span><span style="color:#808080">j</span><span style="color:#000000">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        print(</span><span style="color:#a31515">f&quot;après fact j={j}&quot;</span><span style="color:#000000">)</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content">        <span style="color:#000000"># Ergebnis</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">        </span><span style="color:#0000ff">return</span><span style="color:#000000"> </span><span style="color:#808080">i</span><span style="color:#000000"> * f</span></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"></span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"># ---------- main</span></span>
+<span class="odt-code-line"><span class="odt-code-line-content"><span style="color:#000000">print(</span><span style="color:#a31515">f&quot;fact(8)={fact(8, 0)}&quot;</span><span style="color:#000000">)</span></span></span>
+</code></pre></div>
+
+<p><strong>Kommentare</strong></p>
+<ul>
+<li>Zeile 5: Wir beschäftigen uns weiterhin mit der Fakultätsfunktion. Wir fügen ihr den Parameter <strong>[j]</strong> hinzu;</li>
+<li>Zeile 12: Die Variable j wird bei jeder Fakultätsberechnung regelmäßig erhöht. Ihr Wert wird vor (Zeile 12) und nach (Zeile 16) der Rekursion (Zeile 15) ausgegeben;</li>
+</ul>
+<p><strong>Ergebnisse</strong></p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-7-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-7-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-7-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-7-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-7-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-7-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-7-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-7-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-7-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-7-10">10</a></span>
+<span class="normal"><a href="#__codelineno-7-11">11</a></span>
+<span class="normal"><a href="#__codelineno-7-12">12</a></span>
+<span class="normal"><a href="#__codelineno-7-13">13</a></span>
+<span class="normal"><a href="#__codelineno-7-14">14</a></span>
+<span class="normal"><a href="#__codelineno-7-15">15</a></span>
+<span class="normal"><a href="#__codelineno-7-16">16</a></span>
+<span class="normal"><a href="#__codelineno-7-17">17</a></span>
+<span class="normal"><a href="#__codelineno-7-18">18</a></span>
+<span class="normal"><a href="#__codelineno-7-19">19</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1"></a>C:\Data\st-2020\dev\python\cours-2020\python3-flask-2020\venv\Scripts\python.exe C:/Data/st-2020/dev/python/cours-2020/python3-flask-2020/fonctions/fonc_12.py
+<a id="__codelineno-7-2" name="__codelineno-7-2"></a>avant fact j=1
+<a id="__codelineno-7-3" name="__codelineno-7-3"></a>avant fact j=2
+<a id="__codelineno-7-4" name="__codelineno-7-4"></a>avant fact j=3
+<a id="__codelineno-7-5" name="__codelineno-7-5"></a>avant fact j=4
+<a id="__codelineno-7-6" name="__codelineno-7-6"></a>avant fact j=5
+<a id="__codelineno-7-7" name="__codelineno-7-7"></a>avant fact j=6
+<a id="__codelineno-7-8" name="__codelineno-7-8"></a>avant fact j=7
+<a id="__codelineno-7-9" name="__codelineno-7-9"></a>j=7
+<a id="__codelineno-7-10" name="__codelineno-7-10"></a>après fact j=7
+<a id="__codelineno-7-11" name="__codelineno-7-11"></a>après fact j=6
+<a id="__codelineno-7-12" name="__codelineno-7-12"></a>après fact j=5
+<a id="__codelineno-7-13" name="__codelineno-7-13"></a>après fact j=4
+<a id="__codelineno-7-14" name="__codelineno-7-14"></a>après fact j=3
+<a id="__codelineno-7-15" name="__codelineno-7-15"></a>après fact j=2
+<a id="__codelineno-7-16" name="__codelineno-7-16"></a>après fact j=1
+<a id="__codelineno-7-17" name="__codelineno-7-17"></a>fact(8)=40320
+<a id="__codelineno-7-18" name="__codelineno-7-18"></a>
+<a id="__codelineno-7-19" name="__codelineno-7-19"></a>Process finished with exit code 0
+</code></pre></div></td></tr></table></div>
+<ul>
+<li>Zeilen 2–8: Man sieht, dass der Wert von <strong>[j]</strong> so lange ansteigt, wie die Rekursion fortgesetzt wird, bis die Bedingung erfüllt ist, bei der die Rekursion beendet wird. Ab diesem Zeitpunkt erfolgt die Rückgabe der Aufrufe der Funktion <strong>[fact]</strong> in umgekehrter Reihenfolge der Aufrufe;</li>
+<li>Zeilen 10–16: Diese Ausgaben spiegeln die aufeinanderfolgenden Rückgaben des Aufrufs der Fakultätsfunktion wider. Die Variable <strong>[j]</strong> kehrt schrittweise zu ihrem Ausgangswert 1 zurück;</li>
+</ul>
+
+
+
+
+
+
+
+
+
+  
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner">
+
+      <div>
+        <a href="https://stahe.github.io" target="_blank">
+          https://stahe.github.io
+        </a>
+        <br>
+        Dieses Tutorial, verfasst von <strong>Serge Tahé</strong>, wird der Öffentlichkeit unter den Bedingungen der
+<em>Creative Commons Namensnennung – Nicht kommerziell –
+Weitergabe unter gleichen Bedingungen 3.0 Unported</em>.
+      </div>
+
+    </div>
+  </div>
+
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": ".", "features": ["navigation.sections", "navigation.indexes", "navigation.expand", "toc.integrate", "navigation.top"], "search": "assets/javascripts/workers/search.7a47a382.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="assets/javascripts/bundle.e71a0d61.min.js"></script>
+      
+        <script src="javascripts/focus.js"></script>
+      
+    
+  </body>
+</html>
